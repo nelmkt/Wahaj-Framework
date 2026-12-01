@@ -135,6 +135,7 @@ footer{padding-top:12px;border-top:1px solid var(--rule);font-size:14px;color:va
 footer a{color:var(--brand)}
 
 /* Flat data-portal finish */
+
 .whelp{background:linear-gradient(135deg,#fff8e8,#fdf1d6);border:1px solid #ecd39b;border-left:5px solid var(--gold);border-radius:6px;padding:14px 16px}
 .whelp b{display:block;font-family:var(--display);font-size:16px;font-weight:800;color:#7a5410;margin-bottom:4px}
 .whelp p{margin:0;font-size:15px;line-height:1.55;color:var(--ink)}
@@ -158,8 +159,6 @@ footer a{color:var(--brand)}
 .band::before{content:"";position:absolute;inset:-40% -10%;z-index:-1;background:radial-gradient(40% 60% at 20% 50%,rgba(242,193,78,.08),transparent 70%),radial-gradient(35% 55% at 80% 40%,rgba(95,174,98,.14),transparent 70%);animation:wjDrift 16s ease-in-out infinite alternate}
 @keyframes wjDrift{from{transform:translateX(-6%)}to{transform:translateX(6%)}}
 .band .badge{position:relative;overflow:hidden}
-.band .badge::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,240,200,.45),transparent);animation:wjShine 7s ease-in-out infinite}
-@keyframes wjShine{0%,70%{left:-60%}100%{left:130%}}
 figure.card{position:relative}
 #mapFx{position:absolute;pointer-events:none}
 @media (prefers-reduced-motion:reduce){.band::before,.band .badge::after{animation:none}.band .badge::after{display:none}}
@@ -298,6 +297,27 @@ main.inner{gap:14px}
 .kr{border-left:0!important}
 .kr h2{border-left:4px solid var(--brand);padding-left:10px;line-height:1.2}
 @media (max-width:560px){.facts{gap:8px}.fact b{font-size:20px!important}.stiles .srow{padding:8px}.stiles .srow b{font-size:17px}.views button{padding:10px 12px!important;font-size:15px}}
+/* Exhibition finish: depth, colour accents and light, without moving anything */
+.card,.tbox,.fact,.fact+.fact,.kr{box-shadow:0 1px 2px rgba(15,40,45,.05),0 8px 24px rgba(15,40,45,.07)!important}
+.fact,.fact+.fact{border-top:4px solid var(--c,var(--brand))!important;position:relative;overflow:hidden}
+.fact:nth-child(1){--c:var(--g3)}.fact:nth-child(2){--c:var(--fail)}.fact:nth-child(3){--c:var(--brand)}.fact:nth-child(4){--c:var(--gold)}
+.band h1{text-shadow:0 2px 18px rgba(0,0,0,.25)}
+.verdict{box-shadow:0 6px 18px rgba(15,40,45,.08)}
+.verdict.pass{background:linear-gradient(135deg,#e6f5e9,#d3ecd8)!important}
+.verdict.fail{background:linear-gradient(135deg,#fbe7e5,#f5d3cf)!important}
+.verdict.wait{background:linear-gradient(135deg,#faf0d9,#f3e2bb)!important}
+.cost{background:linear-gradient(135deg,#e3f0f2,#d2e6ea)!important;box-shadow:0 6px 18px rgba(15,40,45,.07)}
+.tour button[aria-pressed="true"]{box-shadow:0 6px 16px rgba(15,76,92,.28)!important}
+.tour button:not([aria-pressed="true"]):hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(15,40,45,.1)!important}
+.tour button{transition:transform .15s,box-shadow .15s,background .15s!important}
+.views button[aria-pressed=true]{border-bottom-width:4px!important}
+.crank button{transition:transform .15s,box-shadow .15s,border-color .15s}
+.crank button:hover{transform:translateX(3px)}
+.crank button[aria-pressed=true]{box-shadow:0 6px 16px rgba(15,76,92,.18)}
+.crank button.host[aria-pressed=true]{box-shadow:0 6px 18px rgba(184,134,43,.28)}
+.whelp{box-shadow:0 6px 18px rgba(184,134,43,.14)}
+.gsum .gc{box-shadow:0 2px 6px rgba(15,40,45,.06)}
+@media (prefers-reduced-motion:reduce){.tour button:hover,.crank button:hover{transform:none!important}}
 </style>
 </head>
 <body>

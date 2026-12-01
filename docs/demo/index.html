@@ -558,8 +558,8 @@ if("serviceWorker" in navigator&&location.protocol==="https:"){try{navigator.ser
 
 /* Count the headline figures up on load, and replay small entrances when the verdict or city changes. */
 (function(){const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
- let gen=0;function countUp(){if(calm)return;const g=++gen;document.querySelectorAll(".fact b").forEach(el=>{const fin=el.textContent;const nums=[...fin.matchAll(/\d+(?:[.,]\d+)?/g)];if(!nums.length)return;const t0=performance.now(),D=1100;
-  (function step(t){if(g!==gen)return;const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);let out="",last=0;for(const m of nums){const v=parseFloat(m[0].replace(",","."));const dec=(m[0].split(/[.,]/)[1]||"").length;out+=fin.slice(last,m.index)+(v*e).toFixed(dec);last=m.index+m[0].length}el.textContent=k<1?out+fin.slice(last):fin;if(k<1)requestAnimationFrame(step)})(t0)})}
+ let gen=0;function countUp(){if(calm)return;const g=++gen;document.querySelectorAll(".fact b").forEach(el=>{if(!el.hasAttribute("data-t")){if(!el.dataset.fin)el.dataset.fin=el.textContent}const fin=el.hasAttribute("data-t")?el.textContent:el.dataset.fin;const nums=[...fin.matchAll(/\d+(?:[.,]\d+)?/g)];if(!nums.length)return;const t0=performance.now(),D=1100;
+  (function step(t){if(g!==gen){if(!el.hasAttribute("data-t"))el.textContent=fin;return}const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);let out="",last=0;for(const m of nums){const v=parseFloat(m[0].replace(",","."));const dec=(m[0].split(/[.,]/)[1]||"").length;out+=fin.slice(last,m.index)+(v*e).toFixed(dec);last=m.index+m[0].length}el.textContent=k<1?out+fin.slice(last):fin;if(k<1)requestAnimationFrame(step)})(t0)})}
  window.wjCountUp=countUp;
  function replay(el,c){if(calm||!el)return;el.classList.remove(c);void el.offsetWidth;el.classList.add(c)}
  const tt=document.getElementById("stTitle");if(tt)new MutationObserver(()=>{replay(document.getElementById("verdict"),"wj-pop");replay(document.getElementById("cost"),"wj-pop")}).observe(tt,{childList:true,characterData:true,subtree:true});

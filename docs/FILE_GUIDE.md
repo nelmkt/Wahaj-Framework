@@ -168,6 +168,8 @@ Descriptions of scripts are the first sentence of each script's own docstring. D
 | `fetch_landcover.py` | Fetch the land-cover labels straight from Earth Engine — no asset upload, no Drive export. |
 | `gee_monthly_isolation.py` | Export endpoint monthly NDVI and a complete 30 m greening-neighborhood screen. |
 | `landsat_scenes.py` | Find the Landsat scenes behind your LST CSV, and export the same columns for other dates. |
+| `seoul_stage1_lst.js` | Stage 1 only for Seoul: summer land surface temperature (Landsat 8 and 9, 2023 to 2025) inside the city boundary, averaged by vegetation class. Descriptive; feeds the demo map. |
+| `world_cities_stage1_lst.js` | Stage 1 only for eight more cities (Busan, Jeddah, Riyadh, Dubai, Cairo, Tokyo, Phoenix, Madrid) over each GHSL 2020 urban centre. Descriptive; feeds the demo maps. |
 
 | `gee_r1_lst_reretrieval.py` | LST re-retrieval with a vegetation-following emissivity from the Collection 2 radiance layers. Not yet run. |
 
@@ -411,3 +413,10 @@ Descriptions of scripts are the first sentence of each script's own docstring. D
 | File | Purpose |
 | --- | --- |
 | `MANUSCRIPT_V8_FOLLOWUP2.md`, `…3.md`, `…4.md`, `…6.md`, `SUPPLEMENT_RELATIVE_SPREAD_V8_FOLLOWUP3.md` | superseded v8 drafts read by four text checks; not the paper (see `manuscript/README.md`) |
+
+## docs/demo
+
+| File | What it is |
+|---|---|
+| `index.html` | The live bilingual (English and Korean) demo: Jeddah gate explorer with costs in Korean won, and stage 1 maps for nine cities. Works offline as a single file. |
+| `sw.js`, `manifest.webmanifest`, `icon-192.png`, `icon-512.png` | Let the demo install on a tablet and keep working without internet after one visit. |

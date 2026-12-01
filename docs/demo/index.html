@@ -135,22 +135,18 @@ footer{padding-top:12px;border-top:1px solid var(--rule);font-size:14px;color:va
 footer a{color:var(--brand)}
 
 /* Flat data-portal finish */
-/* Korean public data portal style */
-.band{background:#fff;color:var(--ink);box-shadow:none;border-top:5px solid var(--brand);border-bottom:1px solid #d9dee4}
-.band h1{color:var(--brand)}
-.band .tag{color:var(--grey);opacity:1}
-.band .badge{color:#8a5f12;border-color:#d9b46a;background:#fff8e8;border-radius:4px}
-.band .lang{border:1px solid var(--brand);border-radius:4px}
-.band .lang button{color:var(--brand)}
-.band .lang button[aria-pressed="true"]{background:var(--brand);color:#fff}
-.band .lang button:not([aria-pressed="true"]):hover{background:var(--brand-soft)}
-.mast{padding-block:16px 16px!important}
-.crumbbar{background:var(--brand);color:#d6e7ec}
+/* Header colours as in the original demo: teal band, gold rule, light page */
+html,body{background:#f4f6f5}
+.crumbbar{background:#fff;border-bottom:1px solid var(--rule);color:var(--grey)}
 .crumb{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;align-items:center;font-size:13.5px;padding-block:9px}
 .crumb i{font-style:normal;margin:0 8px;opacity:.6}
-.crumb b{color:#fff;font-weight:600}
-.crumb .stamp{font-size:12.5px;opacity:.9}
-.tour{display:grid!important;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:14px!important;align-items:stretch!important}
+.crumb b{color:var(--brand);font-weight:600}
+.crumb .stamp{font-size:12.5px}
+#viewJ{display:flex;flex-direction:column;gap:18px;margin-top:8px}
+.tbox{background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:16px 18px;display:flex;flex-direction:column;gap:14px}
+.tbox .gsum{margin:0!important;padding-top:14px;border-top:1px solid var(--rule);gap:10px 12px!important}
+.tbox .gsum .gc{padding:5px 12px}
+.tour{display:grid!important;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:16px!important;align-items:stretch!important}
 .tour strong{align-self:center;margin-right:6px}
 .tour button{justify-content:flex-start;padding:10px 14px 10px 10px!important;min-height:48px}
 @media (max-width:760px){.tour{grid-template-columns:1fr}}
@@ -167,7 +163,6 @@ footer a{color:var(--brand)}
 .gsum{gap:10px!important;margin:4px 0 6px!important}
 .views button+button{margin-left:6px}
 
-html,body{background:#f3f5f7}
 .band{box-shadow:inset 0 -3px 0 var(--gold)}
 main.inner{gap:14px}
 .card{border-radius:6px;border-color:#dfe3e8;box-shadow:none}
@@ -231,6 +226,7 @@ main.inner{gap:14px}
   <div class="views" role="tablist"><button type="button" id="vwJ" aria-pressed="true" data-t="vwJ"></button><button type="button" id="vwC" aria-pressed="false"><span data-t="vwC"></span><i data-t="vwCn"></i></button></div>
 
   <div id="viewJ">
+  <div class="tbox">
   <div class="tour" role="group" aria-label="Guided tour">
     <strong data-t="tour"></strong>
     <button type="button" data-step="1" data-t="t1"></button>
@@ -239,6 +235,7 @@ main.inner{gap:14px}
   </div>
 
   <p class="gsum" id="gSum" aria-live="polite"></p>
+  </div>
 
   <div class="cols">
     <figure class="card"><h3 class="ch" data-t="hMap"></h3>

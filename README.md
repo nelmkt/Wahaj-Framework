@@ -59,13 +59,13 @@ docs/            technical details, file guide, data notes, audits and the demo
 manuscript/      superseded drafts that the tests read
 ```
 
-If you just want the idea, try the [live demo](https://nelmkt.github.io/Wahaj-Framework/demo/). For every reported number and the script behind it, see [`REPRODUCE.md`](REPRODUCE.md). Methods notes, tests and data sources are in [`docs/TECHNICAL_DETAILS.md`](docs/TECHNICAL_DETAILS.md), and [`docs/FILE_GUIDE.md`](docs/FILE_GUIDE.md) explains what each file is.
+If you just want the idea, try the [live demo](https://nelmkt.github.io/Wahaj-Framework/demo/), in English or Korean. It lets you test the gate on Jeddah's sites, shows what each degree of cooling costs in water and energy (in Korean won), and maps summer surface temperature in nine cities. For every reported number and the script behind it, see [`REPRODUCE.md`](REPRODUCE.md). Methods notes, tests and data sources are in [`docs/TECHNICAL_DETAILS.md`](docs/TECHNICAL_DETAILS.md), and [`docs/FILE_GUIDE.md`](docs/FILE_GUIDE.md) explains what each file is.
 
 You'll see files ending in `_v2`, `_v3_oldrecipe`, `_prior`, `_INVALID` or `_PRINTFAIL`. Those are older versions I kept on purpose as an audit trail; the audit scripts and checksum manifests point to them, so please leave them where they are.
 
 ## What it doesn't do
 
-It measures land surface temperature, not air temperature or how comfortable people feel. The water and energy numbers rely on assumed irrigation rates rather than metered records. And it has only been applied to Jeddah so far: the workflow should carry over to other hot, dry cities, but Jeddah's numbers won't. There's more on this under [Interpretation and portability](docs/TECHNICAL_DETAILS.md#interpretation-and-portability).
+It measures land surface temperature, not air temperature or how comfortable people feel. The water and energy numbers rely on assumed irrigation rates rather than metered records. And the full framework has only been applied to Jeddah so far. Stage 1 (the satellite temperature map) has also been run on eight more cities, including Seoul and Busan, and you can explore them in the demo; the later stages need each city's own planting and irrigation records, and Jeddah's numbers won't carry over. There's more on this under [Interpretation and portability](docs/TECHNICAL_DETAILS.md#interpretation-and-portability).
 
 ## Citing
 
@@ -81,6 +81,10 @@ It measures land surface temperature, not air temperature or how comfortable peo
 ```
 
 You can also use "Cite this repository" on GitHub, which reads [`CITATION.cff`](CITATION.cff).
+
+## Patent
+
+Wahaj is filed with the Saudi Authority for Intellectual Property, Patent No. 69166665.
 
 ## Licence and contact
 

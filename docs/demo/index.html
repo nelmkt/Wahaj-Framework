@@ -273,7 +273,6 @@ main.inner{gap:14px}
     <div class="lang" role="group" aria-label="Language"><button type="button" id="btnEn">English</button><button type="button" id="btnKo" lang="ko">한국어</button></div>
   </div>
 </div></div>
-<div class="crumbbar"><div class="inner crumb"><span><span data-t="bc0"></span><i>›</i><span data-t="bc1"></span><i>›</i><b id="bcJ" data-t="vwJ"></b><b id="bcC" data-t="vwC" hidden></b></span><span class="stamp" data-t="stamp"></span></div></div>
 
 <main class="inner">
   <p class="intro" data-t="intro"></p>
@@ -533,7 +532,7 @@ document.getElementById("set").onchange=e=>{S.set=e.target.value;S.step=0;render
 document.getElementById("dose").onchange=e=>{S.dose=e.target.value;S.step=0;render()};
 document.getElementById("tol").oninput=e=>{S.tol=+e.target.value;S.step=0;render()};
 render();renderCity();
-function setView(v){document.querySelector(".intro").hidden=v!=="J";document.getElementById("bcJ").hidden=v!=="J";document.getElementById("bcC").hidden=v!=="C";document.getElementById("viewJ").hidden=v!=="J";document.getElementById("viewC").hidden=v!=="C";document.getElementById("vwJ").setAttribute("aria-pressed",String(v==="J"));document.getElementById("vwC").setAttribute("aria-pressed",String(v==="C"));}
+function setView(v){document.querySelector(".intro").hidden=v!=="J";document.getElementById("viewJ").hidden=v!=="J";document.getElementById("viewC").hidden=v!=="C";document.getElementById("vwJ").setAttribute("aria-pressed",String(v==="J"));document.getElementById("vwC").setAttribute("aria-pressed",String(v==="C"));}
 document.getElementById("vwJ").addEventListener("click",()=>setView("J"));document.getElementById("vwC").addEventListener("click",()=>setView("C"));
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
 if("serviceWorker" in navigator&&location.protocol==="https:"){try{navigator.serviceWorker.register("sw.js")}catch(e){}}

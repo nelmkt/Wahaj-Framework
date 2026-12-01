@@ -135,6 +135,17 @@ footer{padding-top:12px;border-top:1px solid var(--rule);font-size:14px;color:va
 footer a{color:var(--brand)}
 
 /* Flat data-portal finish */
+/* Booth glow: slow warm light across the header, a shine on the patent label, pulsing rings on the selected sites */
+.band{position:relative;overflow:hidden;isolation:isolate}
+.band::before{content:"";position:absolute;inset:-40% -10%;z-index:-1;background:radial-gradient(40% 60% at 20% 50%,rgba(242,193,78,.16),transparent 70%),radial-gradient(35% 55% at 80% 40%,rgba(95,174,98,.14),transparent 70%);animation:wjDrift 16s ease-in-out infinite alternate}
+@keyframes wjDrift{from{transform:translateX(-6%)}to{transform:translateX(6%)}}
+.band .badge{position:relative;overflow:hidden}
+.band .badge::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,240,200,.45),transparent);animation:wjShine 7s ease-in-out infinite}
+@keyframes wjShine{0%,70%{left:-60%}100%{left:130%}}
+figure.card{position:relative}
+#mapFx{position:absolute;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.band::before,.band .badge::after{animation:none}.band .badge::after{display:none}}
+
 /* Motion: small, quick, and off for people who ask for reduced motion */
 @keyframes wjPop{from{opacity:.35;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes wjGrow{from{width:0}}
@@ -317,7 +328,7 @@ main.inner{gap:14px}
 
   <div class="cols">
     <figure class="card"><h3 class="ch" data-t="hMap"></h3>
-      <canvas id="map" width="880" height="980" role="img" aria-label="Map of Jeddah's greened cells"></canvas>
+      <canvas id="mapFx" aria-hidden="true"></canvas><canvas id="map" width="880" height="980" role="img" aria-label="Map of Jeddah's greened cells"></canvas>
       <figcaption data-t="cap"></figcaption>
     </figure>
 
@@ -552,7 +563,7 @@ if("serviceWorker" in navigator&&location.protocol==="https:"){try{navigator.ser
 (function(){let idle,tick,i=0,on=false;const pill=document.getElementById("autoPill");
  const seq=[()=>{setView("J");document.querySelector('.tour button[data-step="1"]').click()},()=>document.querySelector('.tour button[data-step="2"]').click(),()=>document.querySelector('.tour button[data-step="3"]').click(),
   ...["seoul","busan","tokyo","phoenix","jeddah"].map(k=>()=>{setView("C");CITY=k;renderCity()}),()=>{setView("J");document.querySelector('.tour button[data-step="2"]').click()}];
- function stop(){if(on){on=false;clearInterval(tick);pill.hidden=true}clearTimeout(idle);idle=setTimeout(start,40000)}
+ function stop(){if(on){on=false;clearInterval(tick);pill.hidden=true}clearTimeout(idle);idle=setTimeout(start,25000)}
  function start(){on=true;i=0;if(window.wjCountUp)wjCountUp();pill.textContent=L().auto;pill.hidden=false;window.scrollTo({top:0,behavior:"smooth"});seq[i++]();tick=setInterval(()=>{seq[i%seq.length]();i++},6000)}
  ["pointerdown","keydown","wheel","touchstart"].forEach(ev=>addEventListener(ev,stop,{passive:true}));stop();})();
 
@@ -566,6 +577,15 @@ if("serviceWorker" in navigator&&location.protocol==="https:"){try{navigator.ser
  const im=document.getElementById("sImg");if(im)im.addEventListener("load",()=>replay(im,"wj-fade"));
  if(document.readyState==="complete")setTimeout(countUp,250);else addEventListener("load",()=>setTimeout(countUp,250));
  ["btnEn","btnKo"].forEach(id=>document.getElementById(id).addEventListener("click",()=>{gen++;setTimeout(countUp,0)}));})();
+
+/* Pulsing rings on the sites of the selected class, drawn on a see-through layer above the map. */
+(function(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const fx=document.getElementById("mapFx"),g=fx.getContext("2d");
+ function fit(){fx.width=cv.width;fx.height=cv.height;fx.style.left=cv.offsetLeft+"px";fx.style.top=cv.offsetTop+"px";fx.style.width=cv.clientWidth+"px";fx.style.height=cv.clientHeight+"px"}
+ addEventListener("resize",fit);fit();
+ function frame(t){if(!document.hidden&&cv.offsetParent){if(fx.style.width!==cv.clientWidth+"px")fit();g.clearRect(0,0,fx.width,fx.height);const ph=(t%1800)/1800;
+  g.lineWidth=2.5;g.strokeStyle=`rgba(184,134,43,${(1-ph)*.85})`;g.beginPath();
+  for(const[a,b,p,s2]of MAP.pts){if((s2?"bu":"out")!==S.set||doseOf(p)!==S.dose)continue;const q=P(a,b);g.moveTo(q[0]+7+ph*16,q[1]);g.arc(q[0],q[1],7+ph*16,0,7)}g.stroke()}
+  requestAnimationFrame(frame)}requestAnimationFrame(frame)})();
 </script>
 
 </body>

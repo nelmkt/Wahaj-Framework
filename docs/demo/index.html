@@ -151,7 +151,7 @@ footer a{color:var(--brand)}
 
 /* Booth glow: slow warm light across the header, a shine on the patent label, pulsing rings on the selected sites */
 .band{position:relative;overflow:hidden;isolation:isolate}
-.band::before{content:"";position:absolute;inset:-40% -10%;z-index:-1;background:radial-gradient(40% 60% at 20% 50%,rgba(242,193,78,.16),transparent 70%),radial-gradient(35% 55% at 80% 40%,rgba(95,174,98,.14),transparent 70%);animation:wjDrift 16s ease-in-out infinite alternate}
+.band::before{content:"";position:absolute;inset:-40% -10%;z-index:-1;background:radial-gradient(40% 60% at 20% 50%,rgba(242,193,78,.08),transparent 70%),radial-gradient(35% 55% at 80% 40%,rgba(95,174,98,.14),transparent 70%);animation:wjDrift 16s ease-in-out infinite alternate}
 @keyframes wjDrift{from{transform:translateX(-6%)}to{transform:translateX(6%)}}
 .band .badge{position:relative;overflow:hidden}
 .band .badge::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,240,200,.45),transparent);animation:wjShine 7s ease-in-out infinite}

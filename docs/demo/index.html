@@ -322,6 +322,9 @@ main.inner{gap:14px}
 .pat .badge{display:inline-block;margin:0!important}
 .ptitle{font-size:13px;color:#cfe3e8;opacity:.85;font-style:italic;max-width:46ch;line-height:1.35}
 @media (max-width:560px){.ptitle{font-size:12px}}
+.band .badge::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,240,200,.45),transparent);animation:wjShine 7s ease-in-out infinite}
+@keyframes wjShine{0%,70%{left:-60%}100%{left:130%}}
+@media (prefers-reduced-motion:reduce){.band .badge::after{display:none}}
 </style>
 </head>
 <body>

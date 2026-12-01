@@ -71,8 +71,8 @@ main.inner{padding-block:20px 36px;display:flex;flex-direction:column;gap:18px}
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--rule)}
 @media (max-width:980px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.facts .fact b{font-size:21px}.facts .fact span{font-size:12.5px;line-height:1.35}.fact{padding:10px 10px 10px 0!important}}
-.cchips{margin-top:12px}
-@media (max-width:560px){.cchips{grid-template-columns:repeat(3,1fr);gap:8px}.cchips button{padding:8px 8px 8px 11px;grid-template-columns:1fr}.cchips u{grid-row:auto;grid-column:auto;justify-self:start;font-size:12px;padding:2px 6px;margin-top:4px}.cchips em{grid-row:auto}}
+.cchips{margin-top:14px}
+@media (max-width:560px){.cchips{grid-template-columns:repeat(3,1fr);gap:8px}}
 .fact.won b{color:var(--gold)}
 .cost{margin:10px 0 6px;padding:12px 14px;border-radius:8px;background:var(--brand-soft);border-left:5px solid var(--gold)}
 .cost .cv{font-family:var(--display);font-weight:800;font-size:24px;color:var(--brand);line-height:1.2}
@@ -84,7 +84,7 @@ main.inner{padding-block:20px 36px;display:flex;flex-direction:column;gap:18px}
 .fact span{font-size:14px;color:var(--grey)}
 .fact:nth-child(1) b{color:var(--g3)}.fact:nth-child(2) b{color:var(--fail)}.fact:nth-child(3) b{color:var(--brand)}
 .tour{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.tour strong{font-size:15px;margin-right:4px;flex-basis:100%}
+.tour strong{font-size:15px;margin-right:4px}
 .tour button{font:inherit;font-size:14.5px;font-weight:500;border:1px solid var(--rule);color:var(--ink);background:var(--panel);border-radius:8px;padding:8px 16px 8px 8px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;box-shadow:0 1px 2px rgba(19,32,30,.06);transition:background .15s,border-color .15s}
 .tour button i{font-style:normal;font-family:var(--display);font-weight:800;font-size:13px;width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--brand-soft);color:var(--brand)}
 .tour button:hover{border-color:var(--brand);background:#f7fbfc}
@@ -109,7 +109,7 @@ select:hover{border-color:var(--brand)}
 .vi svg{width:18px;height:18px}
 .act{margin:10px 0 0;padding-top:9px;border-top:1px solid rgba(19,32,30,.12);font-size:14.5px;color:var(--ink)}
 .act b{font-weight:700}
-.gsum{margin:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14.5px;color:var(--grey)}
+.gsum{margin:0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:14.5px;color:var(--grey)}
 .gsum .gc{display:inline-flex;align-items:center;gap:6px;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid currentColor;background:var(--panel)}
 .gsum .gc.pass{color:var(--pass);background:var(--pass-bg)}.gsum .gc.fail{color:var(--fail);background:var(--fail-bg)}.gsum .gc.wait{color:var(--wait);background:var(--wait-bg)}
 .gsum .gc b{font-family:var(--display);font-weight:800}
@@ -134,97 +134,71 @@ svg text{font-family:var(--font);font-size:12px;fill:var(--grey)}
 footer{padding-top:12px;border-top:1px solid var(--rule);font-size:14px;color:var(--grey);display:flex;flex-wrap:wrap;gap:4px 24px}
 footer a{color:var(--brand)}
 
-/* Dashboard look */
+/* Elevated finish */
 html,body{background:#eef2f1}
-.band{position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(10,40,48,.25)}
-.mast{padding-block:12px 10px!important}
-.brandbox{display:flex;gap:12px;align-items:center}
-.logo{width:44px;height:44px;flex:none}
-h1{font-size:clamp(24px,3vw,30px)!important}
-.tag{font-size:14px!important;margin-top:3px!important;opacity:.85}
-.badge{margin:0!important}
-nav.views{margin:0 auto!important;padding-bottom:0;display:flex;gap:4px!important}
-nav.views button{display:inline-flex;align-items:center;gap:8px;border:0!important;border-radius:10px 10px 0 0!important;background:transparent!important;color:#cfe3e8!important;padding:10px 18px!important;min-height:44px;font-size:15px}
-nav.views button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-nav.views button:hover{color:#fff!important;background:rgba(255,255,255,.08)!important}
-nav.views button[aria-pressed=true]{background:#eef2f1!important;color:var(--brand)!important}
-main.inner{gap:16px;padding-top:18px}
 .facts{border:0!important;gap:14px}
-.fact,.fact+.fact{background:var(--panel);border:1px solid var(--rule)!important;border-radius:14px;padding:14px 16px 14px!important;position:relative;box-shadow:0 1px 2px rgba(19,32,30,.05),0 6px 18px rgba(19,32,30,.05);border-top:4px solid var(--c,var(--brand))!important}
+.fact,.fact+.fact{background:var(--panel);border:1px solid var(--rule)!important;border-top:4px solid var(--c,var(--brand))!important;border-radius:14px;padding:14px 16px!important;box-shadow:0 1px 2px rgba(19,32,30,.05),0 8px 22px rgba(19,32,30,.06)}
 .fact:nth-child(1){--c:var(--g3)}.fact:nth-child(2){--c:var(--fail)}.fact:nth-child(3){--c:var(--brand)}.fact:nth-child(4){--c:var(--gold)}
-.ki{position:absolute;top:12px;right:12px;width:30px;height:30px;padding:6px;border-radius:9px;fill:none;stroke:var(--c);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;background:color-mix(in srgb,var(--c) 12%,#fff)}
-.fact b{padding-right:36px;font-size:25px!important}
-.card{border-radius:14px}
-.ch{margin:0 0 12px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--grey);display:flex;align-items:center;gap:8px}
-.ch::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--gold)}
-html:lang(ko) .ch{letter-spacing:.02em;font-size:13px}
-.stack{display:flex;flex-direction:column;gap:16px;min-width:0}
-.tour.card{padding:14px 16px}
-.tour .gsum{flex-basis:100%;margin-top:2px}
-.cost.card{margin:0;border-left:5px solid var(--gold);background:linear-gradient(135deg,#fff 0%,#fbf5e8 100%)}
-.cost .cv{font-size:30px!important;color:var(--gold)!important}
+.card{border-radius:14px;box-shadow:0 1px 2px rgba(19,32,30,.05),0 10px 26px rgba(19,32,30,.07)}
+.views button{border-radius:12px;box-shadow:0 2px 6px rgba(15,76,92,.12);transition:transform .15s,box-shadow .15s}
+.views button:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(15,76,92,.18)}
+.views button[aria-pressed=true]{box-shadow:0 6px 16px rgba(15,76,92,.3)}
+.tour button{border-radius:10px;transition:transform .15s,box-shadow .15s,background .15s}
+.tour button:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(19,32,30,.1)}
 .verdict{border-radius:10px!important}
+.cost{border-radius:10px;padding:14px 16px}
+.cost .cv{font-size:28px!important}
 .stiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
 .stiles .srow{flex-direction:column;gap:2px;border:1px solid var(--rule);border-radius:12px;padding:12px;background:#fafcfb;align-items:flex-start}
 .stiles .srow b{min-width:0;font-size:24px}
 .stiles .srow span{font-size:12.5px;line-height:1.35}
-.seoul .sinfo{background:var(--panel)}
 .kr{border-left:0!important}
-@media (max-width:560px){
- .mast{gap:8px!important}.tag{display:none}.logo{width:36px;height:36px}
- .right{width:100%;justify-content:space-between}
- .band{position:static}nav.views button{padding:9px 10px!important;font-size:14px;flex:1;justify-content:center;white-space:nowrap}nav.views button i{display:none}.fact b{font-size:20px!important}
- .facts{gap:10px}.ki{width:24px;height:24px;padding:4px;top:10px;right:10px}.fact b{padding-right:26px}
- .stiles{gap:6px}.stiles .srow{padding:8px}.stiles .srow b{font-size:18px}
-}
+@media (max-width:560px){.facts{gap:10px}.fact b{font-size:20px!important}.stiles{gap:6px}.stiles .srow{padding:8px}.stiles .srow b{font-size:18px}}
 </style>
 </head>
 <body>
 
 
 <div class="band"><div class="inner mast">
-  <div class="brandbox">
-    <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#fff" fill-opacity=".12"/><circle cx="20" cy="17" r="7" fill="#f2c14e"/><g stroke="#f2c14e" stroke-width="2.4" stroke-linecap="round"><path d="M20 4v3M8 17H5M35 17h-3M11 8l2 2M29 8l-2 2"/></g><path d="M8 33c5-6 10-6 12-3s7 3 12-3" fill="none" stroke="#8fd19e" stroke-width="3" stroke-linecap="round"/></svg>
-    <div><h1 id="title">Wahaj<small lang="ko">와하지</small></h1>
-    <p class="tag" data-t="tag"></p></div>
+  <div>
+    <h1 id="title">Wahaj<small lang="ko">와하지</small></h1>
+    <p class="tag" data-t="tag"></p>
+    <p class="badge" data-t="badge"></p>
   </div>
   <div class="right">
-    <p class="badge" data-t="badge"></p>
     <div class="lang" role="group" aria-label="Language"><button type="button" id="btnEn">English</button><button type="button" id="btnKo" lang="ko">한국어</button></div>
   </div>
-</div>
-<nav class="inner views" role="tablist"><button type="button" id="vwJ" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12l9-8 9 8M5 10v10h14V10"/></svg><span data-t="vwJ"></span></button><button type="button" id="vwC" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span data-t="vwC"></span><i data-t="vwCn"></i></button></nav>
-</div>
+</div></div>
 
 <main class="inner">
   <p class="intro" data-t="intro"></p>
 
   <div class="facts">
-    <div class="fact"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14V5a2 2 0 014 0v9a4 4 0 11-4 0z"/><path d="M19 8v8m-2.5-2.5L19 16l2.5-2.5"/></svg><b>−1.18 °C</b><span data-t="f1"></span></div>
-    <div class="fact"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5m0 3v.01"/></svg><b data-t="f2n"></b><span data-t="f2"></span></div>
-    <div class="fact"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><b>14 / 744</b><span data-t="f3"></span></div>
-    <div class="fact won"><svg class="ki" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c4 5 6 8 6 11a6 6 0 01-12 0c0-3 2-6 6-11z"/></svg><b data-t="f4n"></b><span data-t="f4"></span></div>
+    <div class="fact"><b>−1.18 °C</b><span data-t="f1"></span></div>
+    <div class="fact"><b data-t="f2n"></b><span data-t="f2"></span></div>
+    <div class="fact"><b>14 / 744</b><span data-t="f3"></span></div>
+    <div class="fact won"><b data-t="f4n"></b><span data-t="f4"></span></div>
   </div>
 
+  <div class="views" role="tablist"><button type="button" id="vwJ" aria-pressed="true" data-t="vwJ"></button><button type="button" id="vwC" aria-pressed="false"><span data-t="vwC"></span><i data-t="vwCn"></i></button></div>
 
   <div id="viewJ">
-  <div class="tour card" role="group" aria-label="Guided tour">
+  <div class="tour" role="group" aria-label="Guided tour">
     <strong data-t="tour"></strong>
     <button type="button" data-step="1" data-t="t1"></button>
     <button type="button" data-step="2" data-t="t2"></button>
     <button type="button" data-step="3" data-t="t3"></button>
-    <p class="gsum" id="gSum" aria-live="polite"></p>
   </div>
 
-  
+  <p class="gsum" id="gSum" aria-live="polite"></p>
+
   <div class="cols">
-    <figure class="card"><h3 class="ch" data-t="hMap"></h3>
+    <figure class="card">
       <canvas id="map" width="880" height="980" role="img" aria-label="Map of Jeddah's greened cells"></canvas>
       <figcaption data-t="cap"></figcaption>
     </figure>
 
-    <div class="stack" aria-live="polite"><div class="card">
-      <h3 class="ch" data-t="hCheck"></h3>
+    <div class="card" aria-live="polite">
       <div class="ctl">
         <label for="set" data-t="lSet"></label>
         <select id="set"><option value="out" data-t="out"></option><option value="bu" data-t="bu"></option></select>
@@ -240,10 +214,8 @@ html:lang(ko) .ch{letter-spacing:.02em;font-size:13px}
         <p id="stWhy"></p>
         <p class="act" id="stAct"></p>
       </div>
-      </div>
-      <div class="cost card" id="cost"><div class="cl" data-t="cTop"></div><div class="cv" id="costV"></div><div class="cs" id="costS"></div></div>
+      <div class="cost" id="cost"><div class="cl" data-t="cTop"></div><div class="cv" id="costV"></div><div class="cs" id="costS"></div></div>
 
-      <div class="card"><h3 class="ch" data-t="hDet"></h3>
       <table>
         <tr><td><span data-t="rCool"></span><small data-t="rCoolS"></small></td><td id="vCool"></td></tr>
         <tr><td><span data-t="rModel"></span><small data-t="rModelS"></small></td><td id="vModel"></td></tr>
@@ -255,7 +227,7 @@ html:lang(ko) .ch{letter-spacing:.02em;font-size:13px}
       <h2 data-t="chartH"></h2>
       <svg id="gapChart" viewBox="0 0 480 78" role="img" aria-label="Model error interval and tolerance band"></svg>
       <p class="small" id="gapNote"></p>
-    </div></div>
+    </div>
   </div>
 
   </div>
@@ -304,7 +276,7 @@ en:{tag:"Satellite evidence before city greening decisions",badge:"Patent No. 69
  f4n:"₩0.5M to ₩1.7M",f4:"water behind each 1 °C of cooling, per year, by site type",
  of:(a,b)=>`${a} of ${b}`,few:"Too few cells",chartH:"Model error on supported cells",noSup:"No supported cells to test",
  gapNote:o=>`Model minus measured cooling, 95% interval. Shaded band: your tolerance. Over all ${o.n} matched cells, supported or not, the model is off by ${o.g} °C (${o.lo} to ${o.hi}).`,
- hCheck:"Model check",hDet:"Site details",hMap:"Greened cells in Jeddah",krH:"Could Wahaj work in other cities?",krP:"Yes. Stage 1 runs on any city with the same free Landsat data; the later stages need local calibration. Pick a city:",
+ krH:"Could Wahaj work in other cities?",krP:"Yes. Stage 1 runs on any city with the same free Landsat data; the later stages need local calibration. Pick a city:",
  cPick:"Explore stage 1 in another city:",cn:{seoul:"Seoul",busan:"Busan",jeddah:"Jeddah",riyadh:"Riyadh",dubai:"Dubai",cairo:"Cairo",tokyo:"Tokyo",phoenix:"Phoenix",madrid:"Madrid"},
  sHf:c=>`${c}, stage 1 only: summer surface temperature`,sSubf:(n,area)=>`Landsat 8 and 9, June to September 2023 to 2025, median of ${n} scenes, 30 m, ${area}`,areaB:"Seoul city boundary",areaC:"its urban area (GHSL 2020)",sNA:"too little area",
  sNotef:c=>`This compares places, not the effect of planting. Measuring what greening adds in ${c} needs Wahaj's later stages with local data.`,
@@ -335,7 +307,7 @@ ko:{tag:"위성 데이터로 검증하는 도시 녹지 의사결정",badge:"특
  f4n:"연 50만~170만 원",f4:"장소 유형별로 1 °C 냉각에 필요한 물값",
  of:(a,b)=>`${b}개 중 ${a}개`,few:"셀 부족",chartH:"판단 가능한 셀에서의 모델 오차",noSup:"검증할 수 있는 셀이 없습니다",
  gapNote:o=>`모델 예측값에서 측정값을 뺀 값, 95% 구간. 음영은 설정한 허용 오차입니다. 판단 가능 여부와 상관없이 매칭 셀 ${o.n}개 전체로 보면 모델 오차는 ${o.g} °C (${o.lo} ~ ${o.hi})입니다.`,
- hCheck:"모델 점검",hDet:"장소 세부 정보",hMap:"제다의 녹화 셀",krH:"다른 도시에도 적용할 수 있을까요?",krP:"네. 1단계는 같은 무료 Landsat 자료로 어느 도시에서나 실행되며, 다음 단계는 현지 보정이 필요합니다. 도시를 골라 보세요:",
+ krH:"다른 도시에도 적용할 수 있을까요?",krP:"네. 1단계는 같은 무료 Landsat 자료로 어느 도시에서나 실행되며, 다음 단계는 현지 보정이 필요합니다. 도시를 골라 보세요:",
  cPick:"다른 도시의 1단계를 살펴보세요:",cn:{seoul:"서울",busan:"부산",jeddah:"제다",riyadh:"리야드",dubai:"두바이",cairo:"카이로",tokyo:"도쿄",phoenix:"피닉스",madrid:"마드리드"},
  sHf:c=>`${c}, 1단계만: 여름철 지표면 온도`,sSubf:(n,area)=>`Landsat 8 및 9, 2023~2025년 6~9월, 장면 ${n}개의 중앙값, 30 m, ${area}`,areaB:"서울시 경계",areaC:"도시 시가지 범위(GHSL 2020)",sNA:"면적 부족",
  sNotef:c=>`이는 장소 간 비교이며, 나무 심기의 효과가 아닙니다. ${c}에서 녹화의 효과를 측정하려면 현지 자료로 와하지의 다음 단계를 거쳐야 합니다.`,
@@ -410,7 +382,7 @@ function renderCity(){const t=L(),c=CITIES[CITY],nm=t.cn[CITY];
  document.getElementById("sB").textContent=f(c.b);document.getElementById("sD").textContent=f(c.d);document.getElementById("sW").textContent=f(c.w);
  document.getElementById("sNote").textContent=t.sNotef(nm);
  const ch=document.getElementById("cChips");ch.replaceChildren();
- for(const k of CITY_ORDER){const b=document.createElement("button");b.type="button";const v=CITIES[k].b,h=Math.max(0,Math.min(1,(v-34)/20));b.style.setProperty("--heat",`hsl(${Math.round(42-42*h)} ${Math.round(78+10*h)}% ${Math.round(52-14*h)}%)`);b.innerHTML=`<b></b><em>${CC[k]}</em><u>${v.toFixed(0)}°</u>`;b.firstChild.textContent=t.cn[k];b.title=t.cn[k];b.setAttribute("aria-pressed",String(k===CITY));b.addEventListener("click",()=>{CITY=k;renderCity()});ch.append(b);}}
+ for(const k of CITY_ORDER){const b=document.createElement("button");b.type="button";const v=CITIES[k].b,h=Math.max(0,Math.min(1,(v-34)/20));b.style.setProperty("--heat",`hsl(${Math.round(42-42*h)} ${Math.round(78+10*h)}% ${Math.round(52-14*h)}%)`);b.innerHTML=`<b></b><em>${CC[k]}</em><u>${v.toFixed(0)}°</u>`;b.firstChild.textContent=t.cn[k];b.setAttribute("aria-pressed",String(k===CITY));b.addEventListener("click",()=>{CITY=k;renderCity()});ch.append(b);}}
 function two(id,a,b){const e=document.getElementById(id);e.replaceChildren(a);if(b){const sm=document.createElement("small");sm.className="rng";sm.textContent=b;e.append(sm)}}
 function render(){
   const t=L();document.documentElement.lang=S.lang;document.getElementById("title").innerHTML=S.lang==="ko"?'와하지<small lang="en">Wahaj</small>':'Wahaj<small lang="ko">와하지</small>';
@@ -439,7 +411,7 @@ document.getElementById("set").onchange=e=>{S.set=e.target.value;S.step=0;render
 document.getElementById("dose").onchange=e=>{S.dose=e.target.value;S.step=0;render()};
 document.getElementById("tol").oninput=e=>{S.tol=+e.target.value;S.step=0;render()};
 render();renderCity();
-function setView(v){document.querySelector(".intro").hidden=v!=="J";document.getElementById("viewJ").hidden=v!=="J";document.getElementById("viewC").hidden=v!=="C";document.getElementById("vwJ").setAttribute("aria-pressed",String(v==="J"));document.getElementById("vwC").setAttribute("aria-pressed",String(v==="C"));}
+function setView(v){document.getElementById("viewJ").hidden=v!=="J";document.getElementById("viewC").hidden=v!=="C";document.getElementById("vwJ").setAttribute("aria-pressed",String(v==="J"));document.getElementById("vwC").setAttribute("aria-pressed",String(v==="C"));}
 document.getElementById("vwJ").addEventListener("click",()=>setView("J"));document.getElementById("vwC").addEventListener("click",()=>setView("C"));
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
 if("serviceWorker" in navigator&&location.protocol==="https:"){try{navigator.serviceWorker.register("sw.js")}catch(e){}}

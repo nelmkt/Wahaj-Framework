@@ -135,6 +135,26 @@ footer{padding-top:12px;border-top:1px solid var(--rule);font-size:14px;color:va
 footer a{color:var(--brand)}
 
 /* Flat data-portal finish */
+/* Korean public data portal style */
+.band{background:#fff;color:var(--ink);box-shadow:none;border-top:5px solid var(--brand);border-bottom:1px solid #d9dee4}
+.band h1{color:var(--brand)}
+.band .tag{color:var(--grey);opacity:1}
+.band .badge{color:#8a5f12;border-color:#d9b46a;background:#fff8e8;border-radius:4px}
+.band .lang{border:1px solid var(--brand);border-radius:4px}
+.band .lang button{color:var(--brand)}
+.band .lang button[aria-pressed="true"]{background:var(--brand);color:#fff}
+.band .lang button:not([aria-pressed="true"]):hover{background:var(--brand-soft)}
+.mast{padding-block:16px 16px!important}
+.crumbbar{background:var(--brand);color:#d6e7ec}
+.crumb{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;align-items:center;font-size:13.5px;padding-block:9px}
+.crumb i{font-style:normal;margin:0 8px;opacity:.6}
+.crumb b{color:#fff;font-weight:600}
+.crumb .stamp{font-size:12.5px;opacity:.9}
+.tour{display:grid!important;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:14px!important;align-items:stretch!important}
+.tour strong{align-self:center;margin-right:6px}
+.tour button{justify-content:flex-start;padding:10px 14px 10px 10px!important;min-height:48px}
+@media (max-width:760px){.tour{grid-template-columns:1fr}}
+
 @media (min-width:900px){.cchips{grid-template-columns:repeat(10,minmax(0,1fr))!important}}
 .cchips button.host{grid-column:span 2;border:2px solid var(--gold);background:#fffaf0;padding:9px 11px}
 .cchips button.host s{text-decoration:none;grid-column:1/3;grid-row:3;margin-top:6px;justify-self:start;font-size:11.5px;font-weight:700;color:#fff;background:var(--gold);border-radius:3px;padding:2px 7px}
@@ -196,6 +216,7 @@ main.inner{gap:14px}
     <div class="lang" role="group" aria-label="Language"><button type="button" id="btnEn">English</button><button type="button" id="btnKo" lang="ko">한국어</button></div>
   </div>
 </div></div>
+<div class="crumbbar"><div class="inner crumb"><span><span data-t="bc0"></span><i>›</i><span data-t="bc1"></span><i>›</i><b id="bcJ" data-t="vwJ"></b><b id="bcC" data-t="vwC" hidden></b></span><span class="stamp" data-t="stamp"></span></div></div>
 
 <main class="inner">
   <p class="intro" data-t="intro"></p>
@@ -304,7 +325,7 @@ en:{tag:"Satellite evidence for municipal greening decisions",badge:"Patent No. 
  f4n:"₩0.5M to ₩1.7M",f4:"water behind each 1 °C of cooling, per year, by site type",
  of:(a,b)=>`${a} of ${b}`,few:"Too few cells",chartH:"Model error on supported cells",noSup:"No supported cells to test",
  gapNote:o=>`Model minus measured cooling, 95% interval. Shaded band: your tolerance. Over all ${o.n} matched cells, supported or not, the model is off by ${o.g} °C (${o.lo} to ${o.hi}).`,
- host:"SIIF 2026 host city",hCheck:"Site check",hMap:"Greened sites, Jeddah",krH:"Could Wahaj work in other cities?",krP:"Yes. Stage 1 runs on any city with the same free Landsat data; the later stages need local calibration. Pick a city:",
+ host:"SIIF 2026 host city",bc0:"Home",bc1:"Greening analysis",stamp:"Data: Landsat 8 and 9, 2014 to 2025",hCheck:"Site check",hMap:"Greened sites, Jeddah",krH:"Could Wahaj work in other cities?",krP:"Yes. Stage 1 runs on any city with the same free Landsat data; the later stages need local calibration. Pick a city:",
  cPick:"Explore stage 1 in another city:",cn:{seoul:"Seoul",busan:"Busan",jeddah:"Jeddah",riyadh:"Riyadh",dubai:"Dubai",cairo:"Cairo",tokyo:"Tokyo",phoenix:"Phoenix",madrid:"Madrid"},
  sHf:c=>`${c}, stage 1 only: summer surface temperature`,sSubf:(n,area)=>`Landsat 8 and 9, June to September 2023 to 2025, median of ${n} scenes, 30 m, ${area}`,areaB:"Seoul city boundary",areaC:"its urban area (GHSL 2020)",sNA:"too little area",
  sNotef:c=>`This compares places, not the effect of planting. Measuring what greening adds in ${c} needs Wahaj's later stages with local data.`,
@@ -335,7 +356,7 @@ ko:{tag:"지자체 녹화 의사결정을 위한 위성 데이터 대시보드",
  f4n:"연 50만~170만 원",f4:"장소 유형별로 1 °C 냉각에 필요한 물값",
  of:(a,b)=>`${b}개 중 ${a}개`,few:"셀 부족",chartH:"판단 가능한 셀에서의 모델 오차",noSup:"검증할 수 있는 셀이 없습니다",
  gapNote:o=>`모델 예측값에서 측정값을 뺀 값, 95% 구간. 음영은 설정한 허용 오차입니다. 판단 가능 여부와 상관없이 매칭 셀 ${o.n}개 전체로 보면 모델 오차는 ${o.g} °C (${o.lo} ~ ${o.hi})입니다.`,
- host:"SIIF 2026 개최 도시",hCheck:"부지 점검",hMap:"제다 녹화 부지",krH:"다른 도시에도 적용할 수 있을까요?",krP:"네. 1단계는 같은 무료 Landsat 자료로 어느 도시에서나 실행되며, 다음 단계는 현지 보정이 필요합니다. 도시를 골라 보세요:",
+ host:"SIIF 2026 개최 도시",bc0:"홈",bc1:"녹화 분석",stamp:"자료 기준: Landsat 8 및 9, 2014~2025년",hCheck:"부지 점검",hMap:"제다 녹화 부지",krH:"다른 도시에도 적용할 수 있을까요?",krP:"네. 1단계는 같은 무료 Landsat 자료로 어느 도시에서나 실행되며, 다음 단계는 현지 보정이 필요합니다. 도시를 골라 보세요:",
  cPick:"다른 도시의 1단계를 살펴보세요:",cn:{seoul:"서울",busan:"부산",jeddah:"제다",riyadh:"리야드",dubai:"두바이",cairo:"카이로",tokyo:"도쿄",phoenix:"피닉스",madrid:"마드리드"},
  sHf:c=>`${c}, 1단계만: 여름철 지표면 온도`,sSubf:(n,area)=>`Landsat 8 및 9, 2023~2025년 6~9월, 장면 ${n}개의 중앙값, 30 m, ${area}`,areaB:"서울시 경계",areaC:"도시 시가지 범위(GHSL 2020)",sNA:"면적 부족",
  sNotef:c=>`이는 장소 간 비교이며, 나무 심기의 효과가 아닙니다. ${c}에서 녹화의 효과를 측정하려면 현지 자료로 와하지의 다음 단계를 거쳐야 합니다.`,
@@ -439,7 +460,7 @@ document.getElementById("set").onchange=e=>{S.set=e.target.value;S.step=0;render
 document.getElementById("dose").onchange=e=>{S.dose=e.target.value;S.step=0;render()};
 document.getElementById("tol").oninput=e=>{S.tol=+e.target.value;S.step=0;render()};
 render();renderCity();
-function setView(v){document.getElementById("viewJ").hidden=v!=="J";document.getElementById("viewC").hidden=v!=="C";document.getElementById("vwJ").setAttribute("aria-pressed",String(v==="J"));document.getElementById("vwC").setAttribute("aria-pressed",String(v==="C"));}
+function setView(v){document.getElementById("bcJ").hidden=v!=="J";document.getElementById("bcC").hidden=v!=="C";document.getElementById("viewJ").hidden=v!=="J";document.getElementById("viewC").hidden=v!=="C";document.getElementById("vwJ").setAttribute("aria-pressed",String(v==="J"));document.getElementById("vwC").setAttribute("aria-pressed",String(v==="C"));}
 document.getElementById("vwJ").addEventListener("click",()=>setView("J"));document.getElementById("vwC").addEventListener("click",()=>setView("C"));
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
 if("serviceWorker" in navigator&&location.protocol==="https:"){try{navigator.serviceWorker.register("sw.js")}catch(e){}}

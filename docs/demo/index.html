@@ -318,6 +318,10 @@ main.inner{gap:14px}
 .whelp{box-shadow:0 6px 18px rgba(184,134,43,.14)}
 .gsum .gc{box-shadow:0 2px 6px rgba(15,40,45,.06)}
 @media (prefers-reduced-motion:reduce){.tour button:hover,.crank button:hover{transform:none!important}}
+.pat{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:12px 0 0}
+.pat .badge{display:inline-block;margin:0!important}
+.ptitle{font-size:13px;color:#cfe3e8;opacity:.85;font-style:italic;max-width:46ch;line-height:1.35}
+@media (max-width:560px){.ptitle{font-size:12px}}
 </style>
 </head>
 <body>
@@ -327,7 +331,7 @@ main.inner{gap:14px}
   <div>
     <h1 id="title">Wahaj<small lang="ko">와하지</small></h1>
     <p class="tag" data-t="tag"></p>
-    <p class="badge" data-t="badge"></p>
+    <p class="pat"><span class="badge" data-t="badge"></span><span class="ptitle" data-t="ptitle"></span></p>
   </div>
   <div class="right">
     <div class="lang" role="group" aria-label="Language"><button type="button" id="btnEn">English</button><button type="button" id="btnKo" lang="ko">한국어</button></div>
@@ -451,7 +455,7 @@ en:{tag:"Satellite evidence for municipal greening decisions",badge:"Patent No. 
  f4n:"₩0.5M to ₩1.7M",f4:"water behind each 1 °C of cooling, per year, by site type",
  of:(a,b)=>`${a} of ${b}`,few:"Too few cells",chartH:"Model error on supported cells",noSup:"No supported cells to test",
  gapNote:o=>`Model minus measured cooling, 95% interval. Shaded band: your tolerance. Over all ${o.n} matched cells, supported or not, the model is off by ${o.g} °C (${o.lo} to ${o.hi}).`,
- host:"SIIF 2026 host city",helpT:"How Wahaj helps here",helpV:(n,g)=>`Dense vegetation in ${n} already runs ${g} °C cooler than roofs and roads. Before the city plants, Wahaj shows which sites deliver that cooling, what each degree costs in water and energy, and whether a model can be trusted there.`,helpD:n=>`${n} has little dense vegetation, so new trees would depend on costly irrigation. Wahaj checks where planting truly cools, and what each degree costs, before the water is committed.`,helpJ:"Wahaj has already run in full here: greening cooled the ground by 1.18 °C per greened pixel, and the gate stopped an unreliable model from guiding planting.",cmpf:(r,v,hot)=>`${v} °C ${hot?"hotter":"cooler"} than ${r}`,insf:(n,p)=>`Roofs and roads in ${n} run ${p.join(" and ")}.`,auto:"Auto tour. Tap anywhere to take over.",p1h:"Method",p1:"ML used only where satellite data confirms it",p2h:"Market",p2:"municipalities and greening programmes",p3h:"Feasibility",p3:"free Landsat data, runs on a laptop, 9 cities done",bc0:"Home",bc1:"Greening analysis",stamp:"Data: Landsat 8 and 9, 2014 to 2025",hCheck:"Site check",hMap:"Greened sites, Jeddah",krH:"Could Wahaj work in other cities?",krP:"Yes. Stage 1 runs on any city with the same free Landsat data; the later stages need local calibration. Pick a city:",
+ host:"SIIF 2026 host city",ptitle:"Evidence-gated assessment of urban greening using remote sensing and machine learning",helpT:"How Wahaj helps here",helpV:(n,g)=>`Dense vegetation in ${n} already runs ${g} °C cooler than roofs and roads. Before the city plants, Wahaj shows which sites deliver that cooling, what each degree costs in water and energy, and whether a model can be trusted there.`,helpD:n=>`${n} has little dense vegetation, so new trees would depend on costly irrigation. Wahaj checks where planting truly cools, and what each degree costs, before the water is committed.`,helpJ:"Wahaj has already run in full here: greening cooled the ground by 1.18 °C per greened pixel, and the gate stopped an unreliable model from guiding planting.",cmpf:(r,v,hot)=>`${v} °C ${hot?"hotter":"cooler"} than ${r}`,insf:(n,p)=>`Roofs and roads in ${n} run ${p.join(" and ")}.`,auto:"Auto tour. Tap anywhere to take over.",p1h:"Method",p1:"ML used only where satellite data confirms it",p2h:"Market",p2:"municipalities and greening programmes",p3h:"Feasibility",p3:"free Landsat data, runs on a laptop, 9 cities done",bc0:"Home",bc1:"Greening analysis",stamp:"Data: Landsat 8 and 9, 2014 to 2025",hCheck:"Site check",hMap:"Greened sites, Jeddah",krH:"Could Wahaj work in other cities?",krP:"Yes. Stage 1 runs on any city with the same free Landsat data; the later stages need local calibration. Pick a city:",
  cPick:"Explore stage 1 in another city:",cn:{seoul:"Seoul",busan:"Busan",jeddah:"Jeddah",riyadh:"Riyadh",dubai:"Dubai",cairo:"Cairo",tokyo:"Tokyo",phoenix:"Phoenix",madrid:"Madrid"},
  sHf:c=>`${c}, stage 1 only: summer surface temperature`,sSubf:(n,area)=>`Landsat 8 and 9, June to September 2023 to 2025, median of ${n} scenes, 30 m, ${area}`,areaB:"Seoul city boundary",areaC:"its urban area (GHSL 2020)",sNA:"too little area",
  sNotef:c=>`This compares places, not the effect of planting. Measuring what greening adds in ${c} needs Wahaj's later stages with local data.`,
@@ -482,7 +486,7 @@ ko:{tag:"지자체 녹화 의사결정을 위한 위성 데이터 대시보드",
  f4n:"연 50만~170만 원",f4:"장소 유형별로 1 °C 냉각에 필요한 물값",
  of:(a,b)=>`${b}개 중 ${a}개`,few:"셀 부족",chartH:"판단 가능한 셀에서의 모델 오차",noSup:"검증할 수 있는 셀이 없습니다",
  gapNote:o=>`모델 예측값에서 측정값을 뺀 값, 95% 구간. 음영은 설정한 허용 오차입니다. 판단 가능 여부와 상관없이 매칭 셀 ${o.n}개 전체로 보면 모델 오차는 ${o.g} °C (${o.lo} ~ ${o.hi})입니다.`,
- host:"SIIF 2026 개최 도시",helpT:"와하지가 할 수 있는 일",helpV:(n,g)=>`${n}에서는 식생이 많은 곳이 이미 지붕과 도로보다 ${g} °C 낮습니다. 와하지는 나무를 심기 전에 어떤 부지에서 그 냉각 효과가 나는지, 1 °C마다 물과 에너지가 얼마나 드는지, 그곳에서 모델을 믿을 수 있는지 보여 줍니다.`,helpD:n=>`${n}에는 식생이 많은 곳이 적어 새 나무는 비싼 관개에 의존하게 됩니다. 와하지는 물을 쓰기 전에 어디에 심어야 실제로 시원해지는지, 1 °C당 비용은 얼마인지 확인합니다.`,helpJ:"이곳에서는 와하지 전체 단계가 이미 실행되었습니다. 녹화 픽셀당 지표면이 1.18 °C 낮아졌고, 검증 게이트가 신뢰할 수 없는 모델이 식재 결정을 이끌지 않도록 막았습니다.",cmpf:(r,v,hot)=>`${r}보다 ${v} °C ${hot?"높습니다":"낮습니다"}`,insf:(n,p)=>`${n}의 지붕과 도로 온도는 `+p.map((x,i)=>i<p.length-1?x.replace(/습니다$/,"고"):x).join(", "),auto:"자동 둘러보기 중입니다. 화면을 누르면 직접 조작할 수 있어요.",p1h:"방법",p1:"위성으로 측정한 냉각과 일치할 때만 머신러닝 사용",p2h:"시장",p2:"사우디부터 한국까지 지자체와 녹화 사업",p3h:"실현 가능성",p3:"무료 Landsat 자료, 일반 컴퓨터, 9개 도시 분석 완료",bc0:"홈",bc1:"녹화 분석",stamp:"자료 기준: Landsat 8 및 9, 2014~2025년",hCheck:"부지 점검",hMap:"제다 녹화 부지",krH:"다른 도시에도 적용할 수 있을까요?",krP:"네. 1단계는 같은 무료 Landsat 자료로 어느 도시에서나 실행되며, 다음 단계는 현지 보정이 필요합니다. 도시를 골라 보세요:",
+ host:"SIIF 2026 개최 도시",ptitle:"원격탐사와 머신러닝을 활용한 검증 게이트 기반 도시 녹화 평가",helpT:"와하지가 할 수 있는 일",helpV:(n,g)=>`${n}에서는 식생이 많은 곳이 이미 지붕과 도로보다 ${g} °C 낮습니다. 와하지는 나무를 심기 전에 어떤 부지에서 그 냉각 효과가 나는지, 1 °C마다 물과 에너지가 얼마나 드는지, 그곳에서 모델을 믿을 수 있는지 보여 줍니다.`,helpD:n=>`${n}에는 식생이 많은 곳이 적어 새 나무는 비싼 관개에 의존하게 됩니다. 와하지는 물을 쓰기 전에 어디에 심어야 실제로 시원해지는지, 1 °C당 비용은 얼마인지 확인합니다.`,helpJ:"이곳에서는 와하지 전체 단계가 이미 실행되었습니다. 녹화 픽셀당 지표면이 1.18 °C 낮아졌고, 검증 게이트가 신뢰할 수 없는 모델이 식재 결정을 이끌지 않도록 막았습니다.",cmpf:(r,v,hot)=>`${r}보다 ${v} °C ${hot?"높습니다":"낮습니다"}`,insf:(n,p)=>`${n}의 지붕과 도로 온도는 `+p.map((x,i)=>i<p.length-1?x.replace(/습니다$/,"고"):x).join(", "),auto:"자동 둘러보기 중입니다. 화면을 누르면 직접 조작할 수 있어요.",p1h:"방법",p1:"위성으로 측정한 냉각과 일치할 때만 머신러닝 사용",p2h:"시장",p2:"사우디부터 한국까지 지자체와 녹화 사업",p3h:"실현 가능성",p3:"무료 Landsat 자료, 일반 컴퓨터, 9개 도시 분석 완료",bc0:"홈",bc1:"녹화 분석",stamp:"자료 기준: Landsat 8 및 9, 2014~2025년",hCheck:"부지 점검",hMap:"제다 녹화 부지",krH:"다른 도시에도 적용할 수 있을까요?",krP:"네. 1단계는 같은 무료 Landsat 자료로 어느 도시에서나 실행되며, 다음 단계는 현지 보정이 필요합니다. 도시를 골라 보세요:",
  cPick:"다른 도시의 1단계를 살펴보세요:",cn:{seoul:"서울",busan:"부산",jeddah:"제다",riyadh:"리야드",dubai:"두바이",cairo:"카이로",tokyo:"도쿄",phoenix:"피닉스",madrid:"마드리드"},
  sHf:c=>`${c}, 1단계만: 여름철 지표면 온도`,sSubf:(n,area)=>`Landsat 8 및 9, 2023~2025년 6~9월, 장면 ${n}개의 중앙값, 30 m, ${area}`,areaB:"서울시 경계",areaC:"도시 시가지 범위(GHSL 2020)",sNA:"면적 부족",
  sNotef:c=>`이는 장소 간 비교이며, 나무 심기의 효과가 아닙니다. ${c}에서 녹화의 효과를 측정하려면 현지 자료로 와하지의 다음 단계를 거쳐야 합니다.`,

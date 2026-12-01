@@ -134,26 +134,41 @@ svg text{font-family:var(--font);font-size:12px;fill:var(--grey)}
 footer{padding-top:12px;border-top:1px solid var(--rule);font-size:14px;color:var(--grey);display:flex;flex-wrap:wrap;gap:4px 24px}
 footer a{color:var(--brand)}
 
-/* Elevated finish */
-html,body{background:#eef2f1}
-.facts{border:0!important;gap:14px}
-.fact,.fact+.fact{background:var(--panel);border:1px solid var(--rule)!important;border-top:4px solid var(--c,var(--brand))!important;border-radius:14px;padding:14px 16px!important;box-shadow:0 1px 2px rgba(19,32,30,.05),0 8px 22px rgba(19,32,30,.06)}
-.fact:nth-child(1){--c:var(--g3)}.fact:nth-child(2){--c:var(--fail)}.fact:nth-child(3){--c:var(--brand)}.fact:nth-child(4){--c:var(--gold)}
-.card{border-radius:14px;box-shadow:0 1px 2px rgba(19,32,30,.05),0 10px 26px rgba(19,32,30,.07)}
-.views button{border-radius:12px;box-shadow:0 2px 6px rgba(15,76,92,.12);transition:transform .15s,box-shadow .15s}
-.views button:hover{transform:translateY(-1px);box-shadow:0 6px 14px rgba(15,76,92,.18)}
-.views button[aria-pressed=true]{box-shadow:0 6px 16px rgba(15,76,92,.3)}
-.tour button{border-radius:10px;transition:transform .15s,box-shadow .15s,background .15s}
-.tour button:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(19,32,30,.1)}
-.verdict{border-radius:10px!important}
-.cost{border-radius:10px;padding:14px 16px}
-.cost .cv{font-size:28px!important}
-.stiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
-.stiles .srow{flex-direction:column;gap:2px;border:1px solid var(--rule);border-radius:12px;padding:12px;background:#fafcfb;align-items:flex-start}
-.stiles .srow b{min-width:0;font-size:24px}
+/* Flat data-portal finish */
+html,body{background:#f3f5f7}
+.band{box-shadow:inset 0 -3px 0 var(--gold)}
+main.inner{gap:14px}
+.card{border-radius:6px;border-color:#dfe3e8;box-shadow:none}
+.facts{border:0!important;gap:10px}
+.fact,.fact+.fact{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:6px;background:var(--panel);border:1px solid #dfe3e8!important;border-radius:6px;padding:14px 16px!important;box-shadow:none}
+.fact span{font-size:13px;color:var(--grey);line-height:1.4}
+.fact b{font-size:26px}
+.views{gap:0!important;border-bottom:1px solid #cfd5dc;margin:8px 0 0!important}
+.views button{border:0!important;border-bottom:3px solid transparent!important;border-radius:0!important;background:transparent!important;color:var(--grey)!important;padding:10px 18px!important;margin-bottom:-1px;box-shadow:none!important;font-size:16px}
+.views button:hover{color:var(--brand)!important}
+.views button[aria-pressed=true]{color:var(--brand)!important;border-bottom-color:var(--brand)!important}
+.views button i{border-radius:3px!important;background:var(--brand-soft)!important;color:var(--brand)!important}
+.tour{gap:8px}
+.tour button{border-radius:4px;box-shadow:none;padding:7px 14px 7px 8px}
+.tour button i{border-radius:3px}
+.gsum .gc{border-radius:4px}
+.verdict{border-radius:4px!important}
+.cost{border-radius:4px;padding:12px 16px}
+.cchips{gap:8px}
+.cchips button{border-radius:6px;box-shadow:none;border-color:#dfe3e8;padding:10px 12px;transition:border-color .15s}
+.cchips button::before{display:none}
+.cchips button:hover{transform:none;box-shadow:none;border-color:var(--brand)}
+.cchips u{background:none;color:var(--heat);padding:0;font-size:16px}
+.cchips button[aria-pressed=true]{background:#f0f7f9;color:var(--brand);border:2px solid var(--brand);padding:9px 11px;box-shadow:none}
+.cchips button[aria-pressed=true] em{color:var(--grey)}
+.stiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:12px;border:1px solid #dfe3e8;border-radius:6px}
+.stiles .srow{flex-direction:column;gap:2px;border:0;padding:12px 14px;align-items:flex-start}
+.stiles .srow+.srow{border-left:1px solid #dfe3e8}
+.stiles .srow b{min-width:0;font-size:22px}
 .stiles .srow span{font-size:12.5px;line-height:1.35}
 .kr{border-left:0!important}
-@media (max-width:560px){.facts{gap:10px}.fact b{font-size:20px!important}.stiles{gap:6px}.stiles .srow{padding:8px}.stiles .srow b{font-size:18px}}
+.kr h2{border-left:4px solid var(--brand);padding-left:10px;line-height:1.2}
+@media (max-width:560px){.facts{gap:8px}.fact b{font-size:20px!important}.stiles .srow{padding:8px}.stiles .srow b{font-size:17px}.views button{padding:10px 12px!important;font-size:15px}}
 </style>
 </head>
 <body>

@@ -135,23 +135,30 @@ footer{padding-top:12px;border-top:1px solid var(--rule);font-size:14px;color:va
 footer a{color:var(--brand)}
 
 /* Flat data-portal finish */
-/* Readable from a few metres away */
+/* Readable from a few metres away, with room to breathe */
+main.inner{gap:22px!important;padding-top:24px!important}
+.facts{gap:14px!important}
+.fact,.fact+.fact{padding:16px 18px!important}
+.crank{gap:8px}
+.crank small{display:none}
+.crank button.host small,.crank button[aria-pressed=true] small{display:block}
+.crank button{padding:9px 12px}
 h1{font-size:clamp(34px,4.6vw,52px)!important}
-.fact b{font-size:34px!important;letter-spacing:-.01em}
+.fact b{font-size:30px!important;letter-spacing:-.01em}
 .fact span{font-size:13.5px!important}
-.fact.won b{font-size:29px!important;white-space:nowrap}
+.fact.won b{font-size:27px!important;white-space:nowrap}
 @media (max-width:1100px){.fact.won b{font-size:24px!important}}
 @media (max-width:560px){.fact.won b{font-size:20px!important;white-space:normal}}
-.views button{font-size:18px!important;font-weight:800!important}
+.views button{font-size:17px!important;font-weight:800!important}
 .views button i{font-size:13px!important;padding:3px 9px!important}
-.tour button{font-size:16px!important;font-weight:600!important}
+.tour button{font-size:15px!important;font-weight:600!important}
 .tour button i{width:28px!important;height:28px!important;font-size:15px!important}
-.verdict .v{font-size:34px!important}
-.cost .cv{font-size:32px!important}
+.verdict .v{font-size:30px!important}
+.cost .cv{font-size:28px!important}
 .crank .bar{height:12px}
 .crank u{font-size:16px}
 .crank .cn b{font-size:16px}
-.srow b{font-size:28px!important}
+.srow b{font-size:26px!important}
 .ch{font-size:16.5px!important}
 @media (max-width:560px){h1{font-size:34px!important}.fact b{font-size:22px!important}.verdict .v{font-size:26px!important}.views button{font-size:16px!important}.srow b{font-size:18px!important}}
 

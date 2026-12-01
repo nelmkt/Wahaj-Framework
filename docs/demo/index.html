@@ -641,7 +641,8 @@ if("serviceWorker" in navigator&&location.protocol==="https:"){try{navigator.ser
   pill.hidden=true;hk.classList.remove("on");void hk.offsetWidth;hk.classList.add("on")}
  function run(){const [f,d]=T[i%T.length];i++;f();tm=setTimeout(run,d)}
  function stop(){if(on){on=false;clearTimeout(tm);pill.hidden=true;hk.classList.remove("on")}clearTimeout(idle);idle=setTimeout(start,25000)}
- function start(){on=true;i=0;pill.textContent=L().auto;if(window.wjCountUp)wjCountUp();run()}
+ const isPhone=()=>Math.min(screen.width,screen.height)<600;
+ function start(){if(isPhone())return;on=true;i=0;pill.textContent=L().auto;if(window.wjCountUp)wjCountUp();run()}
  ["pointerdown","keydown","wheel","touchstart"].forEach(ev=>addEventListener(ev,stop,{passive:true}));stop();})();
 
 /* Count the headline figures up on load, and replay small entrances when the verdict or city changes. */

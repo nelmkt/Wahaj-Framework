@@ -584,7 +584,7 @@ if("serviceWorker" in navigator&&location.protocol==="https:"){try{navigator.ser
  const step=n=>()=>{hook(-1);setView("J");document.querySelector('.tour button[data-step="'+n+'"]').click();scrollTo({top:0,behavior:"smooth"})};
  const city=k=>()=>{hook(-1);setView("C");CITY=k;renderCity();scrollTo({top:0,behavior:"smooth"})};
  const cost=()=>{hook(-1);setView("J");document.querySelector('.tour button[data-step="2"]').click();document.getElementById("cost").scrollIntoView({behavior:"smooth",block:"center"})};
- const T=[[()=>hook(0),5000],[step(2),6000],[()=>hook(1),5000],[step(1),6000],[()=>hook(2),5000],[cost,6000],[()=>hook(3),5000],[city("seoul"),6000],[city("busan"),5000],[city("tokyo"),5000]];
+ const T=[[()=>hook(0),8000],[step(2),11000],[()=>hook(1),8000],[step(1),11000],[()=>hook(2),8000],[cost,11000],[()=>hook(3),8000],[city("seoul"),11000],[city("busan"),9000],[city("tokyo"),9000]];
  function hook(n){if(n<0){hk.classList.remove("on");pill.hidden=false;return}const h=H[n],a=S.lang,b=a==="ko"?"en":"ko";
   hk.querySelector(".hq").textContent=h.q[a];hk.querySelector(".hq2").textContent=h.q[b];hk.querySelector(".hn").textContent=h.n[a];hk.querySelector(".hs").textContent=h.s[a];hk.querySelector(".hc").textContent=cta[a];
   pill.hidden=true;hk.classList.remove("on");void hk.offsetWidth;hk.classList.add("on")}

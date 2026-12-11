@@ -1,10 +1,18 @@
 # Changelog
 
+## Unreleased, 11 December 2026
+
+- Demo: Arabic replaces Korean as the second language, with right-to-left layout, IBM Plex Sans Arabic and the title وهّاج. English is now the default; `#ar` opens Arabic. Values unchanged.
+- Demo: Seoul is no longer highlighted as the SIIF host city and no longer opens first; the other-cities view opens on New York, and cities are simply ranked by roof-and-road temperature.
+- Demo: adds 12 cities to stage 1: New York, Los Angeles, Houston, Chicago, Miami, Paris, London, Berlin, Rome, Athens, Taipei and Kaohsiung (Landsat 8 and 9, June to September 2023 to 2025, same recipe as code/gee/world_cities_stage1_lst.js; New York uses a 20 km radius because no GHSL urban-centre polygon contains the centre point). Descriptive only.
+- Demo: costs are shown in US dollars instead of won; the energy illustration uses the Saudi industrial power tariff (SAR 0.18 per kWh). The water figure is unchanged in dollars ($0.46 per m3).
+- Demo: booth-mode pop-ups are switched off for now (one flag, `BOOTH`, turns them back on).
+
 ## Unreleased, 20 November 2026
 
 - `docs/demo/`: interactive demo of the published results (English and Korean), served at nelmkt.github.io/Wahaj-Framework/demo and usable offline after one visit. It reads the saved tables; no result changed.
 - Demo: opens on the passing example, shows a live gate summary across all eight site classes, labels blocked classes "Model blocked" (insufficient evidence) and gives a next step for every verdict. Values unchanged.
-- Demo for Korean visitors: Korean opens with the title 와하지 first, IBM Plex Sans KR type with Korean line spacing, rewritten Korean text in formal style, an SIIF 2026 badge and a short "Could Wahaj work in Korean cities?" note (the method transfers after local calibration; Jeddah numbers do not). Values unchanged.
+- Demo for Korean visitors: Korean opens with the Korean title first, IBM Plex Sans KR type with Korean line spacing, rewritten Korean text in formal style, an SIIF 2026 badge and a short "Could Wahaj work in Korean cities?" note (the method transfers after local calibration; Jeddah numbers do not). Values unchanged.
 - Demo: adds a Seoul map of summer land surface temperature (Landsat 8 and 9, June to September 2023 to 2025, 40 scenes) as stage 1 only, with average temperatures over low-vegetation surfaces, dense vegetation and the Han River. It compares places and is not a planting effect; no later stage has been run for Seoul. Script: code/gee/seoul_stage1_lst.js.
 - Demo: adds an illustrative cost per degree of cooling in Korean won: water at a Red Sea desalination tariff ($0.46 per m3, Rabigh 4) and the energy alone at Korea's 2025 average industrial power price (181.9 won per kWh), at 1,340 won per dollar. Labelled as two separate views that must not be added.
 - Demo: the header badge now shows the patent application ("Patent No. 69166665", SAIP) in English and Korean, in place of the SIIF entry badge.

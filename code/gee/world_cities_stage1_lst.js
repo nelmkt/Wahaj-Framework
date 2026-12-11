@@ -4,7 +4,12 @@
 // Landsat 8 and 9, June to September 2023 to 2025. The demo shows an average only where the class covers enough
 // area (low vegetation >= 20,000 pixels, dense vegetation >= 2,000, water >= 10,000 and cooler than low vegetation).
 var cities = [['Jeddah', 39.17, 21.54], ['Riyadh', 46.68, 24.71], ['Dubai', 55.30, 25.20], ['Cairo', 31.24, 30.05],
-              ['Busan', 129.06, 35.17], ['Tokyo', 139.75, 35.68], ['Phoenix', -112.07, 33.45], ['Madrid', -3.70, 40.42]];
+              ['Busan', 129.06, 35.17], ['Tokyo', 139.75, 35.68], ['Phoenix', -112.07, 33.45], ['Madrid', -3.70, 40.42],
+              ['New York', -73.99, 40.73], ['Los Angeles', -118.25, 34.05], ['Houston', -95.37, 29.76],
+              ['Chicago', -87.63, 41.88], ['Miami', -80.19, 25.77], ['Paris', 2.35, 48.86], ['London', -0.13, 51.51],
+              ['Berlin', 13.40, 52.52], ['Rome', 12.50, 41.90], ['Athens', 23.73, 37.98], ['Taipei', 121.56, 25.04],
+              ['Kaohsiung', 120.30, 22.63]];
+// New York: no GHSL urban-centre polygon contains the centre point, so a 20 km radius around it is used instead.
 var smod = ee.Image('JRC/GHSL/P2023A/GHS_SMOD/2020').select('smod_code');
 function prep(img) {
   var qa = img.select('QA_PIXEL');
@@ -18,7 +23,8 @@ cities.forEach(function (c) {
   var pt = ee.Geometry.Point([c[1], c[2]]);
   var urban = smod.gte(30).selfMask().reduceToVectors({geometry: pt.buffer(60000), scale: 1000,
     geometryType: 'polygon', eightConnected: true, maxPixels: 1e9});
-  var geom = ee.Feature(urban.filterBounds(pt.buffer(3000)).first()).geometry().simplify(200);
+  var hit = urban.filterBounds(pt.buffer(3000));
+  var geom = ee.Geometry(ee.Algorithms.If(hit.size().gt(0), ee.Feature(hit.first()).geometry().simplify(200), pt.buffer(20000)));
   var col = ee.ImageCollection('LANDSAT/LC08/C02/T1_L2').merge(ee.ImageCollection('LANDSAT/LC09/C02/T1_L2'))
     .filterBounds(geom).filter(ee.Filter.calendarRange(2023, 2025, 'year'))
     .filter(ee.Filter.calendarRange(6, 9, 'month')).filter(ee.Filter.lt('CLOUD_COVER', 60)).map(prep);

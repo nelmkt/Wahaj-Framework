@@ -3,10 +3,10 @@
 ## Unreleased, 11 December 2026
 
 - Demo: Arabic replaces Korean as the second language, with right-to-left layout, IBM Plex Sans Arabic and the title وهّاج. English is now the default; `#ar` opens Arabic. Values unchanged.
-- Demo: Seoul is no longer highlighted as the SIIF host city and no longer opens first; the other-cities view opens on New York, and cities are simply ranked by roof-and-road temperature.
-- Demo: adds 12 cities to stage 1: New York, Los Angeles, Houston, Chicago, Miami, Paris, London, Berlin, Rome, Athens, Taipei and Kaohsiung (Landsat 8 and 9, June to September 2023 to 2025, same recipe as code/gee/world_cities_stage1_lst.js; New York uses a 20 km radius because no GHSL urban-centre polygon contains the centre point). Descriptive only.
+- Demo: Seoul is no longer highlighted as the SIIF host city and no longer opens first; the other-cities view opens on Los Angeles, and cities are simply ranked by roof-and-road temperature.
+- Demo: adds 11 cities to stage 1: Los Angeles, Houston, Chicago, Miami, Paris, London, Berlin, Rome, Athens, Taipei and Kaohsiung (Landsat 8 and 9, June to September 2023 to 2025, same recipe as code/gee/world_cities_stage1_lst.js). Descriptive only.
 - Demo: costs are shown in US dollars instead of won; the energy illustration uses the Saudi industrial power tariff (SAR 0.18 per kWh). The water figure is unchanged in dollars ($0.46 per m3).
-- Demo: booth-mode pop-ups are switched off for now (one flag, `BOOTH`, turns them back on).
+- Demo, set up for hackathon judging instead of a booth: the idle pop-ups are removed; a problem, solution and how-it-works strip sits under the headline figures; a built-with row and the DOI link sit in the footer; keys 1 to 3 run the tour, J and C switch views and L switches language. The Arabic text is reworded throughout for clarity. Values unchanged.
 
 ## Unreleased, 20 November 2026
 

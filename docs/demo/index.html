@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Wahaj">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap">
 <style>
 /* Layout: deep-teal masthead with language toggle, three headline findings, then the paper-style map beside the gate readout. One light look, chosen for a bright exhibition hall. */
 :root{
@@ -383,6 +383,47 @@ html[dir=rtl] .pillars b{margin-right:0;margin-left:6px}
 html[dir=rtl] .sleg{direction:ltr}
 .keys{font-size:12.5px;color:var(--grey);margin:4px 0 0}
 @media (max-width:700px){.keys{display:none}}
+
+/* ===== Wahaj finish: original palette, aligned icons ===== */
+:root{--display:"Readex Pro","Segoe UI",sans-serif;--font:"Manrope","Readex Pro","Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+html:lang(ar){--font:"Readex Pro","Segoe UI",sans-serif}
+body{font-family:var(--font)}
+h1,.tag{font-family:var(--display)!important}
+h1{font-weight:700!important}
+.lang{border-radius:999px!important;padding:3px}
+.lang button{border-radius:999px!important;padding:6px 16px!important}
+/* stat cards: icon chip on top, then label, then number */
+.fact,.fact+.fact{flex-direction:column!important;justify-content:flex-start!important;gap:6px!important;border-radius:12px!important;padding:16px 18px!important}
+.fact::before{content:"";order:0;flex:none;width:32px;height:32px;border-radius:9px;background:color-mix(in srgb,var(--c) 13%,transparent)}
+.fact::after{content:"";position:absolute;top:23px;inset-inline-start:25px;width:18px;height:18px;background:var(--c);-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.fact span{order:1}.fact b{order:2}
+.fact:nth-child(1){--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M14%2014.8V5a2%202%200%200%200-4%200v9.8a4%204%200%201%200%204%200z%22/%3E%3Cpath%20d%3D%22M12%209v6%22/%3E%3C/svg%3E")}
+.fact:nth-child(2){--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10.3%203.9%201.8%2018a2%202%200%200%200%201.7%203h17a2%202%200%200%200%201.7-3L13.7%203.9a2%202%200%200%200-3.4%200z%22/%3E%3Cpath%20d%3D%22M12%209v4%22/%3E%3Cpath%20d%3D%22M12%2017h.01%22/%3E%3C/svg%3E")}
+.fact:nth-child(3){--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%225%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%221%22/%3E%3C/svg%3E")}
+.fact:nth-child(4){--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%202.7s6.5%207%206.5%2011.6a6.5%206.5%200%200%201-13%200C5.5%209.7%2012%202.7%2012%202.7z%22/%3E%3C/svg%3E")}
+.fact b,.cost .cv,.verdict .v,.mkt b{font-family:var(--display)!important;font-weight:700!important}
+.fact.won b{white-space:normal!important}
+/* pitch cards: icon beside the heading */
+.pitch .pc{border-radius:12px!important}
+.pitch b{position:relative;display:flex!important;align-items:center;min-height:32px;padding-inline-start:42px;font-family:var(--display)!important;font-weight:600!important}
+.pitch b::before{content:"";position:absolute;inset-inline-start:0;top:50%;width:32px;height:32px;margin-top:-16px;border-radius:9px;background:color-mix(in srgb,var(--c) 13%,transparent)}
+.pitch b::after{content:"";position:absolute;inset-inline-start:7px;top:50%;width:18px;height:18px;margin-top:-9px;background:var(--c);-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.pitch .pc:nth-child(1){--c:var(--fail);--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10.3%203.9%201.8%2018a2%202%200%200%200%201.7%203h17a2%202%200%200%200%201.7-3L13.7%203.9a2%202%200%200%200-3.4%200z%22/%3E%3Cpath%20d%3D%22M12%209v4%22/%3E%3Cpath%20d%3D%22M12%2017h.01%22/%3E%3C/svg%3E")}
+.pitch .pc:nth-child(2){--c:var(--brand);--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M13%207%209%203%205%207l4%204%22/%3E%3Cpath%20d%3D%22m17%2011%204%204-4%204-4-4%22/%3E%3Cpath%20d%3D%22m8%2012%204%204%206-6-4-4z%22/%3E%3Cpath%20d%3D%22m16%208%203-3%22/%3E%3Cpath%20d%3D%22M9%2021a6%206%200%200%200-6-6%22/%3E%3C/svg%3E")}
+.pitch .pc:nth-child(3){--c:var(--gold);--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m12%202%2010%205-10%205L2%207z%22/%3E%3Cpath%20d%3D%22m2%2017%2010%205%2010-5%22/%3E%3Cpath%20d%3D%22m2%2012%2010%205%2010-5%22/%3E%3C/svg%3E")}
+.pitch ol{list-style:none;padding:0!important;counter-reset:st;display:flex;flex-direction:column;gap:8px}
+.pitch li{counter-increment:st;display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;margin:0!important}
+.pitch li::before{content:counter(st);width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font:700 12.5px var(--display);background:var(--brand-soft);color:var(--brand)}
+/* headings, cards, chips */
+.card,.tbox,.kr,.whelp,.cost,.verdict{border-radius:12px!important}
+.ch,.kr h2{font-family:var(--display)!important;font-weight:600!important}
+.pillars{flex-direction:row!important;flex-wrap:wrap;gap:8px!important;margin-top:6px!important}
+.pillars div{padding:5px 12px!important;border:1px solid var(--rule)!important;border-radius:999px;background:var(--panel)}
+.gsum .gc{border-radius:999px!important}
+/* city ranking: room for long names and the country code */
+.crank button{grid-template-columns:minmax(0,150px) 1fr auto!important;border-radius:8px!important}
+.crank .cn{overflow:hidden}
+.crank .cn b{overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body>

@@ -2,7 +2,7 @@
 
 # Wahaj&nbsp;وهّاج
 
-Checking what the satellites say before a city decides where to plant
+Before a city plants another tree, check what the satellites already saw.
 
 [![Live demo](https://img.shields.io/badge/Live%20demo-try%20it-0f4c5c?style=for-the-badge)](https://nelmkt.github.io/Wahaj-Framework/demo/)
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.23168529-1b6e2d?style=for-the-badge)](https://doi.org/10.5281/zenodo.23168529)
@@ -12,35 +12,49 @@ Checking what the satellites say before a city decides where to plant
 
 </div>
 
-## Why I built this
+## The short version
 
-I live in Jeddah. In summer the heat doesn't really let up, and the city's answer, like a lot of cities, is more trees. I like trees. But almost every tree here drinks desalinated seawater, and making that water burns a lot of energy. So I kept coming back to one question: how much cooling are we actually getting for all that water?
+Jeddah plants trees to fight the heat. Those trees are watered with desalinated seawater, which costs a lot of energy to make. Wahaj uses satellite data to measure how much cooling the city's greening has actually delivered, and what each degree of it costs in water and energy.
 
-Nobody I asked had a straight answer, so I tried to measure it myself from satellite data. Wahaj looks at places in Jeddah that turned green over the last decade, works out how much cooler they got, and puts a water and energy price on each degree.
+Along the way it caught a machine learning model that looked excellent and was wrong about the exact thing I needed it for. That turned out to be the most useful thing it did.
 
-I also wanted to use machine learning to answer "what if we plant here?" That part didn't go the way I expected, and honestly it's my favourite result.
+## How this started
+
+Summer in Jeddah is a lot. You step outside at noon and the pavement is radiating heat back at you. Like most cities, Jeddah's answer is more green, and I'm all for that. But I kept wondering about the bill. Almost every tree here survives on desalinated water, and desalination is one of the most energy-hungry ways to get water there is.
+
+So I asked a simple question: how much cooler does a place actually get when it turns green, and is it worth the water? I couldn't find a clear answer for Jeddah, so I went looking in the satellite record myself. وهّاج means radiant, or blazing, which felt right for a project about heat.
 
 ## How it works
 
 ![The six stages of Wahaj](docs/assets/how_wahaj_works.png)
 
-I built a Landsat 8 panel in Google Earth Engine: 90 m cells across Jeddah, 2014 to 2025. Every cell that got greener is compared with similar land that never did (a matched difference-in-differences, resampled by spatial blocks). That comparison is the measured cooling, and everything else gets checked against it.
+**Measure first.** I built a Landsat 8 panel in Google Earth Engine: Jeddah split into 90 m cells, tracked from 2014 to 2025. For every cell that became greener, I found similar land that never did and compared the two over time (a matched difference-in-differences, resampled by spatial blocks so neighbouring cells don't inflate the confidence). That gives the cooling greening actually produced on the ground.
 
-Then I trained an XGBoost model to predict land surface temperature and tested it on areas it had never seen. Here's the rule I set for myself before looking at any results: the model's planting predictions only count if they land within a fixed tolerance of the measured cooling, and only on cells that look like the data it learned from. If they don't, the model stays out. Each kind of site ends up as "within tolerance", "not demonstrated" or "not enough evidence", and each degree of cooling gets converted into irrigation water and desalination energy.
+**Then let the model try.** I trained an XGBoost model to predict land surface temperature and tested it on whole areas it had never seen. The plan was to use it for "what if we plant here?"
 
-## What I found in Jeddah
+**But make it earn trust.** Before looking at any results, I wrote down a rule: the model's planting predictions only count if they land within a fixed tolerance of the measured cooling, and only on cells that resemble what it learned from. Every type of site ends up as *within tolerance*, *not demonstrated*, or *not enough evidence*.
 
-Greening cooled the ground by about 1.18 °C per greened 0.09 ha pixel, across 1,006 matched cells (95% CI −1.25 to −0.93 °C). Running the same comparison on the years before anything was planted gives −0.05 °C, basically nothing, which is exactly what you want to see.
+**Finally, put a price on it.** Each degree of cooling is converted into irrigation water and the desalination energy behind it.
 
-The model looked great on paper: R² 0.795 and an RMSE of 1.18 °C on 19,650 held-out cells, the best of the four I tried. Then I asked it about planting, and it missed the measured cooling by +1.0 to +7.2 °C. Only 14 of the 744 test cells were even inside the range it had learned from. So my own rule blocked it, and no model-based planting scenario was released.
+## What happened in Jeddah
 
-That's the part I care about most. A model can be accurate and still be wrong about the one decision you need it for, and you only find out if you check.
+Greening worked. Cells that turned green cooled by about **1.18 °C per greened 0.09 ha pixel**, across 1,006 matched cells (95% CI −1.25 to −0.93 °C). As a sanity check I ran the same comparison on the years *before* anything was planted, and got −0.05 °C, basically zero. Good.
+
+The model, on paper, was great: R² 0.795 and an RMSE of 1.18 °C on 19,650 held-out cells, the best of the four regressors I tried. I was pretty pleased with it.
+
+Then I asked it about planting. It underestimated the real cooling by **+1.0 to +7.2 °C**, and only 14 of the 744 test cells were even inside the range of data it had learned from. My own rule blocked it, and no model-based planting scenario went out.
+
+I'll be honest, that stung for about a day. Then I realised it was the point. A model can score well on every standard metric and still be wrong about the one decision you're using it for, and you only find out if you build the check in from the start.
 
 ![Model skill on held-out areas, and model-predicted against measured cooling](figures/png/fig3_model_test.png)
 
-*Left: the model predicts temperature well on areas it hasn't seen. Right: it falls further behind the measured cooling the more of a cell is greened. Every number in this README traces back to a table in [`REPRODUCE.md`](REPRODUCE.md).*
+*Left: the model predicts temperature well on areas it hasn't seen. Right: it falls further behind the measured cooling the more of a cell is greened. Every number here traces back to a table in [`REPRODUCE.md`](REPRODUCE.md).*
 
-## Running it
+## Try it
+
+The easiest way in is the [live demo](https://nelmkt.github.io/Wahaj-Framework/demo/), in English or Arabic. Tap a green dot in Jeddah, change the tolerance, and watch the gate decide. It also shows what each degree costs in water and energy, and lets you compare summer surface temperatures across 20 cities, from Phoenix and Riyadh to London and Taipei. It works offline after the first visit.
+
+## Run it yourself
 
 ```bash
 python -m pip install -r requirements.txt
@@ -49,7 +63,7 @@ python code/src/run_framework.py --panel code/gee/panel.csv --out .
 python -m pytest code/src -p no:cacheprovider
 ```
 
-You'll need Python 3.12. Run it in a copy of the repo, because the pipeline writes its tables and figures in place. Earth Engine is only needed if you want to re-export the satellite panel yourself. The full steps are in [Technical details](docs/TECHNICAL_DETAILS.md#reproduction).
+You'll need Python 3.12. Work in a copy of the repo, since the pipeline writes its tables and figures in place. Earth Engine is only needed if you want to re-export the satellite panel from scratch. The full walkthrough is in [Technical details](docs/TECHNICAL_DETAILS.md#reproduction).
 
 ## Finding your way around
 
@@ -61,13 +75,21 @@ docs/            technical details, file guide, data notes, audits and the demo
 manuscript/      superseded drafts that the tests read
 ```
 
-If you just want the idea, the [live demo](https://nelmkt.github.io/Wahaj-Framework/demo/) is the quickest way in, in English or Arabic. You can tap through Jeddah's sites and watch the gate decide, see what each degree of cooling costs in water and energy (in US dollars), and compare summer surface temperatures across 20 cities. For every reported number and the script behind it, see [`REPRODUCE.md`](REPRODUCE.md). Methods notes, tests and data sources are in [`docs/TECHNICAL_DETAILS.md`](docs/TECHNICAL_DETAILS.md), and [`docs/FILE_GUIDE.md`](docs/FILE_GUIDE.md) explains what each file is.
+Every number I report, and the script that produced it, is listed in [`REPRODUCE.md`](REPRODUCE.md). Methods, tests and data sources live in [`docs/TECHNICAL_DETAILS.md`](docs/TECHNICAL_DETAILS.md), and [`docs/FILE_GUIDE.md`](docs/FILE_GUIDE.md) explains what each file is for.
 
-You'll see files ending in `_v2`, `_v3_oldrecipe`, `_prior`, `_INVALID` or `_PRINTFAIL`. Those are older versions I kept on purpose so every change can be traced. The audit scripts and checksum manifests point to them, so please don't move them.
+A heads-up: you'll run into files ending in `_v2`, `_v3_oldrecipe`, `_prior`, `_INVALID` or `_PRINTFAIL`. They're old versions I kept deliberately, mistakes included, so anyone can trace how the results changed. The audit scripts and checksum manifests point to them, so please leave them where they are.
 
 ## What it can't tell you (yet)
 
-I want to be upfront about the limits. Wahaj measures land surface temperature, not the air temperature people actually feel. The water and energy numbers use assumed irrigation rates, because I don't have metered records. And the full framework has only been run on Jeddah. Stage 1, the satellite temperature map, now covers 19 more cities in the demo, but the later stages need each city's own planting and irrigation records, so please don't read Jeddah's numbers as anyone else's. There's more on this under [Interpretation and portability](docs/TECHNICAL_DETAILS.md#interpretation-and-portability).
+- It measures **land surface** temperature, not the air temperature people actually feel walking down the street.
+- The water and energy figures use **assumed** irrigation rates. I don't have metered records, and I'd love to get them.
+- The full framework has only been run on **Jeddah**. Stage 1, the satellite heat map, covers 19 more cities in the demo, but the later stages need each city's own planting and irrigation records. Please don't read Jeddah's numbers as anyone else's.
+
+More on this under [Interpretation and portability](docs/TECHNICAL_DETAILS.md#interpretation-and-portability).
+
+## Where it's been
+
+Wahaj is filed with the Saudi Authority for Intellectual Property (Patent No. 69166665). In December 2026 I took it to the Seoul International Invention Fair representing Saudi Arabia, where it received international special awards from councils in Thailand, Taiwan and Hong Kong.
 
 ## Citing
 
@@ -82,14 +104,12 @@ I want to be upfront about the limits. Wahaj measures land surface temperature, 
 }
 ```
 
-You can also use "Cite this repository" on GitHub, which reads [`CITATION.cff`](CITATION.cff).
+Or click "Cite this repository" on GitHub, which reads [`CITATION.cff`](CITATION.cff).
 
-## Patent
-
-Wahaj is filed with the Saudi Authority for Intellectual Property, Patent No. 69166665.
-
-## Licence and contact
+## Licence
 
 The code and files are under the [MIT License](LICENSE), © 2026 Nelly F. Almaktoum. Satellite and other source data stay under their providers' terms (see [`docs/DATA.md`](docs/DATA.md)).
 
-I'm Nelly F. Almaktoum, a student at King Abdulaziz University in Jeddah. If you work on urban heat, water or remote sensing, I'd genuinely love to hear from you, whether it's a question, a suggestion or a city you'd like to try this on. You can reach me by [email](mailto:nalmaktoum0001@stu.kau.edu.sa) or through [issues](https://github.com/nelmkt/Wahaj-Framework/issues). My ORCID is [0009-0007-9887-0280](https://orcid.org/0009-0007-9887-0280).
+## Say hi
+
+I'm Nelly, a computing student at King Abdulaziz University in Jeddah. If you work on urban heat, water, or remote sensing, or you have a city you'd like to try this on, I'd really like to hear from you. Send me an [email](mailto:nalmaktoum0001@stu.kau.edu.sa) or open an [issue](https://github.com/nelmkt/Wahaj-Framework/issues). Pointing out something I got wrong counts too. My ORCID is [0009-0007-9887-0280](https://orcid.org/0009-0007-9887-0280).

@@ -1,6 +1,6 @@
 # Journal submission pack
 
-Ready-to-paste statements and a reviewer checklist for the Wahaj manuscript. Items marked **[confirm]** need the author's input before submission.
+Ready-to-paste statements and a reviewer checklist for the Wahaj manuscript.
 
 ## Title
 
@@ -38,7 +38,7 @@ The author is the inventor on a patent application covering the Wahaj framework,
 
 ## Funding
 
-**[confirm]** This research received no specific grant from any funding agency in the public, commercial or not-for-profit sectors.
+This research received no specific grant from any funding agency in the public, commercial or not-for-profit sectors.
 
 ## Author contributions (CRediT)
 
@@ -46,11 +46,13 @@ Nelly F. Almaktoum: Conceptualization, Methodology, Software, Formal analysis, I
 
 ## Acknowledgements
 
-**[confirm]** Supervisors, institutions or reviewers to thank, if any.
+The author thanks her supervisor, Dr. Naif Rajkhan, Faculty of Computing and Information Technology, King Abdulaziz University, for his guidance and supervision of this work.
 
 ## Declaration of generative AI use
 
-**[confirm]** Most journals now require a statement on whether generative AI tools were used in preparing the manuscript or code, and for what. Add it here in the journal's required wording.
+During the preparation of this work, the author used generative AI tools solely to polish phrasing and correct grammar. The study design, data analysis, code, results and interpretation are the author's own. After using these tools, the author reviewed and edited the text as needed and takes full responsibility for the content of the publication.
+
+If the journal asks for the name of the tool, add it in the first sentence.
 
 ## Reviewer checklist
 

@@ -7,6 +7,10 @@ Before a city plants another tree, check what the satellites already saw.
 [![Live demo](https://img.shields.io/badge/Live%20demo-try%20it-0f4c5c?style=for-the-badge)](https://nelmkt.github.io/Wahaj-Framework/demo/)
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.23168529-1b6e2d?style=for-the-badge)](https://doi.org/10.5281/zenodo.23168529)
 [![License: MIT](https://img.shields.io/badge/License-MIT-b8862b?style=for-the-badge)](LICENSE)
+[![Latest release](https://img.shields.io/github/v/release/nelmkt/Wahaj-Framework?style=for-the-badge&color=1b6e2d)](https://github.com/nelmkt/Wahaj-Framework/releases/latest)
+[![SIIF 2026: Gold Medal](https://img.shields.io/badge/SIIF%202026-Gold%20Medal-f5b82e?style=for-the-badge)](https://x.com/nelmkt/status/2130191466756493548)
+[![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)](requirements.txt)
+[![Google Earth Engine](https://img.shields.io/badge/Google%20Earth%20Engine-4285F4?style=for-the-badge&logo=googleearthengine&logoColor=white)](#)
 
 [![The Wahaj interactive demo](docs/assets/wahaj_demo.png)](https://nelmkt.github.io/Wahaj-Framework/demo/)
 

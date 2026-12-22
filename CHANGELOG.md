@@ -1,6 +1,18 @@
 # Changelog
 
-## Unreleased, 11 December 2026
+## 2.4.0 (22 December 2026)
+
+The analysis and its results are the same as in 2.3.1. This version makes the package easier to read, check and try.
+
+- A plain-language README, with the technical detail moved to `docs/TECHNICAL_DETAILS.md`.
+- One `figures/` folder and one `tables/` folder in place of six separate ones.
+- The interactive demo, in English and Arabic, in `docs/demo/`.
+- New notes: a validation plan, a comparison with existing workflows, a headline evidence map and a leverage sensitivity note.
+- A clearer description on Zenodo, and an up-to-date file manifest.
+
+The dated entries below give the full history since 2.3.1.
+
+### Demo, 11 December 2026
 
 - Demo: Arabic replaces Korean as the second language, with right-to-left layout, IBM Plex Sans Arabic and the title وهّاج. English is now the default; `#ar` opens Arabic. Values unchanged.
 - Demo: Seoul is no longer highlighted as the SIIF host city and no longer opens first; the other-cities view opens on Los Angeles, and cities are simply ranked by roof-and-road temperature.
@@ -8,7 +20,7 @@
 - Demo: costs are shown in US dollars instead of won; the energy illustration uses the Saudi industrial power tariff (SAR 0.18 per kWh). The water figure is unchanged in dollars ($0.46 per m3).
 - Demo, set up for hackathon judging instead of a booth: the idle pop-ups are removed; a problem, solution and how-it-works strip sits under the headline figures; a built-with row and the DOI link sit in the footer; keys 1 to 3 run the tour, J and C switch views and L switches language. The Arabic text is reworded throughout for clarity. Values unchanged.
 
-## Unreleased, 20 November 2026
+### Demo and layout, 20 November 2026
 
 - `docs/demo/`: interactive demo of the published results (English and Korean), served at nelmkt.github.io/Wahaj-Framework/demo and usable offline after one visit. It reads the saved tables; no result changed.
 - Demo: opens on the passing example, shows a live gate summary across all eight site classes, labels blocked classes "Model blocked" (insufficient evidence) and gives a next step for every verdict. Values unchanged.
@@ -24,11 +36,11 @@
 - `MANIFEST_SHA256.txt` lists the new and changed files. No code, table or figure changed.
 - Tidier layout: `figures_png/`, `figures_pdf/` and `figures_r1/` are now `figures/png/`, `figures/pdf/` and `figures/r1/`; `tables_revision_r1/` and `tables_revision_v11/` are now `tables/revision_r1/` and `tables/revision_v11/`. Script paths, docs, `audit_claims.py` layout checks and `MANIFEST_SHA256.txt` were updated to match; file contents are unchanged. The frozen `tables/SHA256SUMS*.txt` manifests keep the paths they were written with. The suite passes (62 passed) and the claims audit passes.
 
-## Unreleased — 22 October 2026
+### Manuscript drafts, 22 October 2026
 
 - `manuscript/`: the five superseded v8 drafts read by four text checks, published unchanged so that the suite runs in full: 62 passed, 0 skipped; the claims audit passed.
 
-## Unreleased verification update — 13 October 2026
+### Verification, 13 October 2026
 
 - Re-ran the public repository suite: 58 passed, 4 skipped because versioned manuscript drafts are not published; the claims audit passed.
 - Updated blinded-key tests to verify its intentional absence while retaining the unlabelled queue and filename inventory.

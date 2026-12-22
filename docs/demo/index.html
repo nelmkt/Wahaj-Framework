@@ -679,7 +679,7 @@ const MAILLANG={tokyo:"ja",jeddah:"ar",riyadh:"ar",dubai:"ar",cairo:"ar",madrid:
 const MAILNAME={ja:{tokyo:"東京"},ar:{jeddah:"جدة",riyadh:"الرياض",dubai:"دبي",cairo:"القاهرة"},es:{madrid:"Madrid"}};
 const MAILT={
  en:{s:n=>`Wahaj pilot request: ${n}`,b:n=>`Hello Nelly,\n\nWe are interested in a Wahaj pilot for ${n}.\n\nOrganisation:\nName and role:\nContact number:\n\nWe would like to know more about calibrating Wahaj with our own planting and irrigation records.\n\nBest regards,\n`},
- ja:{s:n=>`Wahaj パイロット導入のお問い合わせ：${n}`,b:n=>`Nelly様\n\n${n}でのWahajのパイロット導入に関心があります。\n\n組織名：\n氏名・役職：\n電話番号：\n\n当地域の植栽および灌漑の記録を用いたWahajの調整について、詳しく伺いたいと思います。\n\nよろしくお願いいたします。\n`},
+ ja:{s:n=>`Wahaj パイロット導入のお問い合わせ：${n}`,b:n=>`Nelly様\n\n${n}でのWahajのパイロット導入に関心があります。\n\n組織名：\n氏名 / 役職：\n電話番号：\n\n当地域の植栽および灌漑の記録を用いたWahajの調整について、詳しく伺いたいと思います。\n\nよろしくお願いいたします。\n`},
  ar:{s:n=>`طلب مشروع تجريبي لإطار وهّاج: ${n}`,b:n=>`مرحبًا نيللي،\n\nنرغب في تنفيذ مشروع تجريبي لإطار وهّاج في ${n}.\n\nالجهة:\nالاسم والمنصب:\nرقم التواصل:\n\nنود معرفة المزيد عن معايرة وهّاج باستخدام سجلات التشجير والري لدينا.\n\nمع خالص التحية،\n`},
  es:{s:n=>`Solicitud de piloto de Wahaj: ${n}`,b:n=>`Hola, Nelly:\n\nNos interesa un piloto de Wahaj en ${n}.\n\nOrganización:\nNombre y cargo:\nTeléfono de contacto:\n\nNos gustaría saber más sobre cómo calibrar Wahaj con nuestros propios registros de plantación y riego.\n\nSaludos cordiales,\n`}};
 function pilotMail(k){const lg=MAILLANG[k]||"en",en=T.en.cn[k],loc=(MAILNAME[lg]||{})[k]||en,m=MAILT[lg],e=MAILT.en;

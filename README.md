@@ -106,7 +106,7 @@ Submission statements (data and code availability, competing interests, author c
   author  = {Almaktoum, Nelly F.},
   title   = {Wahaj: A Remote Sensing and Machine Learning Framework for Evaluating Urban Greening--Energy Trade-Offs in Desalination-Dependent Cities, with a Jeddah Case Study},
   year    = {2026},
-  version = {2.3.1},
+  version = {2.4.0},
   doi     = {10.5281/zenodo.23168530},
   url     = {https://github.com/nelmkt/Wahaj-Framework}
 }
@@ -120,4 +120,4 @@ The code and files are under the [MIT License](LICENSE), © 2026 Nelly F. Almakt
 
 ## Say hi
 
-I'm Nelly, a computing student at King Abdulaziz University in Jeddah. If you work on urban heat, water, or remote sensing, or you have a city you'd like to try this on, I'd really like to hear from you. Send me an [email](mailto:nalmaktoum0001@stu.kau.edu.sa) or open an [issue](https://github.com/nelmkt/Wahaj-Framework/issues). Pointing out something I got wrong counts too. My ORCID is [0009-0007-9887-0280](https://orcid.org/0009-0007-9887-0280).
+I'm Nelly, a computing student at King Abdulaziz University in Jeddah. If you work on urban heat, water, or remote sensing, or you have a city you'd like to try this on, I'd really like to hear from you. Write to me at nalmaktoum0001@stu.kau.edu.sa or open an [issue](https://github.com/nelmkt/Wahaj-Framework/issues). Pointing out something I got wrong counts too. My ORCID is [0009-0007-9887-0280](https://orcid.org/0009-0007-9887-0280).

@@ -26,11 +26,11 @@ Urban greening; land surface temperature; remote sensing; machine learning; spat
 
 ## Data availability statement
 
-The derived Landsat 8 panel, all result tables and figures, and the checksum manifest are openly available on GitHub (https://github.com/nelmkt/Wahaj-Framework) and archived on Zenodo (https://doi.org/10.5281/zenodo.23168529; release v2.3.1: https://doi.org/10.5281/zenodo.23168530). Landsat 8 Collection 2 Level-2 data are courtesy of the U.S. Geological Survey and were accessed through Google Earth Engine; source datasets remain under their providers' terms (see `docs/DATA.md`).
+The derived Landsat 8 panel, all result tables and figures, and the checksum manifest are openly available on GitHub (https://github.com/nelmkt/Wahaj-Framework) and archived on Zenodo (https://doi.org/10.5281/zenodo.23168529; release v2.4.0: https://doi.org/10.5281/zenodo.25533046). Landsat 8 Collection 2 Level-2 data are courtesy of the U.S. Geological Survey and were accessed through Google Earth Engine; source datasets remain under their providers' terms (see `docs/DATA.md`).
 
 ## Code availability statement
 
-All analysis code (Python 3.12 and Google Earth Engine export scripts) is available under the MIT License at https://github.com/nelmkt/Wahaj-Framework and archived at https://doi.org/10.5281/zenodo.23168530. `REPRODUCE.md` maps every reported number to its table, row and producing command.
+All analysis code (Python 3.12 and Google Earth Engine export scripts) is available under the MIT License at https://github.com/nelmkt/Wahaj-Framework and archived at https://doi.org/10.5281/zenodo.25533046. `REPRODUCE.md` maps every reported number to its table, row and producing command.
 
 ## Competing interests
 

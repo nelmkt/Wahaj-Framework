@@ -4,6 +4,8 @@
 
 Before a city plants another tree, check what the satellites already saw.
 
+**With thanks to my supervisor, Dr. Naif Rajkhan, King Abdulaziz University**
+
 [![Live demo](https://img.shields.io/badge/Live%20demo-try%20it-0f4c5c?style=for-the-badge)](https://nelmkt.github.io/Wahaj-Framework/demo/)
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.23168529-1b6e2d?style=for-the-badge)](https://doi.org/10.5281/zenodo.23168529)
 [![License: MIT](https://img.shields.io/badge/License-MIT-b8862b?style=for-the-badge)](LICENSE)
@@ -27,6 +29,10 @@ Along the way it caught a machine learning model that looked excellent and was w
 Summer in Jeddah is a lot. You step outside at noon and the pavement is radiating heat back at you. Like most cities, Jeddah's answer is more green, and I'm all for that. But I kept wondering about the bill. Almost every tree here survives on desalinated water, and desalination is one of the most energy-hungry ways to get water there is.
 
 So I asked a simple question: how much cooler does a place actually get when it turns green, and is it worth the water? I couldn't find a clear answer for Jeddah, so I went looking in the satellite record myself. وهّاج means radiant, or blazing, which felt right for a project about heat.
+
+## Thank you, Dr. Naif Rajkhan
+
+Dr. Naif Rajkhan, from the Faculty of Computing and Information Technology at King Abdulaziz University, supervised this work. Thank you, Dr. Naif, for your guidance. I'm really grateful for it.
 
 ## How it works
 

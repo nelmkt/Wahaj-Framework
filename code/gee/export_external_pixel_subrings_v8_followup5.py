@@ -1,7 +1,7 @@
 """Export nested unique external greening counts at 30, 60, 90, 180, 300 m.
 
-Run from the package root, in the owner's authenticated Earth Engine session:
-    python code/gee/export_external_pixel_subrings_v8_followup5.py --project satttt-500210
+Run from the package root, in an authenticated Earth Engine session:
+    python code/gee/export_external_pixel_subrings_v8_followup5.py --project YOUR-PROJECT
         --out code/gee/pixel_external_subrings_v8_followup5_raw.csv
 
 Earth Engine supplies the *same* greening mask and grids as export_panel.py.

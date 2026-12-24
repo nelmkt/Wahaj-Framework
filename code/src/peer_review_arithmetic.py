@@ -1,9 +1,8 @@
+"""Independent arithmetic checks of the saved tables, with the standard library only."""
 import csv
 import json
 import math
 from pathlib import Path
-
-"""Independent standard-library arithmetic checks for the reviewed package."""
 
 ROOT = Path(__file__).resolve().parents[2]
 TABLES = ROOT / 'tables'

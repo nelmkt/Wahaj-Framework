@@ -1,8 +1,18 @@
 # File guide
 
-Every file in `code/` and `tables/`, grouped by purpose and listed in reading order. The folders are kept flat because the scripts find each other and the tables by fixed relative paths.
+Every file in `code/`, `tables/` and `figures/`, grouped by purpose. For the figures and tables of the paper, start with the [paper index](PAPER_INDEX.md) instead.
 
-Descriptions of scripts are the first sentence of each script's own docstring. Descriptions of tables are the population and reading note recorded in `tables/table_population_v8_followup10.csv`.
+The folders are kept flat because the scripts find each other and the tables by fixed paths. Endings such as `_v8`, `_followup6` or `_r1` tell when a file was added; later analyses were written to new files, so that earlier results stay as they were.
+
+| Stage of the framework | Main files |
+| --- | --- |
+| 1 Satellite processing | `code/gee/export_panel.py`, `code/gee/panel.csv.gz`, `code/src/fw_panel.py` |
+| 2 Machine-learning model (gate 1) | `code/src/fw_model.py` |
+| 3 Matched-contrast benchmark | `code/src/fw_matching.py`, `code/src/fw_contrast_checks.py`, `code/src/fw_followup.py` |
+| 4 Counterfactual gates (2 and 3) | `code/src/fw_validate.py` |
+| 5 Pathways and NEGI | `code/negi_original/NEGI_Framework.py`, `code/src/tradeoff_illustration_v11.py` |
+| 6 Water–energy ledger | `code/src/fw_ledger.py`, `code/src/fw_decision.py` |
+| All stages in order | `code/src/run_framework.py`, `code/src/fw_pipeline.py`, settings in `code/src/fw_config.py` |
 
 ## code/src
 
@@ -14,7 +24,7 @@ Descriptions of scripts are the first sentence of each script's own docstring. D
 | `fw_config.py` | Analysis settings. Revision sensitivities are exploratory, not retrospectively prespecified. |
 | `fw_contrast_checks.py` | Exploratory paired spatial contrasts; these do not identify physical mechanisms. |
 | `fw_decision.py` | Scenario accounting, conditional prediction diagnostics and joint ranking sensitivity. |
-| `fw_figures.py` | Five figures. Every label sits in its own space: legends outside the data, estimate values in a separate right-hand column, no text drawn on top of data. |
+| `fw_figures.py` | The five figures of the pipeline. |
 | `fw_followup.py` | Exploratory paired contrasts, tighter matching, and panel DR-DiD sensitivities. No specification here is retrospectively prespecified. DR targets cell ATT, not a dose slope. |
 | `fw_ledger.py` | Water and energy of keeping one hectare green, set beside the cooling measured on it. |
 | `fw_matching.py` | Measured cooling: matched difference-in-differences with a spatial block bootstrap, by setting and by how much of a cell greened. |
@@ -38,7 +48,7 @@ Descriptions of scripts are the first sentence of each script's own docstring. D
 | `analyze_neighbor_gradient.py` | Pre-specified greening-count categories around outside one-pixel cells. |
 | `analyze_pixel_centered_isolation.py` | Check a new pixel-centred Earth Engine export and compare selected sites. |
 | `analyze_pixel_isolation_v8.py` | Dose-specific primary-match sensitivity using the verified 300 m pixel screen. |
-| `analyze_pixel_subrings_v8_followup6.py` | Analyze a future pixel-centred 30/60 m export; never calls Earth Engine. |
+| `analyze_pixel_subrings_v8_followup6.py` | Joint regressions with rings inside 90 m, from the saved 30/60 m export. |
 | `analyze_ring_reduced_v8_followup5.py` | Saved-panel reduced-ring sensitivity for primary outside 1–2-pixel cells. |
 | `analyze_ring_reduced_v8_followup6.py` | Versioned paired middle-ring change for primary outside 1–2-pixel cells. |
 | `analyze_ring_robustness_v8_followup4.py` | Saved-panel ring collinearity and leave-one-spatial-block-out follow-up. |
@@ -50,12 +60,12 @@ Descriptions of scripts are the first sentence of each script's own docstring. D
 | `check_monthly_raw.py` | Cross-check own-cell, monthly, and nested-neighborhood counts in a GEE export. |
 | `compare_common_month.py` | Compare saved May–September and newly exported June–September LST panels. |
 | `compare_isolation_within_strata.py` | Feasibility and descriptive within-stratum isolation comparison. |
-| `compare_monthly_raw_versions.py` | Check whether the user-labelled raw-v3 file changes any exported values. |
+| `compare_monthly_raw_versions.py` | Checks whether the export labelled raw-v3 changes any exported value. |
 | `diagnose_populations.py` | Audit treatment retention and spatial support for the reported specifications. |
 | `headline_block_v8.py` | Primary outside class slopes, bootstrap medians and dominant-block deletion. |
 | `logic_sensitivity.py` | Recompute design and proximity diagnostics from the bundled annual cell panel. |
 | `make_imagery_review_sample.py` | Create a blinded, reproducible high-resolution imagery review queue. |
-| `peer_review_arithmetic.py` | (no docstring) |
+| `peer_review_arithmetic.py` | Independent arithmetic checks of the saved tables, with the standard library only. |
 | `rebuild_sio_v8.py` | Read the unedited SIO workbooks and reconcile branch-year supply depths. |
 | `reviewer_diagnostics.py` | Reproduce added reviewer diagnostics from the observed panel and saved run. |
 | `reviewer_lst_diagnostics.py` | Exploratory baseline-LST checks on the saved observed panel. |
@@ -63,40 +73,31 @@ Descriptions of scripts are the first sentence of each script's own docstring. D
 | `run_followup.py` | Refresh reviewer diagnostics from saved full results, without repeating 400 model refits. |
 | `summarize_monthly_ndvi.py` | Summarize saved May–September endpoint NDVI by month, dose and latitude belt. |
 
-### 3. Figures, maps and report text
+### 3. Figures, report and inventories
 
 | File | What it does |
 |---|---|
 | `make_population_map_v11.py` | Independent population resolver for the complete follow-up-10 inventory. |
 | `make_population_map_v8.py` | Inventory table populations from provenance families; never read the blinded key. |
-| `regenerate_fig1_v8.py` | Render all four exported panel classes and primary matched donors. |
-| `regenerate_fig2.py` | Re-estimate the interpretation-leading pre-treatment-only Figure 2 and save its rows. |
-| `regenerate_fig3.py` | Regenerate paired Figure 3 PNG/PDF with the saved A/B effect diagnostics. |
-| `regenerate_fig4.py` | Replot paired Figure 4 PNG/PDF from the saved resource ledger. |
-| `regenerate_fig5.py` | Regenerate paired Figure 5 PNG/PDF from the saved observed-panel results. |
+| `regenerate_fig1_v8.py` | Draws the cell classes and compares the characteristics of matched and other cells (Table S31). |
+| `regenerate_fig2.py` | Contrasts by year, slopes and placebo of the primary match, with their figure (Fig. 2). |
+| `regenerate_fig3.py` | Draws the model diagnostics again from the saved tables (Fig. 4). |
+| `regenerate_fig4.py` | Draws the irrigation cases again from the saved ledger (Fig. S1). |
+| `regenerate_fig5.py` | Draws water and energy per degree again from the saved tables (Fig. S2). |
 | `regenerate_report.py` | Regenerate the narrative report from saved observed-panel results and current claim rules. |
-| `write_exposure_manuscript_v8_followup3.py` | Create a versioned manuscript and supplementary spread note from saved tables. |
-| `write_final_wording_v8_followup9.py` | Versioned final wording pass; no scientific output or estimate changes. |
-| `write_ring_followup6.py` | Create a versioned manuscript update from the saved paired middle-ring result. |
-| `write_ring_reduced_v8_followup5.py` | Create a versioned manuscript and validation note for reduced ring models. |
-| `write_ring_robustness_v8_followup4.py` | Create a versioned manuscript with saved-data ring robustness limits. |
-| `write_subring_results_v8_followup7.py` | Create versioned manuscript and provenance notes for observed subring results. |
-| `write_subring_results_v8_followup8.py` | Versioned manuscript update with paired inner-subring comparisons. |
+| `write_exposure_manuscript_v8_followup3.py` | Inserted saved results into a working draft; kept because the tests import it. |
+| `write_ring_followup6.py` | Inserted saved results into a working draft; kept because the tests import it. |
+| `write_ring_robustness_v8_followup4.py` | Inserted saved results into a working draft; kept because the tests import it. |
 
-### 4. Registration, packaging and claim audit
+### 4. Checks and set-up
 
 | File | What it does |
 |---|---|
-| `audit_claims.py` | Cross-check reported populations, structural ratio, and flat figure pairs. |
-| `hash_package.py` | Hash v8 package files except this manifest and the unopened blinded key. |
-| `package_v8.py` | Archive v8 without inspecting the blinded sampling-key contents. |
-| `register_population_v10.py` | Make the current complete table inventory without opening the blinded key. |
-| `register_v8_followup2.py` | Versioned table-population inventory for the saved-data follow-ups. |
-| `register_v8_followup3.py` | Write a new, exhaustive table-population registry without changing v8 predecessors. |
-| `register_v8_followup4.py` | Inventory new saved-data robustness tables without changing older registries. |
-| `register_v8_followup5.py` | Inventory saved-data reduced-ring tables without modifying prior registries. |
-| `register_v8_followup6.py` | Inventory new paired middle-ring table without modifying earlier registries. |
-| `register_v8_followup8.py` | Versioned inventory after observed 30/60 m pixel-subring export. |
+| `unpack_panels.py` | Unpacks the saved panels in `code/gee`. |
+| `audit_claims.py` | Cross-checks populations, ratios and figure files against the saved tables. |
+| `check_paper_values.py` | Compares the numbers printed in the paper (`docs/paper_values.csv`) with the saved tables. |
+| `check_manifest.py` | Checks every file against `MANIFEST_SHA256.txt`, or writes that list again. |
+| `register_population_v10.py` | Made the table inventory `table_population_v8_followup10.csv`. |
 
 ### 5. Tests
 
@@ -126,32 +127,31 @@ Descriptions of scripts are the first sentence of each script's own docstring. D
 | `8.xlsx` | Saudi Irrigation Organization open-data workbook (source for the irrigation context table) |
 | `allocation_options_template.csv` | empty template for optional allocation inputs |
 | `jeddah_coastline_ne10m.csv` | coastline points (Natural Earth 10 m) used for distance to coast |
-| `requirements.txt` | version pins recorded with the package (see the root requirements.txt) |
 | `sio_irrigation_2020_2022.csv` | irrigation context table, earlier build |
 | `sio_irrigation_2020_2022_v8.csv` | irrigation context table rebuilt from the two workbooks |
 
-### 7. Added for the paper (release 2.1.0)
+### 7. Later analyses
 
 | File | What it does |
 |---|---|
 | `benchmark_models_v11.py` | Scores XGBoost, random forest, gradient boosting and linear regression on the same cells, predictors and spatial folds. |
-| `tradeoff_illustration_v11.py` | Evaluates NEGI on measured contrasts for illustration and collects the hypothetical irrigation energy per degree of measured cooling. |
+| `tradeoff_illustration_v11.py` | NEGI on measured contrasts, and irrigation energy per degree of measured cooling. |
+| `leverage_and_identity_v11.py` | Leverage shares of the dose classes, and the own-only slope rebuilt from the joint regressions. |
 
-### 8. Added for the supervisor revision (release 2.2.0)
+### 8. Robustness analyses after the supervisor's review
 
 | File | What it does |
 |---|---|
-| `revision_r1_analyses.py` | Emissivity diagnostic and bound, dose-by-dose contrasts, slope with intercept, model sensitivity fits, residual variogram, NEGI weights, population counts. |
+| `revision_r1_analyses.py` | Emissivity diagnostic and bound, contrast for each dose, slope with an intercept, model sensitivity, residual variogram, NEGI weights, population counts. |
 | `revision_r1_gate3.py` | Gates 2 and 3 on the primary match. |
-| `revision_r1_psf_recovery.py` | Synthetic landscape blurred by a 150 m point-spread function; recovery of a known effect. |
-| `revision_r1_figures.py` | The two revision figures. |
-| `revision_r1_scene_counts.py` | Scenes per summer month from `code/gee/panel_meta.json`. |
-| `revision_r1_reretrieved_contrasts.py` | Primary match repeated with re-retrieved LST (after the Earth Engine export). |
-
-| `revision_r1_gate3_reretrieved.py` | Gates 2 and 3 on the primary match with re-retrieved LST. |
-| `revision_r1_ndvi_thresholds.py` | Primary match on the four threshold panels. |
+| `revision_r1_gate3_reretrieved.py` | The same with re-retrieved LST. |
+| `revision_r1_reretrieved_contrasts.py` | Primary match with re-retrieved LST. |
+| `revision_r1_ndvi_thresholds.py` | Primary match on the four panels with other NDVI thresholds. |
+| `revision_r1_psf_recovery.py` | Recovery of a known effect in a synthetic landscape blurred by a 150 m point-spread function. |
+| `revision_r1_scene_counts.py` | Scenes per summer month, from `code/gee/panel_meta.json`. |
 | `revision_r1_rerun_compare.py` | Compares a full rerun with the saved tables. |
-| `revision_r1_fig1_map.py` | Fig. 1 with scale bar, north arrow and coastline source. |
+| `revision_r1_fig1_map.py` | Map of the cell classes (Fig. 1). |
+| `revision_r1_figures.py` | Dose contrasts (Fig. 3) and NEGI weights (Fig. 5). |
 
 ## code/gee
 
@@ -170,35 +170,44 @@ Descriptions of scripts are the first sentence of each script's own docstring. D
 | `landsat_scenes.py` | Find the Landsat scenes behind your LST CSV, and export the same columns for other dates. |
 | `seoul_stage1_lst.js` | Stage 1 only for Seoul: summer land surface temperature (Landsat 8 and 9, 2023 to 2025) inside the city boundary, averaged by vegetation class. Descriptive; feeds the demo map. |
 | `world_cities_stage1_lst.js` | Stage 1 only for eight more cities (Busan, Jeddah, Riyadh, Dubai, Cairo, Tokyo, Phoenix, Madrid) over each GHSL 2020 urban centre. Descriptive; feeds the demo maps. |
-
-| `gee_r1_lst_reretrieval.py` | LST re-retrieval with a vegetation-following emissivity from the Collection 2 radiance layers. Not yet run. |
-
+| `gee_r1_lst_reretrieval.py` | LST re-retrieved with an emissivity that follows the vegetation; output in `panel_lst_reretrieved_r1.csv.gz`. |
 | `gee_r1_export_panel_thresholds.py` | `export_panel.py` with the two NDVI thresholds as arguments. |
 
 ### Saved exports (inputs to the analysis)
 
-| File | Bytes |
+| File | What it is |
 |---|---|
-| `Jeddah_landcover.csv` | 2058355 |
-| `Jeddah_points_for_gee.csv` | 811728 |
-| `monthly_isolation_raw.csv` | 210483 |
-| `monthly_isolation_raw.json` | 937 |
-| `monthly_isolation_raw_v2.csv` | 211098 |
-| `monthly_isolation_raw_v2.json` | 1101 |
-| `monthly_isolation_raw_v3_oldrecipe.csv` | 211098 |
-| `monthly_isolation_raw_v3_oldrecipe.json` | 1101 |
-| `monthly_isolation_raw_v4.csv` | 212074 |
-| `monthly_isolation_raw_v4.json` | 1188 |
-| `panel.csv`  (stored compressed as `panel.csv.gz`; decompress before running) | 8592932 |
-| `panel_jun_sep.csv`  (stored compressed as `panel_jun_sep.csv.gz`; decompress before running) | 9338018 |
-| `panel_jun_sep_meta.json` | 1064 |
-| `panel_meta.json` | 1270 |
-| `pixel_external_counts_v8_raw.csv` | 84491 |
-| `pixel_external_counts_v8_raw.json` | 1210 |
-| `pixel_external_subrings_v8_followup5_raw.csv` | 110626 |
-| `pixel_external_subrings_v8_followup5_raw.json` | 1636 |
-| `pixel_isolation_raw.csv` | 46659 |
-| `pixel_isolation_raw.json` | 598 |
+| `Jeddah_landcover.csv` | land-cover label of each point in the list below |
+| `Jeddah_points_for_gee.csv` | point list for the land-cover export |
+| `monthly_isolation_raw.csv` | monthly NDVI and isolation of the greened cells (earlier version, kept for the version check) |
+| `monthly_isolation_raw.json` | recipe, checks and counts of the export with the same name |
+| `monthly_isolation_raw_v2.csv` | monthly NDVI and isolation of the greened cells (earlier version, kept for the version check) |
+| `monthly_isolation_raw_v2.json` | recipe, checks and counts of the export with the same name |
+| `monthly_isolation_raw_v3_oldrecipe.csv` | monthly NDVI and isolation of the greened cells (earlier version, kept for the version check) |
+| `monthly_isolation_raw_v3_oldrecipe.json` | recipe, checks and counts of the export with the same name |
+| `monthly_isolation_raw_v4.csv` | monthly NDVI and isolation of the greened cells (version used) |
+| `monthly_isolation_raw_v4.json` | recipe, checks and counts of the export with the same name |
+| `panel.csv.gz` | the 90 m cell panel, May to September |
+| `panel_jun_sep.csv.gz` | the same for June to September |
+| `panel_jun_sep_meta.json` | recipe, checks and counts of the export with the same name |
+| `panel_lst_reretrieved_r1.csv.gz` | LST re-retrieved with an emissivity that follows the vegetation |
+| `panel_meta.json` | recipe, checks and counts of the export with the same name |
+| `panel_thr_nv010_g030_r1.csv.gz` | cell panel with NDVI below 0.10 as bare and from 0.30 as greened |
+| `panel_thr_nv010_g030_r1_meta.json` | recipe, checks and counts of the export with the same name |
+| `panel_thr_nv015_g025_r1.csv.gz` | cell panel with NDVI below 0.15 as bare and from 0.25 as greened |
+| `panel_thr_nv015_g025_r1_meta.json` | recipe, checks and counts of the export with the same name |
+| `panel_thr_nv015_g035_r1.csv.gz` | cell panel with NDVI below 0.15 as bare and from 0.35 as greened |
+| `panel_thr_nv015_g035_r1_meta.json` | recipe, checks and counts of the export with the same name |
+| `panel_thr_nv020_g030_r1.csv.gz` | cell panel with NDVI below 0.20 as bare and from 0.30 as greened |
+| `panel_thr_nv020_g030_r1_meta.json` | recipe, checks and counts of the export with the same name |
+| `pixel_external_counts_v8_raw.csv` | greened pixels within 90, 180 and 300 m of each greened cell |
+| `pixel_external_counts_v8_raw.json` | recipe, checks and counts of the export with the same name |
+| `pixel_external_subrings_v8_followup5_raw.csv` | the same at 30 and 60 m |
+| `pixel_external_subrings_v8_followup5_raw.json` | recipe, checks and counts of the export with the same name |
+| `pixel_isolation_raw.csv` | pixel-centred isolation within 300 m |
+| `pixel_isolation_raw.json` | recipe, checks and counts of the export with the same name |
+
+The columns of the panel are explained in the [data notes](DATA.md).
 
 ## code/negi_original
 
@@ -375,48 +384,43 @@ Descriptions of scripts are the first sentence of each script's own docstring. D
 
 | File | What it holds |
 |---|---|
-| `leverage_share_check_v11.csv` | dose-squared leverage shares recomputed from cell data (see `docs/MATH_CHECK_V11.md`) |
-| `own_only_vs_joint_identity_v11.csv` | own-only slope reproduced from joint-ring coefficients, five specifications |
-| `model_benchmark_v11.csv` | spatially blocked skill of four regressors on Model B's training set |
-| `tradeoff_illustration_v11.csv` | illustrative NEGI on measured contrasts and hypothetical irrigation energy per degree, by dose class |
+| `leverage_share_check_v11.csv` | leverage shares recomputed from the cells ([note](LEVERAGE_AND_IDENTITY.md)) |
+| `own_only_vs_joint_identity_v11.csv` | own-only slope rebuilt from the joint regressions, five specifications ([note](LEVERAGE_AND_IDENTITY.md)) |
+| `model_benchmark_v11.csv` | held-out skill of four regressors on the training cells of Model B |
+| `tradeoff_illustration_v11.csv` | NEGI on measured contrasts and irrigation energy per degree, by dose class |
 
 ## tables/revision_r1
 
-| File | Content |
+The analyses behind these tables are described in the [robustness note](ROBUSTNESS.md).
+
+| File | What it holds |
 |---|---|
-| `r1_dose_contrasts.csv` | see `docs/REVISION_R1.md` |
-| `r1_emissivity_bound.csv` | see `docs/REVISION_R1.md` |
-| `r1_emissivity_diagnostic.csv` | see `docs/REVISION_R1.md` |
-| `r1_gate3_primary.csv` | see `docs/REVISION_R1.md` |
-| `r1_model_sensitivity.csv` | see `docs/REVISION_R1.md` |
-| `r1_negi_weights.csv` | see `docs/REVISION_R1.md` |
-| `r1_populations.csv` | see `docs/REVISION_R1.md` |
-| `r1_psf_recovery.csv` | see `docs/REVISION_R1.md` |
-| `r1_scene_counts.csv` | see `docs/REVISION_R1.md` |
-| `r1_slope_intercept.csv` | see `docs/REVISION_R1.md` |
-| `r1_variogram.csv` | see `docs/REVISION_R1.md` |
+| `r1_dose_contrasts.csv` | mean contrast for each dose from 1 to 9 pixels |
+| `r1_slope_intercept.csv` | slope with and without an intercept |
+| `r1_emissivity_diagnostic.csv`, `r1_emissivity_bound.csv` | product emissivity before and after greening, and a bound for its effect on the slope |
+| `r1_reretrieved_contrasts.csv`, `r1_gate3_primary_reretrieved.csv` | contrasts and gates with re-retrieved LST |
+| `r1_gate3_primary.csv` | gates 2 and 3 on the primary match |
+| `r1_ndvi_thresholds.csv` | contrasts under other NDVI thresholds |
+| `r1_model_sensitivity.csv`, `r1_variogram.csv` | model skill under other settings, and spatial correlation of its residuals |
+| `r1_psf_recovery.csv` | recovery test with a blurred synthetic landscape |
+| `r1_negi_weights.csv` | NEGI for other weights and cost exponents |
+| `r1_populations.csv`, `r1_scene_counts.csv` | sample counts and scenes per month |
+| `r1_rerun_comparison.csv` | full rerun against the saved tables |
 
-## figures/r1
+## figures
 
-| File | Content |
+| Folder | What it holds |
 |---|---|
-| `fig_r1_dose_contrasts.png` | Mean matched contrast for each dose, primary match |
-| `fig_r1_negi_weights.png` | NEGI on measured contrasts over α/β and p |
-| `r1_reretrieved_contrasts.csv` | release 2.3.0 |
-| `r1_gate3_primary_reretrieved.csv` | release 2.3.0 |
-| `r1_ndvi_thresholds.csv` | release 2.3.0 |
-| `r1_rerun_comparison.csv` | release 2.3.0 |
-| `fig_r1_cell_classes.png` (figures/r1) | Fig. 1, release 2.3.0 |
+| `figures/png`, `figures/pdf` | the five figures of the pipeline, as images and as vector graphics |
+| `figures/r1` | cell classes (Fig. 1), dose contrasts (Fig. 3) and NEGI weights (Fig. 5) |
 
-## manuscript/
+## manuscript
 
-| File | Purpose |
-| --- | --- |
-| `MANUSCRIPT_V8_FOLLOWUP2.md`, `…3.md`, `…4.md`, `…6.md`, `SUPPLEMENT_RELATIVE_SPREAD_V8_FOLLOWUP3.md` | superseded v8 drafts read by four text checks; not the paper (see `manuscript/README.md`) |
+Earlier working drafts that four tests read. They are not the paper; see [`manuscript/README.md`](../manuscript/README.md).
 
 ## docs/demo
 
 | File | What it is |
 |---|---|
-| `index.html` | The live bilingual (English and Korean) demo: Jeddah gate explorer with costs in Korean won, and stage 1 maps for nine cities. Works offline as a single file. |
-| `sw.js`, `manifest.webmanifest`, `icon-192.png`, `icon-512.png` | Let the demo install on a tablet and keep working without internet after one visit. |
+| `index.html` | The demo in English and Arabic: the Jeddah results with an adjustable tolerance, costs in Saudi riyals, and descriptive maps of surface temperature for 20 cities. The address ending `?view=paper` shows the results only. |
+| `sw.js`, `manifest.webmanifest`, `icon-192.png`, `icon-512.png` | Let the demo be installed and used without internet after the first visit. |

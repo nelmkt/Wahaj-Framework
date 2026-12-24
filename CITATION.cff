@@ -1,49 +1,41 @@
 cff-version: 1.2.0
-
-title: "Wahaj: A Remote Sensing and Machine Learning Framework for Evaluating Urban Greening-Energy Trade-Offs in Desalination-Dependent Cities, with a Jeddah Case Study"
-
-message: "If you use this software, please cite both the accompanying publication and this repository."
-
+message: "If you use this work, please cite the paper once it is published and the archived release that you used."
+title: "Wahaj Framework: remote sensing and machine learning for urban greening-energy trade-offs in desalination-dependent cities (Jeddah case study)"
 type: software
-
 authors:
   - family-names: Almaktoum
-    given-names: Nelly F.
+    given-names: "Nelly F."
+    affiliation: "Faculty of Computing and Information Technology, King Abdulaziz University, Jeddah, Saudi Arabia"
     orcid: "https://orcid.org/0009-0007-9887-0280"
-
-repository-code: "https://github.com/nelmkt/Wahaj-Framework"
-
-license: MIT
-
 version: "2.4.0"
-
-doi: "10.5281/zenodo.23168529"
-
+date-released: "2026-12-22"
+doi: "10.5281/zenodo.25533046"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.23168529"
-    description: "Zenodo archive, all versions"
+    description: "All versions"
   - type: doi
     value: "10.5281/zenodo.25533046"
-    description: "Zenodo archive of release v2.4.0"
-
-abstract: >
-  Wahaj is a reproducible Python and Google Earth Engine framework for evaluating
-  urban greening-energy trade-offs in desalination-dependent cities:
-  Landsat processing, an XGBoost land surface temperature model scored by
-  spatial cross-validation, a matched-contrast benchmark, counterfactual
-  gates for model-based use, the Normalized Environmental Gain Index (NEGI)
-  with its stated assumptions, and a hypothetical water-energy ledger.
-  Demonstrated on Jeddah, Saudi Arabia.
-
+    description: "Release 2.4.0"
+license: MIT
+repository-code: "https://github.com/nelmkt/Wahaj-Framework"
+url: "https://nelmkt.github.io/Wahaj-Framework/demo/?view=paper"
+abstract: >-
+  Wahaj evaluates how much urban greening lowers summer land surface temperature in a city
+  supplied with desalinated seawater, whether a machine learning model can be trusted to
+  predict that cooling, and what it would cost in water and energy. It combines Landsat 8
+  processing in Google Earth Engine, an XGBoost temperature model scored on held-out spatial
+  blocks, an independent matched-contrast benchmark, gates that decide whether model-based
+  scenarios may be used, the Normalized Environmental Gain Index (NEGI) and a water-energy
+  ledger. The case study is Jeddah, Saudi Arabia, 2014 to 2025.
 keywords:
-  - Urban Greening
-  - Land Surface Temperature
-  - Remote Sensing
-  - Machine Learning
-  - XGBoost
-  - Spatial Cross-Validation
-  - Matched Difference-in-Differences
+  - urban greening
+  - land surface temperature
+  - remote sensing
+  - machine learning
+  - spatial cross-validation
+  - matched difference-in-differences
   - Normalized Environmental Gain Index
   - Google Earth Engine
-  - Desalination
+  - desalination
+  - water-energy nexus

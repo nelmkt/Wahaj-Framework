@@ -161,10 +161,10 @@ def main():
                    ("figures_png", "figures_pdf", "figures_r1", "tables_revision_r1", "tables_revision_v11"))
     assert {p.name for p in (ROOT / "figures").iterdir() if p.is_dir()} == {"png", "pdf", "r1"}
     assert {p.name for p in (ROOT / "tables").iterdir() if p.is_dir()} == {"revision_r1", "revision_v11"}
-    assert {p.name for p in (ROOT / "code").iterdir() if p.is_dir()} == {"gee", "src", "negi_original"}
+    assert {p.name for p in (ROOT / "code").iterdir() if p.is_dir() and p.name != "__pycache__"} == {"gee", "src", "negi_original"}
     assert not any(p.is_dir() for folder in ("figures/png", "figures/pdf", "figures/r1", "tables/revision_r1",
                                              "tables/revision_v11") for p in (ROOT / folder).iterdir())
-    assert not any(p.is_dir() for folder in ("gee", "src") for p in (ROOT / "code" / folder).iterdir())
+    assert not any(p.is_dir() and p.name != "__pycache__" for folder in ("gee", "src") for p in (ROOT / "code" / folder).iterdir())
     annual = read("gee_month_composite_changes.csv")
     baseline = next(r for r in annual if r["year"] == "2014")
     close(baseline["n_shared_cells"], 25125)

@@ -21,7 +21,7 @@ from fw_config import SETTINGS, Config  # noqa: E402
 RR = ROOT / "code" / "gee" / "panel_lst_reretrieved_r1.csv"
 OUT = ROOT / "tables/revision_r1" / "r1_reretrieved_contrasts.csv"
 if not RR.exists():
-    raise SystemExit(f"{RR} not found: run manuscript/gee_r1_lst_reretrieval.py first")
+    raise SystemExit(f"{RR} not found: run code/gee/gee_r1_lst_reretrieval.py first")
 if OUT.exists():
     raise SystemExit(f"Refusing to overwrite {OUT}")
 

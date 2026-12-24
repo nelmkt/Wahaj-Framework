@@ -1,0 +1,146 @@
+printed,table,row,column,unit,script
+0.795,tables/model_cv.csv,2,r2,as saved,run_framework.py
+1.184,tables/model_cv.csv,2,rmse_C,as saved,run_framework.py
+"19,650",tables/model_cv.csv,2,n,as saved,run_framework.py
+"1,006",tables/headline_block_v8.csv,2,n_matched,as saved,headline_block_v8.py
+−1.181,tables/headline_block_v8.csv,2,point_C_per_pixel,as saved,headline_block_v8.py
+55.7,tables/headline_block_v8.csv,2,dominant_pooled_block_leverage_share,percent,headline_block_v8.py
+−1.925,tables/headline_block_v8.csv,3,point_C_per_pixel,as saved,headline_block_v8.py
+14,tables/test_support_counts.csv,2+3+4+5,n_supported,as saved,run_framework.py
+744,tables/test_support_counts.csv,2+3+4+5,n_matched,as saved,run_framework.py
+1.01,tables/test_by_dose.csv,9,difference_C,as saved,run_framework.py
+7.24,tables/test_by_dose.csv,12,difference_C,as saved,run_framework.py
+313,tables/logic_primary_class_estimates.csv,12,n_matched,as saved,logic_sensitivity.py
+1.81,tables/water.csv,3,depth_m,as saved,run_framework.py
+419,tables/headline_block_v8.csv,3,n_matched,as saved,headline_block_v8.py
+32,tables/headline_block_v8.csv,3,n_blocks,as saved,headline_block_v8.py
+−2.271,tables/headline_block_v8.csv,3,bootstrap_lo_C,as saved,headline_block_v8.py
+−1.477,tables/headline_block_v8.csv,3,bootstrap_hi_C,as saved,headline_block_v8.py
+0.033,tables/headline_block_v8.csv,3,dose_squared_leverage_share,as saved,headline_block_v8.py
+−1.697,tables/headline_block_v8.csv,3,dominant_block_removed_C,as saved,headline_block_v8.py
+183,tables/headline_block_v8.csv,4,n_matched,as saved,headline_block_v8.py
+21,tables/headline_block_v8.csv,4,n_blocks,as saved,headline_block_v8.py
+−1.307,tables/headline_block_v8.csv,4,point_C_per_pixel,as saved,headline_block_v8.py
+−1.468,tables/headline_block_v8.csv,4,bootstrap_lo_C,as saved,headline_block_v8.py
+−0.998,tables/headline_block_v8.csv,4,bootstrap_hi_C,as saved,headline_block_v8.py
+0.082,tables/headline_block_v8.csv,4,dose_squared_leverage_share,as saved,headline_block_v8.py
+−1.192,tables/headline_block_v8.csv,4,dominant_block_removed_C,as saved,headline_block_v8.py
+244,tables/headline_block_v8.csv,5,n_matched,as saved,headline_block_v8.py
+19,tables/headline_block_v8.csv,5,n_blocks,as saved,headline_block_v8.py
+−1.062,tables/headline_block_v8.csv,5,point_C_per_pixel,as saved,headline_block_v8.py
+−1.147,tables/headline_block_v8.csv,5,bootstrap_lo_C,as saved,headline_block_v8.py
+−0.779,tables/headline_block_v8.csv,5,bootstrap_hi_C,as saved,headline_block_v8.py
+0.388,tables/headline_block_v8.csv,5,dose_squared_leverage_share,as saved,headline_block_v8.py
+−0.918,tables/headline_block_v8.csv,5,dominant_block_removed_C,as saved,headline_block_v8.py
+160,tables/headline_block_v8.csv,6,n_matched,as saved,headline_block_v8.py
+9,tables/headline_block_v8.csv,6,n_blocks,as saved,headline_block_v8.py
+−1.203,tables/headline_block_v8.csv,6,point_C_per_pixel,as saved,headline_block_v8.py
+−1.265,tables/headline_block_v8.csv,6,bootstrap_lo_C,as saved,headline_block_v8.py
+−0.881,tables/headline_block_v8.csv,6,bootstrap_hi_C,as saved,headline_block_v8.py
+0.497,tables/headline_block_v8.csv,6,dose_squared_leverage_share,as saved,headline_block_v8.py
+−1.028,tables/headline_block_v8.csv,6,dominant_block_removed_C,as saved,headline_block_v8.py
+−1.170,tables/headline_block_v8.csv,2,bootstrap_median_C,as saved,headline_block_v8.py
+−1.252,tables/headline_block_v8.csv,2,bootstrap_lo_C,as saved,headline_block_v8.py
+−0.925,tables/headline_block_v8.csv,2,bootstrap_hi_C,as saved,headline_block_v8.py
+−1.465,tables/headline_block_v8.csv,2,jackknife_lo_C,as saved,headline_block_v8.py
+−0.896,tables/headline_block_v8.csv,2,jackknife_hi_C,as saved,headline_block_v8.py
+641,tables/headline_block_v8.csv,2,n_matched_after_removal,as saved,headline_block_v8.py
+−1.042,tables/headline_block_v8.csv,2,dominant_block_removed_C,as saved,headline_block_v8.py
+−0.783,tables/logic_primary_class_estimates.csv,12,per_pixel_C,as saved,logic_sensitivity.py
+−0.916,tables/logic_primary_class_estimates.csv,12,per_pixel_lo_C,as saved,logic_sensitivity.py
+−0.659,tables/logic_primary_class_estimates.csv,12,per_pixel_hi_C,as saved,logic_sensitivity.py
+375,tables/logic_primary_figure2_estimates.csv,4,n_treated_matched,as saved,regenerate_fig2.py
+−0.050,tables/logic_primary_figure2_estimates.csv,4,estimate_C,as saved,regenerate_fig2.py
+−0.096,tables/logic_primary_figure2_estimates.csv,4,lo_C,as saved,regenerate_fig2.py
+0.016,tables/logic_primary_figure2_estimates.csv,4,hi_C,as saved,regenerate_fig2.py
+−1.002,tables/ring_reduced_coefficients_v8_followup6.csv,2,beta_C_per_pixel,as saved,analyze_ring_reduced_v8_followup6.py
+−1.036,tables/ring_reduced_coefficients_v8_followup6.csv,6,beta_C_per_pixel,as saved,analyze_ring_reduced_v8_followup6.py
+−0.988,tables/ring_reduced_coefficients_v8_followup6.csv,9,beta_C_per_pixel,as saved,analyze_ring_reduced_v8_followup6.py
+−1.014,tables/pixel_subring_regression_v8_followup6.csv,2,beta_C_per_pixel,as saved,analyze_pixel_subrings_v8_followup6.py
+−1.013,tables/pixel_subring_regression_v8_followup6.csv,8,beta_C_per_pixel,as saved,analyze_pixel_subrings_v8_followup6.py
+−1.925,tables/revision_v11/own_only_vs_joint_identity_v11.csv,2,b_own_only,as saved,leverage_and_identity_v11.py
+−1.002,tables/revision_v11/own_only_vs_joint_identity_v11.csv,2,beta_own,as saved,leverage_and_identity_v11.py
+−0.923,tables/revision_v11/own_only_vs_joint_identity_v11.csv,2,sum_beta_ext_times_gamma,as saved,leverage_and_identity_v11.py
+−1.925,tables/revision_v11/own_only_vs_joint_identity_v11.csv,2,rhs_beta_own_plus_sum,as saved,leverage_and_identity_v11.py
+−1.036,tables/revision_v11/own_only_vs_joint_identity_v11.csv,5,beta_own,as saved,leverage_and_identity_v11.py
+−0.889,tables/revision_v11/own_only_vs_joint_identity_v11.csv,5,sum_beta_ext_times_gamma,as saved,leverage_and_identity_v11.py
+−1.925,tables/revision_v11/own_only_vs_joint_identity_v11.csv,5,rhs_beta_own_plus_sum,as saved,leverage_and_identity_v11.py
+−1.925,tables/revision_v11/own_only_vs_joint_identity_v11.csv,5,b_own_only,as saved,leverage_and_identity_v11.py
+−0.988,tables/revision_v11/own_only_vs_joint_identity_v11.csv,7,beta_own,as saved,leverage_and_identity_v11.py
+−0.937,tables/revision_v11/own_only_vs_joint_identity_v11.csv,7,sum_beta_ext_times_gamma,as saved,leverage_and_identity_v11.py
+−1.925,tables/revision_v11/own_only_vs_joint_identity_v11.csv,7,rhs_beta_own_plus_sum,as saved,leverage_and_identity_v11.py
+−1.925,tables/revision_v11/own_only_vs_joint_identity_v11.csv,7,b_own_only,as saved,leverage_and_identity_v11.py
+−1.014,tables/revision_v11/own_only_vs_joint_identity_v11.csv,9,beta_own,as saved,leverage_and_identity_v11.py
+−0.912,tables/revision_v11/own_only_vs_joint_identity_v11.csv,9,sum_beta_ext_times_gamma,as saved,leverage_and_identity_v11.py
+−1.925,tables/revision_v11/own_only_vs_joint_identity_v11.csv,9,rhs_beta_own_plus_sum,as saved,leverage_and_identity_v11.py
+−1.925,tables/revision_v11/own_only_vs_joint_identity_v11.csv,9,b_own_only,as saved,leverage_and_identity_v11.py
+−1.013,tables/revision_v11/own_only_vs_joint_identity_v11.csv,14,beta_own,as saved,leverage_and_identity_v11.py
+−0.912,tables/revision_v11/own_only_vs_joint_identity_v11.csv,14,sum_beta_ext_times_gamma,as saved,leverage_and_identity_v11.py
+−1.925,tables/revision_v11/own_only_vs_joint_identity_v11.csv,14,rhs_beta_own_plus_sum,as saved,leverage_and_identity_v11.py
+−1.925,tables/revision_v11/own_only_vs_joint_identity_v11.csv,14,b_own_only,as saved,leverage_and_identity_v11.py
+0.832,tables/ring_pair_collinearity_v8_followup4.csv,5,uncentred_cosine,as saved,analyze_ring_robustness_v8_followup4.py
+0.725,tables/ring_pair_collinearity_v8_followup4.csv,6,uncentred_cosine,as saved,analyze_ring_robustness_v8_followup4.py
+0.897,tables/ring_pair_collinearity_v8_followup4.csv,7,uncentred_cosine,as saved,analyze_ring_robustness_v8_followup4.py
+38.4,tables/ring_reduced_coefficients_v8_followup6.csv,2,design_condition,as saved,analyze_ring_reduced_v8_followup6.py
+71.0,tables/pixel_subring_regression_v8_followup6.csv,2,design_condition,as saved,analyze_pixel_subrings_v8_followup6.py
+0.061,tables/pixel_subring_pair_differences_v8_followup7.csv,2,beta_a_minus_beta_b_C_per_pixel,as saved,analyze_subring_contrasts_v8_followup7.py
+−0.377,tables/pixel_subring_pair_differences_v8_followup7.csv,2,lo_C,as saved,analyze_subring_contrasts_v8_followup7.py
+0.445,tables/pixel_subring_pair_differences_v8_followup7.csv,2,hi_C,as saved,analyze_subring_contrasts_v8_followup7.py
+−1.136,tables/isolation_balance_v8_followup2.csv,2,isolated_slope_C_per_own_pixel,as saved,analyze_joint_exposure_v8_followup2.py
+−0.879,tables/isolation_balance_v8_followup2.csv,3,isolated_slope_C_per_own_pixel,as saved,analyze_joint_exposure_v8_followup2.py
+−0.891,tables/isolation_balance_v8_followup2.csv,4,isolated_slope_C_per_own_pixel,as saved,analyze_joint_exposure_v8_followup2.py
+−1.410,tables/isolation_balance_v8_followup2.csv,4,isolated_lo_C,as saved,analyze_joint_exposure_v8_followup2.py
+−0.425,tables/isolation_balance_v8_followup2.csv,4,isolated_hi_C,as saved,analyze_joint_exposure_v8_followup2.py
+90,tables/isolation_balance_v8_followup2.csv,2,radius_m,as saved,analyze_joint_exposure_v8_followup2.py
+180,tables/isolation_balance_v8_followup2.csv,3,radius_m,as saved,analyze_joint_exposure_v8_followup2.py
+300,tables/isolation_balance_v8_followup2.csv,4,radius_m,as saved,analyze_joint_exposure_v8_followup2.py
+76,tables/isolation_balance_v8_followup2.csv,2,isolated_cells,as saved,analyze_joint_exposure_v8_followup2.py
+38,tables/isolation_balance_v8_followup2.csv,3,isolated_cells,as saved,analyze_joint_exposure_v8_followup2.py
+26,tables/isolation_balance_v8_followup2.csv,4,isolated_cells,as saved,analyze_joint_exposure_v8_followup2.py
+0.903,tables/model_cv.csv,2,mae_C,as saved,run_framework.py
+33.7,tables/model_importance.csv,3,gain_share,percent,run_framework.py
+21.7,tables/model_importance.csv,5,gain_share,percent,run_framework.py
+14.5,tables/model_importance.csv,6,gain_share,percent,run_framework.py
+9.6,tables/model_importance.csv,7,gain_share,percent,run_framework.py
+7.2,tables/model_importance.csv,8,gain_share,percent,run_framework.py
+9.5,tables/model_importance.csv,4,gain_share,percent,run_framework.py
+3.9,tables/model_importance.csv,2,gain_share,percent,run_framework.py
+310,tables/test_support_counts.csv,6+7+8+9,n_matched,as saved,run_framework.py
+0,tables/test_support_counts.csv,5,n_supported,as saved,run_framework.py
+75,tables/test_support_counts.csv,5,n_matched,as saved,run_framework.py
+1.72,tables/test_by_dose.csv,10,difference_C,as saved,run_framework.py
+3.63,tables/test_by_dose.csv,11,difference_C,as saved,run_framework.py
+−2.79,tables/test_by_dose.csv,12,model_C,as saved,run_framework.py
+−10.03,tables/test_by_dose.csv,12,measured_C,as saved,run_framework.py
+58,tables/test_supported_by_dose.csv,6,n_cells,as saved,run_framework.py
+0.31,tables/test_supported_by_dose.csv,6,difference_C,as saved,run_framework.py
+−0.21,tables/test_supported_by_dose.csv,6,difference_lo_C,as saved,run_framework.py
+0.77,tables/test_supported_by_dose.csv,6,difference_hi_C,as saved,run_framework.py
+971,tables/gee_common_month_primary_v6.csv,12,n_matched,as saved,compare_common_month.py --tag v6
+957,tables/gee_common_month_paired_v6.csv,2,n_matched_same_cells,as saved,compare_common_month.py --tag v6
+−1.212,tables/gee_common_month_primary_v6.csv,12,per_pixel_C,as saved,compare_common_month.py --tag v6
+−1.181,tables/gee_common_month_primary_v6.csv,2,per_pixel_C,as saved,compare_common_month.py --tag v6
+"1,006",tables/gee_common_month_primary_v6.csv,2,n_matched,as saved,compare_common_month.py --tag v6
+−0.005,tables/gee_common_month_paired_v6.csv,2,new_minus_old_C,as saved,compare_common_month.py --tag v6
+−0.019,tables/gee_common_month_paired_v6.csv,2,paired_lo_C,as saved,compare_common_month.py --tag v6
+0.005,tables/gee_common_month_paired_v6.csv,2,paired_hi_C,as saved,compare_common_month.py --tag v6
+889,tables/decision_summary.csv,2,m3_per_degree,as saved,run_framework.py
+"1,634",tables/decision_summary.csv,4,m3_per_degree,as saved,run_framework.py
+2.9,tables/decision_summary.csv,2,MWh_per_degree [desalinated seawater (SWRO)],as saved,run_framework.py
+5.3,tables/decision_summary.csv,4,MWh_per_degree [desalinated seawater (SWRO)],as saved,run_framework.py
+355,tables/decision_summary.csv,2,cells,as saved,run_framework.py
+−2.46,tables/decision_summary.csv,2,cooling_C,as saved,run_framework.py
+"2,186",tables/decision_summary.csv,2,water_m3,as saved,run_framework.py
+147,tables/decision_summary.csv,3,cells,as saved,run_framework.py
+−3.99,tables/decision_summary.csv,3,cooling_C,as saved,run_framework.py
+"5,446",tables/decision_summary.csv,3,water_m3,as saved,run_framework.py
+"1,364",tables/decision_summary.csv,3,m3_per_degree,as saved,run_framework.py
+4.4,tables/decision_summary.csv,3,MWh_per_degree [desalinated seawater (SWRO)],as saved,run_framework.py
+167,tables/decision_summary.csv,4,cells,as saved,run_framework.py
+−6.27,tables/decision_summary.csv,4,cooling_C,as saved,run_framework.py
+"10,251",tables/decision_summary.csv,4,water_m3,as saved,run_framework.py
+75,tables/decision_summary.csv,5,cells,as saved,run_framework.py
+−10.03,tables/decision_summary.csv,5,cooling_C,as saved,run_framework.py
+"14,673",tables/decision_summary.csv,5,water_m3,as saved,run_framework.py
+"1,463",tables/decision_summary.csv,5,m3_per_degree,as saved,run_framework.py
+4.8,tables/decision_summary.csv,5,MWh_per_degree [desalinated seawater (SWRO)],as saved,run_framework.py

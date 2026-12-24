@@ -1,4 +1,4 @@
-"""LST re-retrieval with an emissivity that follows current vegetation (supervisor review M1).
+"""LST re-retrieval with an emissivity that follows current vegetation.
 
 Collection 2 ST overrides the emissivity of pixels that were bare in the ASTER era (2000-2008) with bare-soil
 emissivity, so ST_EMIS does not rise where vegetation was established later (USGS Collection 2 known issues). This
@@ -7,13 +7,15 @@ script inverts the single-channel radiative transfer equation with the product's
     LT = (Lobs - Lup - tau * (1 - e) * Ldown) / (tau * e),     T = K2 / ln(K1 / LT + 1)
 
 with e = fv * E_VEG + (1 - fv) * ST_EMIS, fv = clip((NDVI - NDVI_S) / (NDVI_V - NDVI_S), 0, 1)^2.
-E_VEG, NDVI_S and NDVI_V are those of Ermida et al. (2020, Remote Sensing 12, 1471; open-source code\nhttps://github.com/sofiaermida/Landsat_SMW_LST). Greened and control cells were bare in the ASTER period, so ST_EMIS\nis their bare-soil emissivity; where NDVI < NDVI_S the re-retrieval reduces to the product LST (a built-in check).
+E_VEG, NDVI_S and NDVI_V are those of Ermida et al. (2020, Remote Sensing 12, 1471; open-source code
+https://github.com/sofiaermida/Landsat_SMW_LST). Greened and control cells were bare in the ASTER period, so ST_EMIS
+is their bare-soil emissivity; where NDVI < NDVI_S the re-retrieval reduces to the product LST (a built-in check).
 Masking and compositing are those of code/gee/export_panel.py; the values are sampled at the panel's cell centres.
 
-usage (needs the author's Earth Engine account):
+usage (needs an Earth Engine account):
     python gee_r1_lst_reretrieval.py --project YOUR-CLOUD-PROJECT --panel code/gee/panel.csv \
         --out code/gee/panel_lst_reretrieved_r1.csv
-Then: python manuscript/revision_r1_reretrieved_contrasts.py <package_root>
+Then: python code/src/revision_r1_reretrieved_contrasts.py <package_root>
 """
 import argparse
 import sys

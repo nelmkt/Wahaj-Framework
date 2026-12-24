@@ -1,0 +1,2 @@
+# keep every file byte for byte, so that the checksums in MANIFEST_SHA256.txt also match in a Windows clone
+* -text

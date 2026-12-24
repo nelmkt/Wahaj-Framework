@@ -10,7 +10,7 @@ contiguous date window x cloud-mask variant x sensor set and keeps the median th
 1. Which scenes / date window?  (≈10–15 min)
 
     python code\\gee\\landsat_scenes.py identify --project YOUR-CLOUD-PROJECT-ID ^
-        --data "C:\\Users\\Nelly\\Downloads\\Jeddah_LST_Dataset_2023_raw.csv"
+        --data path\\to\\Jeddah_LST_Dataset_2023_raw.csv
 
    It prints the window, the scenes in it, the cloud mask, how NDVI/NDBI were built, and the exact
    --scene-dates text and export-composite command to use next.
@@ -18,7 +18,7 @@ contiguous date window x cloud-mask variant x sensor set and keeps the median th
 2. The same composite for another year (the replication for a composite):
 
     python code\\gee\\landsat_scenes.py export-composite --project YOUR-CLOUD-PROJECT-ID --recipe v5 --year 2024 ^
-        --data "C:\\Users\\Nelly\\Downloads\\Jeddah_LST_Dataset_2023_raw.csv"
+        --data path\\to\\Jeddah_LST_Dataset_2023_raw.csv
 
    --recipe v5 is exactly how Jeddah_LST_Dataset_2023_raw.csv was built (checked: it reproduces the CSV's LST, NDVI,
    NDBI and ST_EMIS to machine precision). For another recipe give --start/--end/--mask/--sensors/--index. A single scene instead:

@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>if(new URLSearchParams(location.search).get("view")==="paper")document.documentElement.classList.add("paper")</script>
 <title>Wahaj: urban greening, tested by satellite</title>
 <meta name="description" content="Wahaj (وهّاج): evidence-gated assessment of urban greening using remote sensing and machine learning. Patent No. 69166665. SIIF 2026.">
 <link rel="manifest" href="manifest.webmanifest">
@@ -424,6 +425,10 @@ h1{font-weight:700!important}
 .crank button{grid-template-columns:minmax(0,150px) 1fr auto!important;border-radius:8px!important}
 .crank .cn{overflow:hidden}
 .crank .cn b{overflow:hidden;text-overflow:ellipsis}
+/* ?view=paper is the view linked from the README: the Jeddah results only, without prices, market notes and presenter keys. */
+.paper .pat,.paper .pillars,.paper .pitch,.paper .fact.won,.paper .views,.paper #cost,.paper .stack,.paper .keys{display:none!important}
+.paper .facts{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:22px}
+@media (max-width:760px){.paper .facts{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -618,6 +623,21 @@ ar:{tag:"أدلة الأقمار الصناعية لدعم قرارات التش
 const doseOf=p=>p<=2?"1-2":p<=4?"3-4":p<=8?"5-8":"9";
 const S={set:"bu",dose:"1-2",tol:1,lang:"en",step:2};
 try{if((location.hash||"").toLowerCase()==="#ar")S.lang="ar"}catch(e){}
+const PAPER=document.documentElement.classList.contains("paper");
+if(PAPER){
+ Object.assign(T.en,{tag:"Interactive companion to the Jeddah case study",
+  intro:"Choose a group of greened cells in Jeddah to compare the measured contrast in summer surface temperature with the model's prediction for the same cells. The tolerance is yours to set: the paper fixes none in advance and reports the comparison as a diagnostic.",
+  f1:"measured contrast per greened 30 m pixel, outside the built-up area (1,006 matched cells)",f2n:"+1.0 to +7.2 °C",f2:"model-predicted minus measured contrast by dose class, outside the built-up area",f3:"outside cells for which the model has comparable training data",
+  tour:"Three examples:",t1:"1. Large contrast, model withheld",t2:"2. Within tolerance",t3:"3. Stricter tolerance",sP:"within tolerance",
+  wPass:(a,b,t)=>`Model error ${a} to ${b} °C falls inside ±${t} °C, the tolerance chosen here.`,aPass:"with this tolerance fixed in advance, a later application could use the model for this class.",
+  who:"Author: Nelly F. Almaktoum, King Abdulaziz University, Saudi Arabia",data:"Data: Landsat 8, Wahaj result tables"});
+ Object.assign(T.ar,{tag:"عرض تفاعلي مرافق لدراسة حالة جدة",
+  intro:"اختر مجموعة من الخلايا المُشجَّرة في جدة لمقارنة الفرق المُقاس في حرارة السطح صيفًا بتنبؤ النموذج للخلايا نفسها. هامش الخطأ تحدده أنت: فالدراسة لا تحدد هامشًا مسبقًا، وتعرض المقارنة بوصفها أداة تشخيص.",
+  f1:"الفرق المُقاس لكل بكسل مُشجَّر (30 م)، خارج النطاق العمراني، من 1,006 خلايا متطابقة",f2n:"من 1.0 إلى 7.2 °C",f2:"نقص التبريد الذي يتنبأ به النموذج عن التبريد المُقاس، حسب الفئة، خارج النطاق العمراني",f3:"خلايا خارج النطاق العمراني تتوفر للنموذج بيانات تدريب مشابهة لها",
+  tour:"ثلاثة أمثلة:",t1:"1. فرق كبير، والنموذج محجوب",t2:"2. ضمن الهامش",t3:"3. هامش خطأ أضيق",sP:"ضمن الهامش",
+  wPass:(a,b,t)=>`خطأ النموذج من ${a} إلى ${b} °C يقع ضمن ±${t} °C، وهو الهامش المختار هنا.`,aPass:"إذا حُدّد هذا الهامش مسبقًا، يمكن استخدام النموذج لهذه الفئة في تطبيق لاحق.",
+  who:"الباحثة: نيللي ف. المكتوم، جامعة الملك عبدالعزيز، المملكة العربية السعودية",data:"البيانات: Landsat 8، جداول نتائج وهّاج"});
+}
 const L=()=>T[S.lang];
 const col=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const cv=document.getElementById("map"),c=cv.getContext("2d");
@@ -733,7 +753,7 @@ document.getElementById("tol").oninput=e=>{S.tol=+e.target.value;S.step=0;render
 render();renderCity();
 addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName))return;const k=e.key.toLowerCase();
  if("123".includes(k)&&k){setView("J");document.querySelector('.tour button[data-step="'+k+'"]').click()}
- else if(k==="j")setView("J");else if(k==="c")setView("C");else if(k==="l")document.getElementById(S.lang==="ar"?"btnEn":"btnAr").click()});
+ else if(k==="j")setView("J");else if(k==="c"&&!PAPER)setView("C");else if(k==="l")document.getElementById(S.lang==="ar"?"btnEn":"btnAr").click()});
 function setView(v){document.querySelector(".intro").hidden=v!=="J";document.getElementById("viewJ").hidden=v!=="J";document.getElementById("viewC").hidden=v!=="C";document.getElementById("vwJ").setAttribute("aria-pressed",String(v==="J"));document.getElementById("vwC").setAttribute("aria-pressed",String(v==="C"));}
 document.getElementById("vwJ").addEventListener("click",()=>setView("J"));document.getElementById("vwC").addEventListener("click",()=>setView("C"));
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
@@ -742,7 +762,7 @@ if("serviceWorker" in navigator&&location.protocol==="https:"){try{navigator.ser
 
 
 /* Count the headline figures up on load, and replay small entrances when the verdict or city changes. */
-(function(){const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+(function(){const calm=PAPER||matchMedia("(prefers-reduced-motion: reduce)").matches;
  let gen=0;function countUp(){if(calm)return;const g=++gen;document.querySelectorAll(".fact b").forEach(el=>{if(!el.hasAttribute("data-t")){if(!el.dataset.fin)el.dataset.fin=el.textContent}const fin=el.hasAttribute("data-t")?el.textContent:el.dataset.fin;const nums=[...fin.matchAll(/\d+(?:[.,]\d+)?/g)];if(!nums.length)return;const t0=performance.now(),D=1100;
   (function step(t){if(g!==gen){if(!el.hasAttribute("data-t"))el.textContent=fin;return}const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);let out="",last=0;for(const m of nums){const v=parseFloat(m[0].replace(",","."));const dec=(m[0].split(/[.,]/)[1]||"").length;out+=fin.slice(last,m.index)+(v*e).toFixed(dec);last=m.index+m[0].length}el.textContent=k<1?out+fin.slice(last):fin;if(k<1)requestAnimationFrame(step)})(t0)})}
  window.wjCountUp=countUp;

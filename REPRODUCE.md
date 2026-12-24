@@ -47,37 +47,41 @@ python code/src/revision_r1_rerun_compare.py . RERUN
 
 In my rerun all 30 tables agreed with the saved ones in every value (Table S7 of the paper). On another processor or operating system the last digits can differ.
 
+The model is fitted with four threads, set by `jobs` in `code/src/fw_config.py`. Keep that setting, because XGBoost rounds differently with another number of threads: with 1, 2, 8 and 16 threads the held-out R² was between 0.794 and 0.795 and the RMSE between 1.186 and 1.187 °C, against 0.795 and 1.184 °C in the saved results. A computer with fewer than four cores gives the same numbers as long as the environment variable `OMP_NUM_THREADS` is not set lower than 4.
+
 ## 4. Commands for single outputs
 
-Most scripts stop with "Refusing to overwrite" when their output is already there. That protects the saved results. To rerun one, work in a copy of the repository and delete the listed output first. The last column says how my rerun compared with the saved file.
+Each script is started from the main folder, as in `python code/src/headline_block_v8.py`, with the arguments shown. The last column compares my rerun with the saved files.
 
-| Output | Command | Time | Rerun |
+Most scripts stop with "Refusing to overwrite" and the name of the file when their output is already there. That protects the saved results. To rerun one, work in a copy of the repository and delete that file first. Scripts marked with * write over the saved files, so run them in a copy as well.
+
+| Output | Script | Time | Rerun |
 | --- | --- | --- | --- |
-| `tables/headline_block_v8.csv` (Tables 2, S8) | `python code/src/headline_block_v8.py` | 11 s | same file |
-| `tables/logic_primary_class_estimates.csv` (Tables 2, S9) and four `logic_*` checks | `python code/src/logic_sensitivity.py` | 1.7 min | equal; writes over the saved files |
-| `figures/png/fig2_cooling.png` (Fig. 2), Tables S10 and S11 | `python code/src/regenerate_fig2.py` | 57 s | equal; writes over the saved files |
-| `figures/r1/fig_r1_dose_contrasts.png`, `fig_r1_negi_weights.png` (Figs. 3 and 5) | `python code/src/revision_r1_figures.py .` | 3 s | same file |
-| `figures/r1/fig_r1_cell_classes.png` (Fig. 1) | `python code/src/revision_r1_fig1_map.py .` | 4 s | same file |
-| `tables/revision_v11/own_only_vs_joint_identity_v11.csv`, `leverage_share_check_v11.csv` (Tables 3, S5, S6) | `python code/src/leverage_and_identity_v11.py . --check` | 5 s | equal to rounding error; `--check` compares without writing |
-| `tables/revision_v11/model_benchmark_v11.csv` (Tables 4, S3) | `python code/src/benchmark_models_v11.py .` | 2.1 min | equal except for the column with run times |
-| `tables/revision_v11/tradeoff_illustration_v11.csv` (Tables 8, S43) | `python code/src/tradeoff_illustration_v11.py .` | 1 s | same file |
-| folder `tables/revision_r1/` with Tables 5, S2, S12, S13, S22, S34, S35 and S44 | `python code/src/revision_r1_analyses.py .` | 1.6 min | same file |
-| `tables/revision_r1/r1_gate3_primary.csv` (Table S28) | `python code/src/revision_r1_gate3.py .` | about 25 min | about 25 min |
-| `tables/revision_r1/r1_gate3_primary_reretrieved.csv` (Table S37) | `python code/src/revision_r1_gate3_reretrieved.py .` | about 25 min | about 25 min |
-| `tables/revision_r1/r1_reretrieved_contrasts.csv` (Table S36) | `python code/src/revision_r1_reretrieved_contrasts.py .` | 27 s | same file |
-| `tables/revision_r1/r1_ndvi_thresholds.csv` (Table S38) | `python code/src/revision_r1_ndvi_thresholds.py .` | 29 s | same file |
-| `tables/revision_r1/r1_psf_recovery.csv` (Table S4) | `python code/src/revision_r1_psf_recovery.py .` | 40 s | same file |
-| `tables/revision_r1/r1_scene_counts.csv` (Table S1) | `python code/src/revision_r1_scene_counts.py .` | 1 s | same file |
-| `tables/ring_reduced_coefficients_v8_followup6.csv`, `ring_reduced_comparisons_v8_followup6.csv` (Table S14) | `python code/src/analyze_ring_reduced_v8_followup6.py` | 6 s | equal to rounding error |
-| `tables/pixel_subring_regression_v8_followup6.csv`, `pixel_subring_collinearity_v8_followup6.csv` (Tables S15, S17) | `python code/src/analyze_pixel_subrings_v8_followup6.py` | 6 s | same file |
-| `tables/ring_pair_collinearity_v8_followup4.csv` and the two `ring_leave_one_block_*_v8_followup4.csv` (Table S16) | `python code/src/analyze_ring_robustness_v8_followup4.py` | 4 s | equal to rounding error |
-| `tables/pixel_subring_pair_differences_v8_followup7.csv` (Table S18) | `python code/src/analyze_subring_contrasts_v8_followup7.py` | 6 s | equal to rounding error |
-| `tables/isolation_balance_v8_followup2.csv` (Table S19), `isolation_subgroups_v8_followup2.csv`, `joint_exposure_regression_v8_followup2.csv`, `combined_class_relative_spread_v8_followup2.csv` | `python code/src/analyze_joint_exposure_v8_followup2.py` | 1.7 min | equal to rounding error |
-| `tables/followup_control_selection_primary.csv` (Table S30) | `python code/src/check_control_selection.py` | 13 s | same file; writes over the saved one |
-| `tables/figure1_population_comparison_v8.csv` (Table S31) | `python code/src/regenerate_fig1_v8.py` | 7 s | same file |
-| `tables/gee_common_month_primary_v6.csv`, `gee_common_month_paired_v6.csv`, `gee_common_month_overlap_v6.csv` (Tables S32, S33) | `python code/src/compare_common_month.py --tag v6` | 53 s | same file |
+| Fig. 1 | `revision_r1_fig1_map.py .` | 4 s | identical |
+| Fig. 2, Tables S10, S11 | `regenerate_fig2.py` | 57 s | identical * |
+| Figs. 3, 5 | `revision_r1_figures.py .` | 3 s | identical |
+| Tables 2, S8 | `headline_block_v8.py` | 11 s | identical |
+| Tables 2, S9 | `logic_sensitivity.py` | 1.7 min | identical * |
+| Tables 3, S5, S6 | `leverage_and_identity_v11.py . --check` | 5 s | equal to rounding error |
+| Tables 4, S3 | `benchmark_models_v11.py .` | 2.1 min | identical except for the run times it lists |
+| Tables 5, S2, S12, S13, S22, S34, S35, S44 | `revision_r1_analyses.py .` | 1.6 min | identical |
+| Tables 8, S43 | `tradeoff_illustration_v11.py .` | 1 s | identical |
+| Table S1 | `revision_r1_scene_counts.py .` | 1 s | identical |
+| Table S4 | `revision_r1_psf_recovery.py .` | 40 s | identical |
+| Table S14 | `analyze_ring_reduced_v8_followup6.py` | 6 s | equal to rounding error |
+| Tables S15, S17 | `analyze_pixel_subrings_v8_followup6.py` | 6 s | identical |
+| Table S16 | `analyze_ring_robustness_v8_followup4.py` | 4 s | equal to rounding error |
+| Table S18 | `analyze_subring_contrasts_v8_followup7.py` | 6 s | equal to rounding error |
+| Table S19 | `analyze_joint_exposure_v8_followup2.py` | 1.7 min | equal to rounding error |
+| Table S28 | `revision_r1_gate3.py .` | 19 min | identical |
+| Table S30 | `check_control_selection.py` | 13 s | identical * |
+| Table S31 | `regenerate_fig1_v8.py` | 7 s | identical |
+| Tables S32, S33 | `compare_common_month.py --tag v6` | 53 s | identical |
+| Table S36 | `revision_r1_reretrieved_contrasts.py .` | 27 s | identical |
+| Table S37 | `revision_r1_gate3_reretrieved.py .` | 18 min | identical |
+| Table S38 | `revision_r1_ndvi_thresholds.py .` | 29 s | identical |
 
-`tables/followup_matching_specifications.csv` (Table S29) needs the report of the full rerun. Copy `RERUN/manuscript/REPORT.md` to `manuscript/`, then run `python code/src/run_followup.py` (79 s, same file). It also draws `fig2_cooling.png` for the concurrent-change match; the figure in the paper is the one made by `regenerate_fig2.py`.
+`tables/followup_matching_specifications.csv` (Table S29) needs the report of the full rerun. Copy `RERUN/manuscript/REPORT.md` to `manuscript/`, then run `python code/src/run_followup.py` (79 s, identical). It also draws `fig2_cooling.png` for the concurrent-change match; the figure in the paper is the one made by `regenerate_fig2.py`.
 
 Tables S20, S21, S23 to S27 and S39 to S42, and Figs. 4, S1 and S2, come from the full rerun in section 3. Which script stands behind each figure and table of the paper is listed in the [paper index](docs/PAPER_INDEX.md).
 

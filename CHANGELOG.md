@@ -25,6 +25,8 @@ Changed
 - Notes rewritten for readers and renamed: `NEGI_IMPLEMENTATION.md` (was `NEGI_LOGIC_AUDIT_V11.md`), `PORTABILITY.md` (was `PORTABILITY_AUDIT_V11.md`), `LEVERAGE_AND_IDENTITY.md` (was `MATH_CHECK_V11.md` and `LEVERAGE_SENSITIVITY.md`), `ROBUSTNESS.md` (was `REVISION_R1.md`), `RELATED_METHODS.md` (was `WORKFLOW_COMPARISON.md`).
 - `analyze_joint_exposure_v8_followup2.py` writes its tables without the unpublished draft it used to look for, so Table S19 can be rerun from this repository.
 - `audit_claims.py` no longer stops when Python has left `__pycache__` folders behind.
+- `peer_review_arithmetic.py` covers the six tables that were added after it was written. It used to stop at the first of them.
+- `analyze_monthly_isolation.py`, `analyze_pixel_centered_isolation.py` and `check_monthly_raw.py` read the exports saved in `code/gee/` unless another file is given.
 - `figures/r1/fig_r1_negi_weights.png` redrawn because the axis title covered the tick labels. The values are the same.
 - One `requirements.txt` instead of two that disagreed on the pandas version.
 

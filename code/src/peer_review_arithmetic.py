@@ -104,6 +104,12 @@ simple_center = {
     'gee_neighbor_count_gradient_v7.csv': 'per_pixel_C',
     'gee_neighbor_count_gradient_lst_tercile_v7_PRINTFAIL.csv': 'per_pixel_C',
     'gee_neighbor_count_gradient_lst_tercile_v7_verified.csv': 'per_pixel_C',
+    'isolation_reweighted_slopes_v8_followup.csv': 'per_own_pixel_slope_C',
+    'pixel_subring_pair_differences_v8_followup7.csv': 'beta_a_minus_beta_b_C_per_pixel',
+    'pixel_subring_regression_v8_followup6.csv': 'beta_C_per_pixel',
+    'ring_exposure_regression_v8_followup3.csv': 'beta_C_per_pixel',
+    'ring_reduced_coefficients_v8_followup5.csv': 'beta_C_per_pixel',
+    'ring_reduced_coefficients_v8_followup6.csv': 'beta_C_per_pixel',
 }
 simple_outside = []
 simple_checked = 0

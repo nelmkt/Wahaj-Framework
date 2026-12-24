@@ -60,13 +60,13 @@ The 62 tests take about 4 min and the full pipeline about 20 min. In a rerun fro
 ## Repository contents
 
 ```
-code/gee/         Earth Engine export scripts and the saved exports used as input
-code/src/         framework modules, analyses, figure scripts and tests
-code/negi_original/   index module with the definition of NEGI
-tables/           result tables, with revision_v11/ and revision_r1/ for later additions
-figures/          figures of the paper and its supplement
-docs/             paper index, results, data notes, checks and the demo
-manuscript/       earlier drafts, kept only because four tests read them
+code/gee/            Earth Engine scripts and the saved exports they produced
+code/src/            framework, analyses, figure scripts and tests
+code/negi_original/  index module with the definition of NEGI
+tables/              result tables
+figures/             figures of the paper and its supplement
+docs/                paper index, results, data notes, checks, demo
+manuscript/          earlier drafts that four tests read
 ```
 
 | To find | See |
@@ -100,7 +100,9 @@ Please cite the paper once it is published, and the archived version of the code
 ```bibtex
 @software{almaktoum_wahaj_2026,
   author    = {Almaktoum, Nelly F.},
-  title     = {Wahaj Framework: remote sensing and machine learning for urban greening-energy trade-offs in desalination-dependent cities (Jeddah case study)},
+  title     = {Wahaj Framework: remote sensing and machine learning for
+               urban greening-energy trade-offs in desalination-dependent
+               cities (Jeddah case study)},
   year      = {2026},
   version   = {v2.4.0},
   publisher = {Zenodo},

@@ -136,7 +136,7 @@ def isolation_rows(df: pd.DataFrame, cfg: Config) -> pd.DataFrame:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--raw", type=Path, default=ROOT / "tables" / "gee_monthly_isolation_raw.csv")
+    parser.add_argument("--raw", type=Path, default=ROOT / "code" / "gee" / "monthly_isolation_raw_v4.csv")
     args = parser.parse_args()
     if not args.raw.is_file():
         raise SystemExit(f"Missing {args.raw}; first run code/gee/gee_monthly_isolation.py with Earth Engine.")

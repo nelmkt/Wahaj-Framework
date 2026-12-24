@@ -44,9 +44,9 @@ The folders are kept flat because the scripts find each other and the tables by 
 | `analyze_exposure_rings_v8_followup3.py` | Versioned saved-data ring regression and collinearity audit. |
 | `analyze_isolation_reweighting_v8.py` | Saved-panel follow-up for outside 1–2-pixel isolation and class-slope spread. |
 | `analyze_joint_exposure_v8_followup2.py` | Saved-data primary-match joint exposure and isolation follow-up. |
-| `analyze_monthly_isolation.py` | Analyze a new GEE monthly-NDVI and complete 30 m neighborhood export. |
+| `analyze_monthly_isolation.py` | Persistence by month and isolation of greened cells, from the saved export `monthly_isolation_raw_v4.csv` or a new one given with `--raw`. |
 | `analyze_neighbor_gradient.py` | Pre-specified greening-count categories around outside one-pixel cells. |
-| `analyze_pixel_centered_isolation.py` | Check a new pixel-centred Earth Engine export and compare selected sites. |
+| `analyze_pixel_centered_isolation.py` | Check the saved pixel-centred export, or a new one given with `--raw`, and compare selected sites. |
 | `analyze_pixel_isolation_v8.py` | Dose-specific primary-match sensitivity using the verified 300 m pixel screen. |
 | `analyze_pixel_subrings_v8_followup6.py` | Joint regressions with rings inside 90 m, from the saved 30/60 m export. |
 | `analyze_ring_reduced_v8_followup5.py` | Saved-panel reduced-ring sensitivity for primary outside 1–2-pixel cells. |
@@ -57,7 +57,7 @@ The folders are kept flat because the scripts find each other and the tables by 
 | `check_control_selection.py` | Check post-period stable-surface control selection in the primary match. |
 | `check_isolation_dose_mix.py` | Check whether the 300 m screen's dose mix alone explains attenuation. |
 | `check_month_composites.py` | Record annual LST differences on cells present in both saved GEE exports. |
-| `check_monthly_raw.py` | Cross-check own-cell, monthly, and nested-neighborhood counts in a GEE export. |
+| `check_monthly_raw.py` | Cross-check own-cell, monthly, and nested-neighborhood counts in the saved export or in one given with `--raw`. |
 | `compare_common_month.py` | Compare saved May–September and newly exported June–September LST panels. |
 | `compare_isolation_within_strata.py` | Feasibility and descriptive within-stratum isolation comparison. |
 | `compare_monthly_raw_versions.py` | Checks whether the export labelled raw-v3 changes any exported value. |
@@ -69,7 +69,7 @@ The folders are kept flat because the scripts find each other and the tables by 
 | `rebuild_sio_v8.py` | Read the unedited SIO workbooks and reconcile branch-year supply depths. |
 | `reviewer_diagnostics.py` | Reproduce added reviewer diagnostics from the observed panel and saved run. |
 | `reviewer_lst_diagnostics.py` | Exploratory baseline-LST checks on the saved observed panel. |
-| `run_contrast_checks.py` | Recompute paired mixing/coastal diagnostics without refitting the LST models. |
+| `run_contrast_checks.py` | Recompute paired mixing/coastal diagnostics without refitting the LST models. Adds four `contrast_*` tables and a section to `results.json`, so run it in a copy. |
 | `run_followup.py` | Refresh reviewer diagnostics from saved full results, without repeating 400 model refits. |
 | `summarize_monthly_ndvi.py` | Summarize saved May–September endpoint NDVI by month, dose and latitude belt. |
 
@@ -78,7 +78,7 @@ The folders are kept flat because the scripts find each other and the tables by 
 | File | What it does |
 |---|---|
 | `make_population_map_v11.py` | Independent population resolver for the complete follow-up-10 inventory. |
-| `make_population_map_v8.py` | Inventory table populations from provenance families; never read the blinded key. |
+| `make_population_map_v8.py` | Populations of the older tables. Kept because `make_population_map_v11.py` imports it; on its own it stops at the newer tables. |
 | `regenerate_fig1_v8.py` | Draws the cell classes and compares the characteristics of matched and other cells (Table S31). |
 | `regenerate_fig2.py` | Contrasts by year, slopes and placebo of the primary match, with their figure (Fig. 2). |
 | `regenerate_fig3.py` | Draws the model diagnostics again from the saved tables (Fig. 4). |

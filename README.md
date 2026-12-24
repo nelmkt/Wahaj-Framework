@@ -1,3 +1,7 @@
+> [!NOTE]
+> This branch holds the first version of the project (August 2026). It has been replaced and is kept only for the record.
+> The current framework, its data and its results are on the [default branch](https://github.com/nelmkt/Wahaj-Framework).
+
 ### A Machine Learning Framework for Evaluating Urban Greening Under Water–Energy Constraints
 
 ![Python](https://img.shields.io/badge/Python-3.12-blue)

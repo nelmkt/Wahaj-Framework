@@ -55,7 +55,7 @@ def validate(raw_path: Path, df: pd.DataFrame) -> pd.DataFrame:
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--raw", type=Path, default=ROOT / "code/gee/pixel_centered_isolation_raw_v7.csv")
+    ap.add_argument("--raw", type=Path, default=ROOT / "code/gee/pixel_isolation_raw.csv")
     ap.add_argument("--out", type=Path, default=ROOT / "tables/gee_pixel_centered_isolation_effects_v7.csv")
     a = ap.parse_args()
     if not a.raw.is_file() or not a.raw.with_suffix(".json").is_file():

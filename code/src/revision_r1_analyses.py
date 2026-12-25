@@ -32,7 +32,12 @@ import fw_panel as panel  # noqa: E402
 from fw_config import SETTINGS, Config  # noqa: E402
 
 OUT = ROOT / "tables/revision_r1"
-OUT.mkdir(exist_ok=False)
+OUT.mkdir(exist_ok=True)
+NAMES = [f"r1_{name}.csv" for name in ("emissivity_diagnostic", "emissivity_bound", "dose_contrasts", "slope_intercept",
+                                       "model_sensitivity", "variogram", "negi_weights", "populations")]
+taken = [name for name in NAMES if (OUT / name).exists()]
+if taken:
+    raise SystemExit(f"Refusing to overwrite {', '.join(taken)} in {OUT}")
 
 
 def save(name, frame):

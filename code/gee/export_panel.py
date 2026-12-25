@@ -3,7 +3,8 @@
 After Earth Engine authentication, run from the package root:
     python code/gee/export_panel.py --project YOUR-CLOUD-PROJECT-ID
 
-Writes code/gee/panel.csv and code/gee/panel_meta.json by default. The companion
+Writes code/gee/panel.csv and code/gee/panel_meta.json by default, and stops if
+the panel is already there; give a new file with --out. The companion
 code/gee/export_panel.js contains the same recipe for the Earth Engine Code Editor.
 NDVI transitions do not by themselves establish applied irrigation.
 """
@@ -156,6 +157,8 @@ def main():
                     help="Use 6 7 8 9 for the common-month sensitivity; export to a new file")
     a = ap.parse_args()
     MONTHS = tuple(sorted(set(a.months)))
+    if Path(a.out).exists():
+        sys.exit(f"Refusing to overwrite {a.out}; give a new file with --out")
     ee = _init(a.project)
     img, land, cell, counts, greened = build(ee)
     meta = {"years": YEARS, "months": MONTHS, "cell_m": CELL_M, "control_fraction": CONTROL_FRACTION,

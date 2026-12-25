@@ -1,16 +1,19 @@
-"""Find the Landsat scenes behind your LST CSV, and export the same columns for other dates.
+"""Find the Landsat scenes behind an LST CSV, and export the same columns for other dates.
+
+Kept from the first version of the project, which worked on one composite, Jeddah_LST_Dataset_2023_raw.csv. That file is
+not in this repository, and no result of the paper uses this script.
 
 Same one-time setup as fetch_landcover.py (pip install earthengine-api; earthengine authenticate).
 
-Your CSV's LST converts back to whole Landsat counts in 81% of pixels and to exact half-counts in the rest: it is a
-per-pixel MEDIAN over several scenes, not one scene. `identify` recovers which scenes: it samples 400 of your pixels
+The LST of that CSV converts back to whole Landsat counts in 81% of pixels and to exact half-counts in the rest: it is a
+per-pixel MEDIAN over several scenes, not one scene. `identify` recovers which scenes: it samples 400 of its pixels
 in every Landsat 8/9 scene over Jeddah from October of the year before to March of the year after, then tries every
-contiguous date window x cloud-mask variant x sensor set and keeps the median that reproduces your values exactly.
+contiguous date window x cloud-mask variant x sensor set and keeps the median that reproduces its values exactly.
 
 1. Which scenes / date window?  (≈10–15 min)
 
     python code\\gee\\landsat_scenes.py identify --project YOUR-CLOUD-PROJECT-ID ^
-        --data "C:\\Users\\Nelly\\Downloads\\Jeddah_LST_Dataset_2023_raw.csv"
+        --data path\\to\\Jeddah_LST_Dataset_2023_raw.csv
 
    It prints the window, the scenes in it, the cloud mask, how NDVI/NDBI were built, and the exact
    --scene-dates text and export-composite command to use next.
@@ -18,15 +21,14 @@ contiguous date window x cloud-mask variant x sensor set and keeps the median th
 2. The same composite for another year (the replication for a composite):
 
     python code\\gee\\landsat_scenes.py export-composite --project YOUR-CLOUD-PROJECT-ID --recipe v5 --year 2024 ^
-        --data "C:\\Users\\Nelly\\Downloads\\Jeddah_LST_Dataset_2023_raw.csv"
+        --data path\\to\\Jeddah_LST_Dataset_2023_raw.csv
 
    --recipe v5 is exactly how Jeddah_LST_Dataset_2023_raw.csv was built (checked: it reproduces the CSV's LST, NDVI,
    NDBI and ST_EMIS to machine precision). For another recipe give --start/--end/--mask/--sensors/--index. A single scene instead:
    `export --scene <scene id>`.
 
    Each output replaces LST, NDVI, NDBI, ST_EMIS and ST_EMSD and keeps every other column (Elevation, purity flag,
-   ...) from your original CSV — say in the methods that the purity flag is carried over. Then run
-   tools\\scene_replication.py with the files it wrote.
+   ...) from the original CSV, so the purity flag is carried over and not computed again.
 """
 from __future__ import annotations
 
@@ -253,7 +255,7 @@ def identify(a):
     print(f"    NDVI/NDBI: best match '{best['index']}' (NDVI {100 * best['ndvi_match']:.0f}%, NDBI {100 * best['ndbi_match']:.0f}% "
           "of pixels exact)" + ("" if best["ndvi_match"] > 0.95 else " — not exact; NDVI/NDBI may have been built differently"))
     txt = f"median of {len(ids)} Landsat 8/9 scenes, {top['first']} to {top['last']}"
-    print(f"\nNext:\n  python tools\\rebuild_report.py results_v13 --figures --data \"{a.data}\" --scene-dates \"{txt}\"")
+    print(f"\nScenes: {txt}\nThe same composite for the years before and after:")
     y = int(top["first"][:4])
     for yy in (y - 1, y + 1):
         print(f"  python code\\gee\\landsat_scenes.py export-composite --project {a.project} --data \"{a.data}\" "
@@ -326,8 +328,7 @@ def export_composite(a):
              f"{pd.to_datetime(dates[0]).date()} to {pd.to_datetime(dates[-1]).date()}") if dates else f"{a.start} to {a.end}"
     path = Path(a.out_dir or Path(a.data).parent) / f"Jeddah_LST_{a.start[:4] if a.year else a.start + '_' + a.end}_median_raw.csv"
     _write(raw, d, path)
-    print(f"\nNext (legacy external tool): python tools\\scene_replication.py --reference results_v13 --landcover code\\gee\\Jeddah_landcover.csv "
-          f"--scene \"{label}={path}\"")
+    print(f"\n{label}: {path}")
 
 
 def export(a):

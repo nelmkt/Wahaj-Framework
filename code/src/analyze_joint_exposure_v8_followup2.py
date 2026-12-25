@@ -324,8 +324,10 @@ def write_manuscript(joint, balance, subgroup, relative):
 
 
 def main():
-    outputs = (OUT_JOINT, OUT_BALANCE, OUT_SUBGROUP, OUT_RELATIVE, OUT_MANUSCRIPT)
-    for path in outputs:
+    # The text update needs the v8 draft, which is not in the public repository. The tables do not.
+    draft = (ROOT / "manuscript/MANUSCRIPT_V8.md").exists()
+    outputs = (OUT_JOINT, OUT_BALANCE, OUT_SUBGROUP, OUT_RELATIVE)
+    for path in outputs + ((OUT_MANUSCRIPT,) if draft else ()):
         if path.exists():
             raise SystemExit(f"Refusing to overwrite {path}")
     cfg = Config(panel_path=ROOT / "code/gee/panel.csv")
@@ -333,10 +335,11 @@ def main():
     df = load_saved(cfg)
     print("Fitting primary matched contrasts and 2,000 spatial-block draws...", flush=True)
     joint, balance, subgroup, relative = analyze(df, cfg)
-    write_manuscript(joint, balance, subgroup, relative)
+    if draft:
+        write_manuscript(joint, balance, subgroup, relative)
     for data, path in zip((joint, balance, subgroup, relative), outputs):
         data.to_csv(path, index=False)
-    print("Wrote four versioned tables and versioned manuscript", flush=True)
+    print("Wrote four versioned tables" + (" and versioned manuscript" if draft else ""), flush=True)
 
 
 if __name__ == "__main__":

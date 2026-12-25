@@ -1,4 +1,4 @@
-"""Two figures for the revision (supervisor review M4 and M7), drawn from the r1 tables. Writes NEW PNGs in figures/r1/.
+"""Dose-contrast and NEGI-weight figures, drawn from the r1 tables. Writes new PNGs in figures/r1/.
 usage: python revision_r1_figures.py <package_root>
 """
 import sys
@@ -60,6 +60,6 @@ for ax, p in zip(axes, (0.5, 1.0)):
     ax.set_title(f"cost exponent p = {p:g}", fontsize=9, color=INK)
     ax.set_xlim(0, 1.05)
 axes[0].set_ylabel("NEGI (β = 1)")
-fig.supxlabel("Mean greened fraction f of the dose class", fontsize=9, color=INK)
+fig.supxlabel("Mean greened fraction f of the dose class", fontsize=9, color=INK, y=-0.05)
 axes[1].legend(frameon=False, fontsize=7.5, loc="upper left")
 save(fig, "fig_r1_negi_weights.png")

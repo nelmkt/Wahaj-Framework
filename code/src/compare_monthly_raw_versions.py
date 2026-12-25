@@ -1,4 +1,4 @@
-"""Check whether the user-labelled raw-v3 file changes any exported values."""
+"""Check whether the export labelled raw-v3 changes any exported value."""
 from hashlib import sha256
 from pathlib import Path
 

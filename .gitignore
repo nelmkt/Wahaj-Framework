@@ -60,3 +60,10 @@ htmlcov/
 # Environment Variables
 .env
 .env.*
+
+# Unpacked panels (the repository holds the .gz files) and rerun folders
+code/gee/panel.csv
+code/gee/panel_jun_sep.csv
+code/gee/panel_lst_reretrieved_r1.csv
+code/gee/panel_thr_*_r1.csv
+RERUN/

@@ -50,7 +50,7 @@ def run(cfg: Config) -> dict:
     (out / "manuscript").mkdir(parents=True, exist_ok=True)
 
     df, meta = panel.load(cfg)
-    meta["analysis_provenance"] = "Matched estimates and Models A/B were computed in this framework invocation; see the follow-up record for any later table refreshes."
+    meta["analysis_provenance"] = "Matched estimates and Models A and B were computed in this run."
     print(f"1 panel: {len(df):,} cells ({meta['n_dropped_missing']:,} dropped for a missing year)", flush=True)
 
     R = matching.run_all(df, cfg)

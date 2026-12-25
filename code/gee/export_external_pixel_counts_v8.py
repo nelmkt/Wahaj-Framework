@@ -1,7 +1,7 @@
 """Export unique external 30 m greening counts for each classified 90 m cell.
 
-Run from the package root, in the owner's authenticated Earth Engine session:
-    python code/gee/export_external_pixel_counts_v8.py --project satttt-500210
+Run from the package root, in an authenticated Earth Engine session:
+    python code/gee/export_external_pixel_counts_v8.py --project YOUR-PROJECT
 
 Earth Engine supplies the *same* greening mask and grids as export_panel.py.
 Pixel IDs come directly from Earth Engine's pixelCoordinates bands on those

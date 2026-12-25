@@ -12,7 +12,7 @@ MONTHS = [f"{year}{month:02d}" for year in (2024, 2025) for month in (5, 6, 7, 8
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--raw", type=Path, required=True)
+    parser.add_argument("--raw", type=Path, default=ROOT / "code/gee/monthly_isolation_raw_v4.csv")
     args = parser.parse_args()
     if not args.raw.is_file():
         raise SystemExit(f"Missing raw export {args.raw}")

@@ -1,10 +1,10 @@
-"""Analyze a future pixel-centred 30/60 m export; never calls Earth Engine.
+"""Analyze the pixel-centred 30/60 m export; never calls Earth Engine.
 
 Fits both a fine three-subring 0–90 m model and a prespecified coarser
 0–30/30–90 m model on the unchanged primary outside 1–2-pixel population.
 Reports zero-count shares, pairwise uncentred cosines, ranks and block draws.
-No output is written unless the new raw CSV/JSON and all reconciliation checks
-pass. The exporter has not run in the agent's environment.
+No output is written unless the raw CSV/JSON files are present and all
+reconciliation checks pass.
 """
 from __future__ import annotations
 

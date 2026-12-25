@@ -98,7 +98,7 @@ An [interactive view of the Jeddah results](https://nelmkt.github.io/Wahaj-Frame
 
 ## How to cite
 
-Please cite the paper once it is published, and the archived version of the code that you used. For release 2.4.0:
+Please cite the paper once it is published, and the archived version of the code that you used. For release 2.5.0:
 
 ```bibtex
 @software{almaktoum_wahaj_2026,
@@ -107,14 +107,14 @@ Please cite the paper once it is published, and the archived version of the code
                urban greening-energy trade-offs in desalination-dependent
                cities (Jeddah case study)},
   year      = {2026},
-  version   = {v2.4.0},
+  version   = {v2.5.0},
   publisher = {Zenodo},
-  doi       = {10.5281/zenodo.25533046},
-  url       = {https://doi.org/10.5281/zenodo.25533046}
+  doi       = {10.5281/zenodo.23168529},
+  url       = {https://doi.org/10.5281/zenodo.23168529}
 }
 ```
 
-[10.5281/zenodo.23168529](https://doi.org/10.5281/zenodo.23168529) always leads to the latest version. The same details are in [`CITATION.cff`](CITATION.cff), and the changes between releases in the [change log](CHANGELOG.md).
+[10.5281/zenodo.23168529](https://doi.org/10.5281/zenodo.23168529) stands for all versions and leads to the latest one. The DOI of a single release is shown on its Zenodo page. The same details are in [`CITATION.cff`](CITATION.cff), and the changes between releases in the [change log](CHANGELOG.md).
 
 ## Acknowledgements
 

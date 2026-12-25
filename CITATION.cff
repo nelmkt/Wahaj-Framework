@@ -7,16 +7,13 @@ authors:
     given-names: "Nelly F."
     affiliation: "Faculty of Computing and Information Technology, King Abdulaziz University, Jeddah, Saudi Arabia"
     orcid: "https://orcid.org/0009-0007-9887-0280"
-version: "2.4.0"
-date-released: "2026-12-22"
-doi: "10.5281/zenodo.25533046"
+version: "2.5.0"
+date-released: "2026-12-25"
+doi: "10.5281/zenodo.23168529"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.23168529"
     description: "All versions"
-  - type: doi
-    value: "10.5281/zenodo.25533046"
-    description: "Release 2.4.0"
 license: MIT
 repository-code: "https://github.com/nelmkt/Wahaj-Framework"
 url: "https://nelmkt.github.io/Wahaj-Framework/demo/?view=paper"

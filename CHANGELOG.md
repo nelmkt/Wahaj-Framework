@@ -11,7 +11,7 @@ Added
 - `docs/PAPER_INDEX.md`: every figure and table of the paper with its file and script.
 - `docs/FOR_REVIEWERS.md`: where to look, how long each check takes, and the statements on data, code, funding and competing interests.
 - `docs/RESULTS.md`: the main results with their samples and limits. It replaces `docs/TECHNICAL_DETAILS.md`.
-- `docs/paper_values.csv` and `code/src/check_paper_values.py`: 145 numbers printed in the paper, compared with the saved tables.
+- `docs/paper_values.csv` and `code/src/check_paper_values.py`: 334 numbers printed in the paper, among them every value of Tables 2 to 8, compared with the saved tables.
 - `code/src/leverage_and_identity_v11.py`: recomputes the two check tables in `tables/revision_v11/` whose script had been missing. The saved values are reproduced to rounding error.
 - `code/src/check_manifest.py` and `code/src/unpack_panels.py`: check the checksums and unpack the saved panels.
 - Tests and checks run automatically on every change (`.github/workflows/tests.yml`).
@@ -27,6 +27,10 @@ Changed
 - `audit_claims.py` no longer stops when Python has left `__pycache__` folders behind.
 - `peer_review_arithmetic.py` covers the six tables that were added after it was written. It used to stop at the first of them.
 - `analyze_monthly_isolation.py`, `analyze_pixel_centered_isolation.py` and `check_monthly_raw.py` read the exports saved in `code/gee/` unless another file is given.
+- `run_framework.py` writes to the folder `RERUN` unless another one is given, and `export_panel.py` stops if its output is already there. Both used to write over the saved results.
+- The report written by `run_framework.py` mentions the June–September panel, the monthly exports and the re-retrieved temperature, which were still listed as open.
+- `revision_r1_analyses.py` only needs its own eight tables out of the way for a rerun, not the whole folder.
+- The demo says "patent application" instead of "patent". Its Arabic page shows minus signs and °C in the right order, and the range beside the irrigation figures is labelled as the 95% interval it is.
 - `figures/r1/fig_r1_negi_weights.png` redrawn because the axis title covered the tick labels. The values are the same.
 - One `requirements.txt` instead of two that disagreed on the pandas version.
 

@@ -10,15 +10,17 @@ The framework has been applied to Jeddah only. This note lists the parts of the 
 
 | Element | Where | For another city |
 |---|---|---|
-| Study rectangle `RECT` | `export_panel.py`, `export_panel.js`; repeated in `landsat_scenes.py` | new extent, in all three places |
+| Study rectangle `RECT` | `export_panel.py`, `export_panel.js`; repeated in `gee_r1_lst_reretrieval.py`, `landsat_scenes.py` and the map script `revision_r1_fig1_map.py` | new extent, the same in every file |
 | Country boundary `Saudi Arabia` | `export_panel.py`, `export_panel.js` | new land polygon |
-| Years and summer months `YEARS`, `MONTHS` | `export_panel.py`, `export_panel.js`, `gee_monthly_isolation.py` | periods that fit the local greening history and season; keep them in step with `fw_config.py` |
+| Years and summer months `YEARS`, `MONTHS` | `export_panel.py`, `export_panel.js`, `gee_r1_lst_reretrieval.py`, `gee_monthly_isolation.py` | periods that fit the local greening history and season; keep them in step with `fw_config.py` |
 | Sensor and scene filter `LANDSAT/LC08/C02/T1_L2`, `CLOUD_COVER` | all export scripts | check coverage and the cloud limit |
 | Water buffer of 300 m | `export_panel.py`, `export_panel.js` | local shoreline and water bodies |
-| Cell size `CELL_M` of 90 m, nine 30 m pixels | `export_panel.py`, `export_panel.js`; pixel area `PIXEL_HA` in `fw_panel.py` | rebuild if the grid or projection differs |
+| Cell of 90 m, nine 30 m pixels | `proj30.scale(3, 3)` in `build()` of `export_panel.py` and in `export_panel.js` (`CELL_M` only records the size); pixel area `PIXEL_HA` in `fw_panel.py` | rebuild if the grid or projection differs |
 | NDVI limits `0.15` (non-vegetated) and `0.30` (greened) | `export_panel.py`, `export_panel.js`; `NDVI_THRESHOLD` in `gee_monthly_isolation.py` | examine against local soil and vegetation |
 | Ring of 150 m, controls beyond 300 m, control share `CONTROL_FRACTION` | `export_panel.py`, `export_panel.js` | justify against the local thermal footprint and the supply of controls |
 | Projection `EPSG:32637` | `export_external_pixel_counts_v8.py`, `export_external_pixel_subrings_v8_followup5.py` | the local UTM zone |
+
+`gee_r1_export_panel_thresholds.py` is a copy of `export_panel.py` that takes the two NDVI limits as arguments. Every change to `export_panel.py` has to be made there as well.
 
 ### Set in `fw_config.py`
 
@@ -37,7 +39,7 @@ The framework has been applied to Jeddah only. This note lists the parts of the 
 | Element | Where | For another city |
 |---|---|---|
 | Coastline `jeddah_coastline_ne10m.csv` | `fw_panel.py`, `analyze_isolation_reweighting_v8.py` | new coastline, or drop the coastal feature for an inland city |
-| Distances from degrees `111.32` and `110.57` km | `fw_panel.py`, `analyze_isolation_reweighting_v8.py` | check at the new latitude |
+| Distances from degrees, `111.32` and `110.57` km | `fw_panel.py`, `analyze_isolation_reweighting_v8.py`, `revision_r1_analyses.py`, `revision_r1_fig1_map.py` (scale bar at 21.24° N) | check at the new latitude |
 | Expected counts: `1333` classified cells, `1006` matched cells, `419` small-patch cells, `32` blocks | export scripts and the `analyze_*` scripts | these guard the saved Jeddah run; replace them with the new counts, do not remove the checks |
 | Block labels such as `786_426` | computed by `_grid_id` in `fw_panel.py` | a new city gives new labels, and its dominant block has to be found again |
 | `Jeddah_points_for_gee.csv`, `Jeddah_landcover.csv` | `fetch_landcover.py`, `attach_landcover.js` | rename |
@@ -52,7 +54,7 @@ The numeric settings of the scenarios, the validation and the index are fields o
 | Dataset search list in `_default_data_path` | set the environment variable `NEGI_DATA_PATH` |
 | Required columns `FEATURES`, `LST`, `block_id` | export the same columns |
 | Purity flag `vegetation_purity_filter` | recompute the flag from local imagery |
-| Archetype percentile `s2_archetype_ndbi_percentile` of 0.15 | an urban-form judgement for Jeddah; choose and justify a local one |
+| Archetype quantile `s2_archetype_ndbi_percentile` of 0.15 (15th percentile) | an urban-form judgement for Jeddah; choose and justify a local one |
 | `ndvi_target_percentile`, `scenario_step`, `s2_trajectory_n_bins` | review against the local NDVI distribution |
 | `spatial_block_cell_size_deg` of 0.09°, `correlogram_max_dist_km` of 20 km | derive from the local correlogram and city extent |
 | `alpha_weight`, `beta_weight`, `reference_w0`, `desal_energy_intensity`, `sqrt_exponent` | uncalibrated defaults, not Jeddah measurements |

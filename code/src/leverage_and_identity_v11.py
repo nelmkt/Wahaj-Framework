@@ -25,6 +25,8 @@ from analyze_isolation_reweighting_v8 import ROOT as PACKAGE
 from analyze_pixel_subrings_v8_followup6 import DEFAULT_RAW, TERMS_COARSE, TERMS_FINE, load_new, subring_design
 from fw_config import SETTINGS, Config
 
+if len(sys.argv) < 2:
+    raise SystemExit(__doc__)
 ROOT = Path(sys.argv[1]).resolve()
 CHECK = "--check" in sys.argv[2:]
 if ROOT != PACKAGE:
@@ -37,7 +39,7 @@ if not CHECK and any(p.exists() for p in OUT.values()):
 HEADLINE = "tables/headline_block_v8.csv"
 RINGS = "tables/ring_reduced_coefficients_v8_followup6.csv"
 SUBRINGS = "tables/pixel_subring_regression_v8_followup6.csv"
-PRINTED = {"block": 0.5566, "1–2": 0.0328, "3–4": 0.0817, "5–8": 0.3881, "9/9": 0.4974}   # as printed in the paper
+PRINTED = {"block": 0.5566, "1–2": 0.0328, "3–4": 0.0817, "5–8": 0.3881, "9/9": 0.4974}   # printed in the paper with fewer digits
 CLASSES = (("1–2", 1, 2), ("3–4", 3, 4), ("5–8", 5, 8), ("9/9", 9, 9))
 TOLERANCE = 1e-10
 

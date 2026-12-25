@@ -99,7 +99,7 @@ def build_diagnostics(ee, panel_image, cell, greened):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--project", required=True, help="Earth Engine Google Cloud project ID")
-    parser.add_argument("--out", type=Path, default=ROOT / "tables" / "gee_monthly_isolation_raw.csv")
+    parser.add_argument("--out", type=Path, default=ROOT / "code" / "gee" / "monthly_isolation_raw_v4.csv")
     args = parser.parse_args()
     print(f"NEGI Earth Engine exporter recipe: {RECIPE_REVISION}; "
           "requires zero dose and neighborhood-order violations", flush=True)

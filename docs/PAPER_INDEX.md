@@ -1,6 +1,6 @@
 # Paper index
 
-Where every figure and table of the paper lives in this repository, and which script writes it. The commands and their run times are in [`REPRODUCE.md`](../REPRODUCE.md); single numbers quoted in the text are traced in [`paper_values.csv`](paper_values.csv).
+Where every figure and table of the paper lives in this repository, and which script writes it. The commands and their run times are in [`REPRODUCE.md`](../REPRODUCE.md); the main numbers printed in the paper are traced to table, row and column in [`paper_values.csv`](paper_values.csv).
 
 Figure files kept their working numbers when the paper was put together, so `fig3_model_test.png`, for example, is Fig. 4 of the paper. The files in `figures/png` are also there as vector graphics, in [`figures/pdf`](../figures/pdf).
 
@@ -13,8 +13,8 @@ Figure files kept their working numbers when the paper was put together, so `fig
 | 3 | Measured contrast for each dose from 1 to 9 | [`fig_r1_dose_contrasts.png`](../figures/r1/fig_r1_dose_contrasts.png)<br>by [`revision_r1_figures.py`](../code/src/revision_r1_figures.py) |
 | 4 | Model skill, and predicted against measured contrast | [`fig3_model_test.png`](../figures/png/fig3_model_test.png)<br>by [`run_framework.py`](../code/src/run_framework.py) |
 | 5 | NEGI for other weights and cost exponents | [`fig_r1_negi_weights.png`](../figures/r1/fig_r1_negi_weights.png)<br>by [`revision_r1_figures.py`](../code/src/revision_r1_figures.py) |
-| S1 | Water and desalination energy per hectare for three irrigation cases | [`fig4_water_energy.png`](../figures/png/fig4_water_energy.png)<br>by [`run_framework.py`](../code/src/run_framework.py) |
-| S2 | Water and energy per degree of measured cooling, by dose class | [`fig5_decision.png`](../figures/png/fig5_decision.png)<br>by [`run_framework.py`](../code/src/run_framework.py) |
+| S1 | Assumed irrigation depth beside recorded irrigation supply, and the energy that water needs | [`fig4_water_energy.png`](../figures/png/fig4_water_energy.png)<br>by [`run_framework.py`](../code/src/run_framework.py) |
+| S2 | Assumed water per degree of measured cooling, and measured against predicted contrast by distance to the coast | [`fig5_decision.png`](../figures/png/fig5_decision.png)<br>by [`run_framework.py`](../code/src/run_framework.py) |
 
 ## Tables
 
@@ -51,7 +51,7 @@ Figure files kept their working numbers when the paper was put together, so `fig
 | S16 | Collinearity of the distance rings | [`ring_pair_collinearity_v8_followup4.csv`](../tables/ring_pair_collinearity_v8_followup4.csv)<br>by [`analyze_ring_robustness_v8_followup4.py`](../code/src/analyze_ring_robustness_v8_followup4.py) |
 | S17 | Collinearity of the inner rings | [`pixel_subring_collinearity_v8_followup6.csv`](../tables/pixel_subring_collinearity_v8_followup6.csv)<br>by [`analyze_pixel_subrings_v8_followup6.py`](../code/src/analyze_pixel_subrings_v8_followup6.py) |
 | S18 | Differences between inner-ring coefficients | [`pixel_subring_pair_differences_v8_followup7.csv`](../tables/pixel_subring_pair_differences_v8_followup7.csv)<br>by [`analyze_subring_contrasts_v8_followup7.py`](../code/src/analyze_subring_contrasts_v8_followup7.py) |
-| S19 | Isolated 1–2-pixel cells after reweighting | [`isolation_balance_v8_followup2.csv`](../tables/isolation_balance_v8_followup2.csv)<br>by [`analyze_joint_exposure_v8_followup2.py`](../code/src/analyze_joint_exposure_v8_followup2.py) |
+| S19 | Isolated 1–2-pixel cells compared with reweighted cells that are not isolated | [`isolation_balance_v8_followup2.csv`](../tables/isolation_balance_v8_followup2.csv)<br>by [`analyze_joint_exposure_v8_followup2.py`](../code/src/analyze_joint_exposure_v8_followup2.py) |
 | S20 | Skill of the temperature model on held-out blocks | [`model_cv.csv`](../tables/model_cv.csv)<br>by [`run_framework.py`](../code/src/run_framework.py) |
 | S21 | Gain share of each predictor | [`model_importance.csv`](../tables/model_importance.csv)<br>by [`run_framework.py`](../code/src/run_framework.py) |
 | S22 | Skill without coordinates, without emissivity, and with random folds | [`r1_model_sensitivity.csv`](../tables/revision_r1/r1_model_sensitivity.csv)<br>by [`revision_r1_analyses.py`](../code/src/revision_r1_analyses.py) |

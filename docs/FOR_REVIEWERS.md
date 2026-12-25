@@ -22,7 +22,7 @@ This page gathers what is needed to check the paper *Wahaj: A Remote Sensing and
 ## Checking the work
 
 1. **Without installing anything.** The result tables are plain CSV files that GitHub displays in the browser. The [demo](https://nelmkt.github.io/Wahaj-Framework/demo/?view=paper) shows the main ones side by side.
-2. **In about five minutes.** After the set-up, four commands run the 62 tests, the claims audit, the comparison of 145 printed numbers with the saved tables, and the checksums ([`REPRODUCE.md`](../REPRODUCE.md), section 2).
+2. **In about five minutes.** After the set-up, four commands run the 62 tests, the claims audit, the comparison of 334 printed numbers with the saved tables, and the checksums ([`REPRODUCE.md`](../REPRODUCE.md), section 2).
 3. **In about half an hour.** `run_framework.py` repeats the whole pipeline and a second script compares its 30 tables with the saved ones (section 3).
 
 An Earth Engine account is needed only to export the satellite data again.
@@ -30,6 +30,7 @@ An Earth Engine account is needed only to export the satellite data again.
 ## What deserves the closest look
 
 - Gates 1 and 3 had no thresholds fixed before the analysis. They are reported as diagnostics.
+- The gates close outside the built-up area. In built-up surroundings the model has support for only 60 of 310 cells, and the result there is less clear ([results](RESULTS.md)).
 - One spatial block carries more than half of the weight of the pooled slope. The slope without it is reported beside it.
 - The study is observational, and planting dates and irrigation records were not available.
 - The robustness analyses were added after the supervisor's review and are exploratory.

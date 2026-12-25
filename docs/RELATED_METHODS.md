@@ -4,12 +4,12 @@ Each part of the workflow builds on established practice. What the study adds is
 
 | Existing approach | What it addresses | Added here | What remains open |
 |---|---|---|---|
-| Urban LST modelling with gradient-boosted trees, for example in Madrid and Beijing [1, 2] | Associations between land cover and LST across places | A separate comparison of the predicted *change* under greening with the matched observed change | The benchmark is observational, not a randomised intervention |
+| Urban LST modelling with gradient-boosted trees, for example in Madrid and Beijing [1, 2] | Associations between land cover and LST across places | A separate comparison of the predicted *change* under greening with the matched observed change | The benchmark is observational, not a randomized intervention |
 | Spatial cross-validation and area of applicability [3, 4] | Spatial dependence and extrapolation | Both are applied to the LST model, and the greened states it would have to predict are screened as well | Skill for absolute LST cannot certify predicted effects |
 | Matching and difference-in-differences [5, 6] | Change relative to comparable untreated units | The matched contrast serves as an independent benchmark for the model | Planting dates, parallel trends and the coverage of the intervals with one dominant block |
 | Trade-offs between irrigation, energy and cooling [7] | Water and energy consequences of cooling strategies | A conditional water and energy ledger next to the measured contrasts | The ledger rests on assumed factors, not on meters or measured building savings |
 
-In the Jeddah data the model did not agree with the matched change, so no model-based scenario and no planting recommendation is reported.
+In Jeddah, outside the built-up area, the model had comparable training data for 14 of 744 greened cells and predicted less cooling than was measured, so no model-based scenario and no planting recommendation is reported.
 
 ## References
 

@@ -18,7 +18,7 @@ This repository holds the code, the saved satellite exports, the result tables a
 
 Cities plant vegetation to lower surface temperature. In a city that runs on desalinated seawater, the water for that vegetation also costs energy. Wahaj (وهّاج, from the Arabic word for the glow of heat) looks at both sides for Jeddah. How much cooling has greening delivered? Can a machine learning model be trusted to predict it? And what would each degree cost in water and energy?
 
-The framework follows summer land surface temperature (LST) in 90 m cells over six Landsat 8 summers between 2014 and 2025. Cells that became green are compared with similar cells that never did, and this measured contrast serves as an independent check on an XGBoost model. In Jeddah the model predicts temperature well in areas it has not seen, but it under-predicts the cooling measured where greening took place. No model-based planting scenario is therefore released, and the trade-off is calculated from the measured contrasts.
+The framework follows summer land surface temperature (LST) in 90 m cells over six Landsat 8 summers between 2014 and 2025. Cells that became green are compared with similar cells that never did, and this measured contrast serves as an independent check on an XGBoost model. In Jeddah the model predicts temperature well in areas it has not seen. Outside the built-up area, however, it has comparable training data for almost none of the greened cells, and it predicts less cooling there than was measured. No model-based planting scenario is therefore released, and the trade-off is calculated from the measured contrasts.
 
 ![The six stages of the Wahaj framework: satellite processing, machine-learning model, matched-contrast benchmark, counterfactual gates, pathways and NEGI, water-energy ledger](docs/assets/framework.png)
 
@@ -29,18 +29,19 @@ The framework follows summer land surface temperature (LST) in 90 m cells over s
 | Result | Estimate | Sample | Table |
 | --- | --- | --- | --- |
 | Model skill for summer LST, whole spatial blocks held out | R² 0.795, RMSE 1.184 °C | 19,650 non-greened cells | [`model_cv.csv`](tables/model_cv.csv) |
-| Measured contrast per greened 30 m pixel, outside the built-up area | −1.181 °C (95% interval −1.252 to −0.925) | 1,006 matched cells | [`headline_block_v8.csv`](tables/headline_block_v8.csv) |
-| The same contrast in built-up surroundings | −0.783 °C (−0.916 to −0.659) | 313 matched cells | [`logic_primary_figure2_estimates.csv`](tables/logic_primary_figure2_estimates.csv) |
-| Placebo, measured before the cells became green | −0.050 °C (−0.096 to +0.016) | 375 matched cells | [`logic_primary_figure2_estimates.csv`](tables/logic_primary_figure2_estimates.csv) |
+| Measured contrast per cell, outside the built-up area | −2.81 °C with 1–2 of 9 pixels greened to −10.83 °C with all 9 | 1,006 matched cells | [`logic_primary_class_estimates.csv`](tables/logic_primary_class_estimates.csv) |
+| The same per greened 30 m pixel | −1.181 °C (95% interval −1.252 to −0.925) | the same 1,006 cells | [`headline_block_v8.csv`](tables/headline_block_v8.csv) |
+| Per greened pixel in built-up surroundings | −0.783 °C (−0.916 to −0.659) | 313 matched cells | [`logic_primary_figure2_estimates.csv`](tables/logic_primary_figure2_estimates.csv) |
+| Placebo per greened pixel, before the cells became green | −0.050 °C (−0.096 to +0.016) | 375 matched cells outside, 2014–15 to 2018–19 | [`logic_primary_figure2_estimates.csv`](tables/logic_primary_figure2_estimates.csv) |
 | Greened cells for which the model has comparable training data | 14 of 744 | outside, concurrent-change match | [`test_support_counts.csv`](tables/test_support_counts.csv) |
-| Model-predicted minus measured contrast, by dose class | +1.01 to +7.24 °C per cell | outside, concurrent-change match | [`test_by_dose.csv`](tables/test_by_dose.csv) |
-| Desalination energy per degree of measured cooling | 2.9 to 5.3 MWh per year, for assumed irrigation | outside, concurrent-change match | [`tradeoff_illustration_v11.csv`](tables/revision_v11/tradeoff_illustration_v11.csv) |
+| Model-predicted minus measured contrast, by dose class | +1.01 to +7.24 °C per cell, so less cooling than measured | the same 744 cells | [`test_by_dose.csv`](tables/test_by_dose.csv) |
+| Desalination energy per degree of measured cooling | 2.9 to 5.3 MWh per year across the dose classes (1.5 to 11.6 over the low and high cases) | the same 744 cells, irrigation assumed | [`tradeoff_illustration_v11.csv`](tables/revision_v11/tradeoff_illustration_v11.csv) |
 
-Two points help in reading these numbers. The 1,006-cell estimate and the 744-cell model test use different groups of cells, so they should not be read as one result. And a single spatial block carries 55.7% of the weight in the pooled contrast; without it the estimate is −1.042 °C per pixel. All results, with the population and the limits of each, are in [results, samples and limits](docs/RESULTS.md).
+Two points help in reading these numbers. The 744 cells of the model test are a subset of the 1,006 cells, matched with one more rule: how much the building cover around them changed. The two estimates are therefore neither the same result nor independent of each other. And a single spatial block carries 55.7% of the weight in the pooled contrast; without it the estimate is −1.042 °C per pixel. All results, with the population and the limits of each, are in [results, samples and limits](docs/RESULTS.md).
 
 ![Held-out predictions against observed temperature, and measured against model-predicted cooling by number of greened pixels](figures/png/fig3_model_test.png)
 
-*Skill and its limits (Fig. 4 of the paper). (a) Predicted against observed LST in held-out areas. (b, c) Measured contrast and the two model versions by number of greened pixels. Outside the built-up area, Model B falls further behind the measured cooling as more of the cell is greened.*
+*Skill and its limits (Fig. 4 of the paper). (a) Predicted against observed LST in held-out areas. (b, c) Measured contrast and the contrast predicted by two versions of the model, by number of greened pixels. Model A was trained on all sampled non-greened cells, Model B only on cells more than 300 m from greening; Model B is the one used for the gates. Outside the built-up area (b) it falls further behind the measured cooling as more of the cell is greened. In built-up surroundings (c) prediction and measurement lie closer together.*
 
 ## Reproducing the results
 
@@ -55,7 +56,7 @@ python -m pytest code/src -p no:cacheprovider
 python code/src/run_framework.py --panel code/gee/panel.csv --out RERUN
 ```
 
-The 62 tests take about 4 min and the full pipeline about 20 min. In a rerun from a clean copy, all 30 pipeline tables agreed with the saved ones in every value. [`REPRODUCE.md`](REPRODUCE.md) gives the command and run time for each output, and checks 145 numbers printed in the paper against the saved tables.
+The 62 tests take about 4 min and the full pipeline about 23 min. In a rerun from a clean copy, all 30 pipeline tables agreed with the saved ones in every value. [`REPRODUCE.md`](REPRODUCE.md) gives the command and run time for each output, and checks 334 numbers printed in the paper against the saved tables.
 
 ## Repository contents
 
@@ -91,7 +92,7 @@ The input is Landsat 8 Collection 2 Level-2 imagery, courtesy of the U.S. Geolog
 
 ## Interactive demo
 
-An [interactive view of the Jeddah results](https://nelmkt.github.io/Wahaj-Framework/demo/?view=paper), in English and Arabic, reads the saved tables and lets the reader set the tolerance of the model test.
+An [interactive view of the Jeddah results](https://nelmkt.github.io/Wahaj-Framework/demo/?view=paper), in English and Arabic, shows them by group of greened cells and lets the reader set the tolerance of the model test. It holds a copy of the saved tables.
 
 ## How to cite
 
@@ -111,7 +112,7 @@ Please cite the paper once it is published, and the archived version of the code
 }
 ```
 
-[10.5281/zenodo.23168529](https://doi.org/10.5281/zenodo.23168529) always leads to the latest version. The same details are in [`CITATION.cff`](CITATION.cff).
+[10.5281/zenodo.23168529](https://doi.org/10.5281/zenodo.23168529) always leads to the latest version. The same details are in [`CITATION.cff`](CITATION.cff), and the changes between releases in the [change log](CHANGELOG.md).
 
 ## Acknowledgements
 

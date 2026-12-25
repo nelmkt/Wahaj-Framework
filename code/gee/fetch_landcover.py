@@ -28,6 +28,8 @@ def main():
     ap.add_argument("--out", default=str(HERE / "Jeddah_landcover.csv"))
     ap.add_argument("--chunk", type=int, default=2000)
     a = ap.parse_args()
+    if Path(a.out).exists():
+        sys.exit(f"Refusing to overwrite {a.out}; give a new file with --out")
     try:
         import ee
     except ImportError:

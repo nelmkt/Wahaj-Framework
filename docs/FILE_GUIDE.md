@@ -40,7 +40,7 @@ The folders are kept flat because the scripts find each other and the tables by 
 
 | File | What it does |
 |---|---|
-| `analyze_combined_exposure_v8.py` | Analyze a verified *new* native-pixel external-count export. |
+| `analyze_combined_exposure_v8.py` | Analyse a verified *new* native-pixel external-count export. |
 | `analyze_exposure_rings_v8_followup3.py` | Versioned saved-data ring regression and collinearity audit. |
 | `analyze_isolation_reweighting_v8.py` | Saved-panel follow-up for outside 1–2-pixel isolation and class-slope spread. |
 | `analyze_joint_exposure_v8_followup2.py` | Saved-data primary-match joint exposure and isolation follow-up. |
@@ -57,7 +57,7 @@ The folders are kept flat because the scripts find each other and the tables by 
 | `check_control_selection.py` | Check post-period stable-surface control selection in the primary match. |
 | `check_isolation_dose_mix.py` | Check whether the 300 m screen's dose mix alone explains attenuation. |
 | `check_month_composites.py` | Record annual LST differences on cells present in both saved GEE exports. |
-| `check_monthly_raw.py` | Cross-check own-cell, monthly, and nested-neighborhood counts in the saved export or in one given with `--raw`. |
+| `check_monthly_raw.py` | Cross-check own-cell, monthly, and nested-neighbourhood counts in the saved export or in one given with `--raw`. |
 | `compare_common_month.py` | Compare saved May–September and newly exported June–September LST panels. |
 | `compare_isolation_within_strata.py` | Feasibility and descriptive within-stratum isolation comparison. |
 | `compare_monthly_raw_versions.py` | Checks whether the export labelled raw-v3 changes any exported value. |
@@ -110,7 +110,7 @@ The folders are kept flat because the scripts find each other and the tables by 
 | `test_followup.py` | Reviewer-requested contrasts and nuisance-model checks. |
 | `test_followup_v6.py` | Cross-artifact checks for the common-month and monthly-NDVI follow-up. |
 | `test_followup_v7.py` | Cross-artifact population and provenance checks for the new follow-up. |
-| `test_framework.py` | Invariant checks for the framework (python -m pytest tests/test_framework.py). |
+| `test_framework.py` | Invariant checks for the framework (python -m pytest code/src/test_framework.py). |
 | `test_isolation_reweighting_v8.py` | Small synthetic checks for the saved-panel reweighting arithmetic. |
 | `test_joint_exposure_v8_followup2.py` | Synthetic tests for new joint-exposure and expanded-balance arithmetic. |
 | `test_pixel_subring_observed_v8_followup8.py` | Independent saved-output reconciliation for the observed 30/60 m export. |
@@ -165,9 +165,9 @@ The folders are kept flat because the scripts find each other and the tables by 
 | `export_panel.js` | Earth Engine Code Editor script (JavaScript) |
 | `export_panel.py` | Export the cell panel for the framework using Earth Engine's Python API. |
 | `export_pixel_centered_isolation.py` | Export an exact 30 m pixel-centred 300 m external-greening screen. |
-| `fetch_landcover.py` | Fetch the land-cover labels straight from Earth Engine — no asset upload, no Drive export. |
-| `gee_monthly_isolation.py` | Export endpoint monthly NDVI and a complete 30 m greening-neighborhood screen. |
-| `landsat_scenes.py` | Find the Landsat scenes behind your LST CSV, and export the same columns for other dates. |
+| `fetch_landcover.py` | Fetch the land-cover labels from Earth Engine without an asset upload or a Drive export. |
+| `gee_monthly_isolation.py` | Export endpoint monthly NDVI and a complete 30 m greening-neighbourhood screen. |
+| `landsat_scenes.py` | Kept from the first version of the project: finds the scenes behind a single LST composite. No result of the paper uses it. |
 | `seoul_stage1_lst.js` | Stage 1 only for Seoul: summer land surface temperature (Landsat 8 and 9, 2023 to 2025) inside the city boundary, averaged by vegetation class. Descriptive; feeds the demo map. |
 | `world_cities_stage1_lst.js` | Stage 1 only for eight more cities (Busan, Jeddah, Riyadh, Dubai, Cairo, Tokyo, Phoenix, Madrid) over each GHSL 2020 urban centre. Descriptive; feeds the demo maps. |
 | `gee_r1_lst_reretrieval.py` | LST re-retrieved with an emissivity that follows the vegetation; output in `panel_lst_reretrieved_r1.csv.gz`. |
@@ -222,15 +222,17 @@ The columns of the panel are explained in the [data notes](DATA.md).
 | File | Population | How to read it |
 |---|---|---|
 | `model_cv.csv` | held-out non-greened model sample | Absolute-LST skill; not effect validation |
-| `model_importance.csv` | held-out non-greened model sample | Absolute-LST skill; not effect validation |
-| `test_by_coast.csv` | concurrent-change matched sensitivity: 744 outside / 310 built-up | Model support not computed for primary population |
-| `test_by_dose.csv` | concurrent-change matched sensitivity: 744 outside / 310 built-up | Model support not computed for primary population |
-| `test_by_setting.csv` | concurrent-change matched sensitivity: 744 outside / 310 built-up | Model support not computed for primary population |
-| `test_region_holdouts.csv` | concurrent-change matched sensitivity: 744 outside / 310 built-up | Model support not computed for primary population |
-| `test_support_coasts.csv` | concurrent-change matched sensitivity: 744 outside / 310 built-up | Model support not computed for primary population |
-| `test_support_counts.csv` | concurrent-change matched sensitivity: 744 outside / 310 built-up | Model support not computed for primary population |
-| `test_supported.csv` | concurrent-change matched sensitivity: 744 outside / 310 built-up | Model support not computed for primary population |
-| `test_supported_by_dose.csv` | concurrent-change matched sensitivity: 744 outside / 310 built-up | Model support not computed for primary population |
+| `model_importance.csv` | training cells of Model B, full fit | Share of the gain each predictor brings to the fit; not the effect of a variable |
+| `test_by_coast.csv` | concurrent-change matched sensitivity: 744 outside / 310 built-up | This match only; for the primary match see `revision_r1/r1_gate3_primary.csv` |
+| `test_by_dose.csv` | concurrent-change matched sensitivity: 744 outside / 310 built-up | This match only; for the primary match see `revision_r1/r1_gate3_primary.csv` |
+| `test_by_setting.csv` | concurrent-change matched sensitivity: 744 outside / 310 built-up | This match only; for the primary match see `revision_r1/r1_gate3_primary.csv` |
+| `test_region_holdouts.csv` | concurrent-change matched sensitivity: 744 outside / 310 built-up | This match only; for the primary match see `revision_r1/r1_gate3_primary.csv` |
+| `test_support_coasts.csv` | concurrent-change matched sensitivity: 744 outside / 310 built-up | This match only; for the primary match see `revision_r1/r1_gate3_primary.csv` |
+| `test_support_counts.csv` | concurrent-change matched sensitivity: 744 outside / 310 built-up | This match only; for the primary match see `revision_r1/r1_gate3_primary.csv` |
+| `test_supported.csv` | concurrent-change matched sensitivity: 744 outside / 310 built-up | This match only; for the primary match see `revision_r1/r1_gate3_primary.csv` |
+| `test_supported_by_dose.csv` | concurrent-change matched sensitivity: 744 outside / 310 built-up | This match only; for the primary match see `revision_r1/r1_gate3_primary.csv` |
+
+In the `test_*` tables and in `r1_gate3_*`, `status` reads `tolerance_not_set` because no tolerance was fixed before the analysis. The column `agrees` is then `False` by default and does not record a failed test.
 
 ### 2. Matched contrasts (primary estimates and leverage)
 
@@ -262,6 +264,8 @@ The columns of the panel are explained in the [data notes](DATA.md).
 | `population_retention.csv` | concurrent-change matched sensitivity, with all-classified counts where labelled | Read n_treated versus n_treated_matched columns |
 
 ### 3. Neighbour exposure, rings and isolation
+
+*Belt* in the file names and in the tables below is the strip at 21.3° ≤ latitude < 21.4° N in the south of the study area, where many greened cells lie close together. It was an exploratory subgroup, and the paper does not use it.
 
 | File | Population | How to read it |
 |---|---|---|
@@ -306,8 +310,8 @@ The columns of the panel are explained in the [data notes](DATA.md).
 | `gee_common_month_primary_v6.csv` | May–September versus June–September panel | Row identifies full, shared or paired subset |
 | `gee_exact_isolation_effects_from_raw_v2_INVALID.csv` | primary and narrower matched panels, cell-centre screen | Use row specification; INVALID file is preserved, not evidence |
 | `gee_exact_isolation_effects_from_raw_v4.csv` | primary and narrower matched panels, cell-centre screen | Use row specification; INVALID file is preserved, not evidence |
-| `gee_isolation_dose1_comparison_v5_INVALID.csv` | primary matched panel, neighbor-screen sensitivity | Filename marks preserved invalid variants |
-| `gee_isolation_dose1_comparison_v5_corrected.csv` | primary matched panel, neighbor-screen sensitivity | Filename marks preserved invalid variants |
+| `gee_isolation_dose1_comparison_v5_INVALID.csv` | primary matched panel, neighbour-screen sensitivity | Filename marks preserved invalid variants |
+| `gee_isolation_dose1_comparison_v5_corrected.csv` | primary matched panel, neighbour-screen sensitivity | Filename marks preserved invalid variants |
 | `gee_isolation_within_strata_v6.csv` | primary matched panel, pixel-screen sensitivity | Selected isolated sites are not the full class |
 | `gee_month_composite_changes.csv` | May–September versus June–September panel | Row identifies full, shared or paired subset |
 | `gee_monthly_ndvi_by_month_belt_v6.csv` | all NDVI-classified cells, monthly export | Filename marks superseded or old-recipe variants |
@@ -318,9 +322,9 @@ The columns of the panel are explained in the [data notes](DATA.md).
 | `gee_monthly_raw_diagnostics_v2.csv` | all NDVI-classified cells, monthly export | Filename marks superseded or old-recipe variants |
 | `gee_monthly_raw_diagnostics_v3_oldrecipe.csv` | all NDVI-classified cells, monthly export | Filename marks superseded or old-recipe variants |
 | `gee_monthly_raw_diagnostics_v4.csv` | all NDVI-classified cells, monthly export | Filename marks superseded or old-recipe variants |
-| `gee_neighbor_count_gradient_lst_tercile_v7_PRINTFAIL.csv` | primary matched panel, neighbor-screen sensitivity | Filename marks preserved invalid variants |
-| `gee_neighbor_count_gradient_lst_tercile_v7_verified.csv` | primary matched panel, neighbor-screen sensitivity | Filename marks preserved invalid variants |
-| `gee_neighbor_count_gradient_v7.csv` | primary matched panel, neighbor-screen sensitivity | Filename marks preserved invalid variants |
+| `gee_neighbor_count_gradient_lst_tercile_v7_PRINTFAIL.csv` | primary matched panel, neighbour-screen sensitivity | Filename marks preserved invalid variants |
+| `gee_neighbor_count_gradient_lst_tercile_v7_verified.csv` | primary matched panel, neighbour-screen sensitivity | Filename marks preserved invalid variants |
+| `gee_neighbor_count_gradient_v7.csv` | primary matched panel, neighbour-screen sensitivity | Filename marks preserved invalid variants |
 | `gee_pixel_centered_isolation_effects_v7.csv` | primary matched panel, pixel-screen sensitivity | Selected isolated sites are not the full class |
 | `gee_raw_version_comparison.csv` | all NDVI-classified cells, monthly export | Filename marks superseded or old-recipe variants |
 
@@ -422,5 +426,5 @@ Earlier working drafts that four tests read. They are not the paper; see [`manus
 
 | File | What it is |
 |---|---|
-| `index.html` | The demo in English and Arabic: the Jeddah results with an adjustable tolerance, costs in Saudi riyals, and descriptive maps of surface temperature for 20 cities. The address ending `?view=paper` shows the results only. |
+| `index.html` | The demo in English and Arabic: the Jeddah results with an adjustable tolerance, water costs in US dollars, and descriptive maps of surface temperature for 20 cities. The address ending `?view=paper` shows the results only. |
 | `sw.js`, `manifest.webmanifest`, `icon-192.png`, `icon-512.png` | Let the demo be installed and used without internet after the first visit. |

@@ -1,10 +1,11 @@
 """Urban greening in Jeddah: matched surface cooling and conditional resource accounting.
 
 Run from the package root:
-    python code/src/run_framework.py --panel code/gee/panel.csv --out .
+    python code/src/run_framework.py --panel code/gee/panel.csv --out RERUN
 
-Writes manuscript/REPORT.md, tables/results.json, tables/*.csv and matching
-five-figure sets in figures/png/ and figures/pdf/.
+Writes to the folder given with --out (RERUN if none is given), so that the saved
+results stay as they are: manuscript/REPORT.md, tables/results.json, tables/*.csv and
+five figures each in figures/png/ and figures/pdf/.
 """
 from __future__ import annotations
 
@@ -19,7 +20,7 @@ from fw_pipeline import run
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--panel", default=str(Config.panel_path), help="cell panel from code/gee/export_panel.py")
-    ap.add_argument("--out", default=str(Config.out_dir))
+    ap.add_argument("--out", default="RERUN", help="folder for the results (default RERUN)")
     ap.add_argument("--boot", type=int, default=Config.n_boot, help="bootstrap resamples for measured cooling (default 2000)")
     ap.add_argument("--refits", type=int, default=Config.n_refits, help="joint spatial model refits (default 200)")
     ap.add_argument("--validation-margin", type=float, default=None, help="Externally justified maximum acceptable effect error in degrees C; absent = no candidate gate")

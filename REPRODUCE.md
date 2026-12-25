@@ -2,7 +2,7 @@
 
 Everything in sections 1 to 6 runs offline, from the satellite exports saved in this repository. Only new exports (section 7) need a Google Earth Engine account.
 
-The commands were run on 24 December 2026 from a clean copy of the repository, on Windows 11 with Python 3.12 and the pinned packages. Times are from a laptop with 16 processor threads. All commands start in the main folder of the repository.
+The commands were run in December 2026 from a clean copy of the repository, on Windows 11 with Python 3.12 and the pinned packages. Times are from a laptop with 16 processor threads. All commands start in the main folder of the repository.
 
 ## 1. Set up
 
@@ -27,8 +27,8 @@ The packages take about 650 MB of disk space.
 | --- | --- | --- | --- |
 | `python -m pytest code/src -p no:cacheprovider` | the code, on synthetic and saved data | about 4 min | 62 passed |
 | `python code/src/audit_claims.py` | populations and ratios across the saved tables | 1 s | a line ending in "passed" |
-| `python code/src/check_paper_values.py` | the numbers printed in the paper against the saved tables | 1 s | 145 of 145 |
-| `python code/src/check_manifest.py` | size and SHA-256 of every file | 1 s | all entries match |
+| `python code/src/check_paper_values.py` | the numbers printed in the paper against the saved tables | 1 s | 334 of 334 |
+| `python code/src/check_manifest.py` | size and SHA-256 of every file, and of the unpacked panels | 1 s | all entries match |
 
 The same four checks run on GitHub after every change.
 
@@ -38,7 +38,7 @@ The same four checks run on GitHub after every change.
 python code/src/run_framework.py --panel code/gee/panel.csv --out RERUN
 ```
 
-This repeats the matching, the bootstrap, the cross-validation, 200 refits for each of the two model versions, the gates and the ledger. It takes about 20 min and 2.6 GB of memory, and writes its tables, figures and report to the new folder `RERUN`. To compare the result with the saved tables, remove the saved comparison first, because the script does not overwrite it:
+This repeats the matching, the bootstrap, the cross-validation, 200 refits for each of the two model versions, the gates and the ledger. It takes about 23 min and 2.6 GB of memory, and writes its tables, figures and report to the new folder `RERUN`. To compare the result with the saved tables, remove the saved comparison first, because the script does not overwrite it:
 
 ```
 python -c "import os; os.remove('tables/revision_r1/r1_rerun_comparison.csv')"
@@ -53,7 +53,7 @@ The model is fitted with four threads, set by `jobs` in `code/src/fw_config.py`.
 
 Each script is started from the main folder, as in `python code/src/headline_block_v8.py`, with the arguments shown. The last column compares my rerun with the saved files.
 
-Most scripts stop with "Refusing to overwrite" and the name of the file when their output is already there. That protects the saved results. To rerun one, work in a copy of the repository and delete that file first. Scripts marked with * write over the saved files, so run them in a copy as well.
+Most scripts stop with "Refusing to overwrite" or "File exists" when their output is already there. That protects the saved results. To rerun one, work in a copy of the repository and delete the files it writes first. Scripts marked with * write over the saved files, so run them in a copy as well.
 
 | Output | Script | Time | Rerun |
 | --- | --- | --- | --- |
@@ -81,23 +81,23 @@ Most scripts stop with "Refusing to overwrite" and the name of the file when the
 | Table S37 | `revision_r1_gate3_reretrieved.py .` | 18 min | identical |
 | Table S38 | `revision_r1_ndvi_thresholds.py .` | 29 s | identical |
 
-`tables/followup_matching_specifications.csv` (Table S29) needs the report of the full rerun. Copy `RERUN/manuscript/REPORT.md` to `manuscript/`, then run `python code/src/run_followup.py` (79 s, identical). It also draws `fig2_cooling.png` for the concurrent-change match; the figure in the paper is the one made by `regenerate_fig2.py`.
+`tables/followup_matching_specifications.csv` (Table S29) needs the report of the full rerun. Copy `RERUN/manuscript/REPORT.md` to `manuscript/`, then run `python code/src/run_followup.py` (79 s, identical). Do this in a copy: it writes over the saved `followup_*` tables and `fig2_cooling.png`, which it draws for the concurrent-change match. The figure in the paper is the one made by `regenerate_fig2.py`.
 
 Tables S20, S21, S23 to S27 and S39 to S42, and Figs. 4, S1 and S2, come from the full rerun in section 3. Which script stands behind each figure and table of the paper is listed in the [paper index](docs/PAPER_INDEX.md).
 
 ## 5. Numbers quoted in the text
 
-[`docs/paper_values.csv`](docs/paper_values.csv) lists 145 numbers printed in the paper, each with its table, row, column and script. Rows are counted as lines of the file, so the header is row 1. Where several rows are given, the printed number is their sum. `check_paper_values.py` reads every one again and compares it.
+[`docs/paper_values.csv`](docs/paper_values.csv) lists 334 numbers printed in the paper, each with its table, row, column and script. They cover every value in Tables 2 to 8, the main results in the text and the sensitivity checks. Rows are counted as lines of the file, so the header is row 1. Where several rows are given, the printed number is their sum. `check_paper_values.py` reads every one again and compares it.
 
 ## 6. Settings quoted in the paper
 
-They are fixed in three places and are the same for every result.
+They are fixed in three places. The checks with other months, NDVI thresholds and model settings change single values on purpose (Tables 5, S22, S32, S33 and S38).
 
 | Setting | Value | Where |
 | --- | --- | --- |
 | Baseline, intermediate and end years | 2014–2015, 2018–2019, 2024–2025 | `pre_years`, `mid_years`, `post_years` in `code/src/fw_config.py` |
 | Months of a summer composite | May to September | `MONTHS` in `code/gee/export_panel.py` |
-| Cell size | 90 m, nine pixels of 30 m | `CELL_M`, same file |
+| Cell size | 90 m, nine pixels of 30 m | `proj30.scale(3, 3)` in `build()`, same file; `CELL_M` only records it |
 | NDVI thresholds | bare below 0.15, greened from 0.30 | `build()`, same file |
 | Ring and control distances | within 150 m, beyond 300 m | `build()`, same file |
 | Random sample of controls and other land | 10% | `CONTROL_FRACTION`, same file |
@@ -105,10 +105,15 @@ They are fixed in three places and are the same for every result.
 | Border between the two settings | 5% building cover | `builtup_min` in `fw_config.py` |
 | Dose classes | 1–2, 3–4, 5–8 and 9 of 9 pixels | `dose_bins`, same file |
 | Matching region, controls needed per stratum | 0.10°, at least 3 | `region_deg`, `min_controls`, same file |
+| Other strata: distance to coast, own building cover, emissivity | limits at 2, 5 and 10 km; 5%; 0.96 | `coast_bins_km`, `own_ghsl_bins`, `emis_bins`, same file |
+| Extra stratum of the concurrent-change match: change in building cover nearby | limits at 0.02 and 0.10 | `nb_change_bins`, same file |
+| Largest change in a control's own building cover | below 0.20 | `stable_surface_max`, same file |
 | Spatial block, bootstrap draws | 0.05°, 2,000 | `block_deg`, `n_boot`, same file |
-| XGBoost | 600 trees, depth 6, learning rate 0.05 | `xgb_params`, same file |
+| Training sample; distance from greening kept by Model B | 10%; 300 m | `sample_fraction`, `strict_exclusion_m`, same file |
+| XGBoost | 600 trees, depth 6, learning rate 0.05, row and column subsampling 0.8 | `xgb_params`, same file |
+| Random seed | 42 | `seed`, same file |
 | Cross-validation folds, joint refits | 5, 200 | `cv_folds`, `n_refits`, same file |
-| Support limit (gate 2) | 95th percentile of the training distances | `support_percentile`, same file |
+| Support limit (gate 2) | 95th percentile of the training distances to the 5 nearest cells | `support_percentile`, `support_k`, same file |
 | Landscape coefficient, low to high case | 0.50, 0.60, 0.85 | `kc`, same file |
 | Irrigation efficiency, low to high case | 0.90, 0.75, 0.60 | `efficiency`, same file |
 | Seawater desalination energy | 2.5 to 4.0 kWh per m³ | `kwh_per_m3`, same file |
@@ -122,13 +127,17 @@ The distance rings of the joint regressions are named in the tables themselves, 
 
 These steps need an Earth Engine account and a cloud project. The files they produced are saved in `code/gee/`, so nothing above depends on them. A new export can differ slightly if a provider has reprocessed its data.
 
-| Export | Command |
-| --- | --- |
-| Cell panel | `python code/gee/export_panel.py --project YOUR-PROJECT` |
-| Panel for June to September | the same with `--months 6 7 8 9 --out code/gee/panel_jun_sep.csv` |
-| Panels with other NDVI thresholds | `python code/gee/gee_r1_export_panel_thresholds.py --project YOUR-PROJECT --nonveg 0.10 --green 0.30 --skip-et --out code/gee/panel_thr_nv010_g030_r1.csv`, and the same for 0.20/0.30, 0.15/0.25 and 0.15/0.35 |
-| LST with an emissivity that follows the vegetation | `python code/gee/gee_r1_lst_reretrieval.py --project YOUR-PROJECT` |
-| Greened pixels around each cell | `python code/gee/export_external_pixel_counts_v8.py --project YOUR-PROJECT` and `python code/gee/export_external_pixel_subrings_v8_followup5.py --project YOUR-PROJECT` |
-| Monthly NDVI and isolation | `python code/gee/gee_monthly_isolation.py --project YOUR-PROJECT` |
+The scripts do not overwrite the saved exports. Make a folder for the new files, here `NEW`, and add `--project YOUR-PROJECT` and the arguments below:
+
+| Export | Script in `code/gee/` | Arguments |
+| --- | --- | --- |
+| Cell panel | `export_panel.py` | `--out NEW/panel.csv` |
+| Panel for June to September | `export_panel.py` | `--months 6 7 8 9 --out NEW/panel_jun_sep.csv` |
+| Panels with other NDVI thresholds | `gee_r1_export_panel_thresholds.py` | `--nonveg 0.10 --green 0.30 --skip-et --out NEW/panel_thr.csv`, and the same for 0.20/0.30, 0.15/0.25 and 0.15/0.35 |
+| LST with an emissivity that follows the vegetation | `gee_r1_lst_reretrieval.py` | `--out NEW/panel_lst.csv` |
+| Greened pixels around each cell | `export_external_pixel_counts_v8.py`, `export_external_pixel_subrings_v8_followup5.py` | `--out NEW/pixel_counts.csv`, `--out NEW/pixel_subrings.csv` |
+| Monthly NDVI and isolation | `gee_monthly_isolation.py` | `--out NEW/monthly_isolation.csv` |
+
+The analysis scripts read the saved exports unless they are given another file, for example with `--panel` or `--raw`.
 
 `code/gee/export_panel.js` holds the panel recipe for the Earth Engine Code Editor; the saved panel was exported with it.

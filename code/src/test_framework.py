@@ -1,4 +1,4 @@
-"""Invariant checks for the framework (python -m pytest tests/test_framework.py)."""
+"""Invariant checks for the framework (python -m pytest code/src/test_framework.py)."""
 from __future__ import annotations
 
 import dataclasses

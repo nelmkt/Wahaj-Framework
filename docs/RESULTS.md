@@ -11,8 +11,10 @@ The results rest on three samples that must not be mixed.
 | Sample | Cells | Used for |
 |---|---:|---|
 | Non-greened cells | 19,650 | training and scoring the temperature model (Model B) |
-| Primary match, on pre-treatment characteristics only | 1,006 outside the built-up area, 313 in built-up surroundings | the measured contrasts |
-| Concurrent-change match, which also matches on changes in the surroundings | 744 outside, 310 in built-up surroundings | the model test and the water–energy ledger |
+| Primary match, on pre-treatment characteristics only | 1,006 outside the built-up area, 313 in built-up surroundings | the measured contrasts, and NEGI on them |
+| Concurrent-change match, which also matches on changes in the surroundings | 744 outside, 310 in built-up surroundings | the model test, and water and energy per degree |
+
+The 744 cells are a subset of the 1,006, and the 310 of the 313. The two matches are therefore neither the same sample nor independent of each other.
 
 ## Temperature model (gate 1)
 
@@ -46,6 +48,8 @@ Tables: [`logic_primary_class_estimates.csv`](../tables/logic_primary_class_esti
 
 ## Counterfactual gates (concurrent-change match)
 
+Two versions of the model are compared with the measured contrasts. Model B was trained only on cells more than 300 m from greening and is the one used for the gates. Model A was trained on all 21,553 sampled non-greened cells and serves as a sensitivity check.
+
 | Outside the built-up area | 1–2 pixels | 3–4 | 5–8 | 9 of 9 | Table |
 |---|---:|---:|---:|---:|---|
 | Cells inside the model's support (gate 2) | 14 of 355 | 0 of 147 | 0 of 167 | 0 of 75 | [`test_support_counts.csv`](../tables/test_support_counts.csv) |
@@ -53,19 +57,25 @@ Tables: [`logic_primary_class_estimates.csv`](../tables/logic_primary_class_esti
 | Predicted by Model B | −1.45 | −2.27 | −2.64 | −2.79 | same |
 | Predicted minus measured (gate 3) | +1.01 | +1.72 | +3.63 | +7.24 | same |
 
-Only 14 of the 744 cells resemble the data the model learned from, and the gap widens with the dose. No tolerance was fixed in advance, so gate 3 is reported as a diagnostic and not as a pass or fail. Repeating both gates on the primary match gives the same picture ([robustness analyses](ROBUSTNESS.md)). Why this closes the model-based scenarios is explained in [the scenario gate](SCENARIO_GATE.md).
+Only 14 of the 744 cells resemble the data the model learned from, and the gap widens with the dose. No tolerance was fixed in advance, so gate 3 is reported as a diagnostic and not as a pass or fail. Repeating both gates on the primary match gives the same picture for Model B ([robustness analyses](ROBUSTNESS.md)).
+
+Model A comes closer. Outside the built-up area its predictions differ from the measured contrasts by −1.05 to +1.53 °C, and every interval includes zero. This is not an independent test, because its training data include cells next to greening, and those cooled as well.
+
+In built-up surroundings the picture is less clear. Model B has support for 60 of the 310 cells, 58 of them with 1–2 greened pixels. Predicted minus measured is +0.16 °C over all 310 cells (−0.21 to +0.58; Model A: −0.09, −0.33 to +0.30) and +0.31 °C on the 58 supported ones (−0.21 to +0.77). An interval that includes zero is not proof of agreement; that needs a tolerance fixed in advance. Tables: [`test_by_setting.csv`](../tables/test_by_setting.csv), [`test_supported_by_dose.csv`](../tables/test_supported_by_dose.csv).
+
+Why this closes the model-based scenarios is explained in [the scenario gate](SCENARIO_GATE.md).
 
 ## Index and ledger
 
 | Outside the built-up area | 1–2 pixels | 3–4 | 5–8 | 9 of 9 |
 |---|---:|---:|---:|---:|
-| NEGI on measured contrasts, cost exponent 0.5 | −0.127 | −0.203 | −0.213 | 0 |
-| NEGI on measured contrasts, linear cost | +0.110 | +0.034 | −0.078 | 0 |
-| Desalination energy per degree of cooling, central case (MWh per year) | 2.89 | 4.43 | 5.31 | 4.75 |
+| NEGI on measured contrasts, cost exponent 0.5 (primary match, 1,006 cells) | −0.127 | −0.203 | −0.213 | 0 |
+| NEGI on measured contrasts, linear cost (primary match, 1,006 cells) | +0.110 | +0.034 | −0.078 | 0 |
+| Desalination energy per degree of cooling, central case, MWh per year (concurrent-change match, 744 cells) | 2.89 | 4.43 | 5.31 | 4.75 |
 
 Table: [`tradeoff_illustration_v11.csv`](../tables/revision_v11/tradeoff_illustration_v11.csv).
 
-The index values illustrate the calculation on measured contrasts; the sign is decided by the assumed shape of the cost. No model-based NEGI value is reported. The energy figures follow from reference evapotranspiration, assumed landscape coefficients and irrigation efficiency, and literature values for desalination. Nothing was metered.
+The index values illustrate the calculation on measured contrasts; the sign is decided by the assumed shape of the cost. No model-based NEGI value is reported. The energy figures follow from reference evapotranspiration, assumed landscape coefficients and irrigation efficiency, and literature values for desalination. Over the low and high cases they run from 1.5 to 11.6 MWh per year. Nothing was metered.
 
 ## What the results do not show
 

@@ -1,6 +1,6 @@
 """Analyze a verified *new* native-pixel external-count export.
 
-Run after the owner completes the Earth Engine export, from the package root:
+Reads the export saved in code/gee. Run from the package root:
     python code/src/analyze_combined_exposure_v8.py
 
 Produces three new CSV tables and a short interpretation note. The primary

@@ -11,7 +11,7 @@ a9c4c05cf0fbdec9fa079a3a34fa3b2310af6c9e8d5851b789fed08baac8cd3c         116  .g
 81be6919a09aa28d6816eba0c7f923c2ea098eda148d5b9029ddcbcb034f0673         885  .github/workflows/tests.yml
 67fa94e35af32bed79210aafc0f7db60a6322ceafd2f6e65ac17d754bfbdafff         746  .gitignore
 a351cfaee8b7fdf4fab4139e83a694d95090cd74fa3bae74eed37110d4d0ba2b        2886  .zenodo.json
-222750338c4d9253b3012796da0c205d62beb346c405220c2a819b98115c53ac        7387  CHANGELOG.md
+c53122b8e1de6478bd93029b2483848b2c3ec3ed954225068b4f1a9d3fc7ce89        7552  CHANGELOG.md
 da01bdb8ecd3af6d08fab2ac5ea7df9a8f73e787b263ce199835f018d9dce79d        1736  CITATION.cff
 c3219c8b9d5e538827d99f38c486b5261718a7f9ac0d1fb3496655436af87cfe        1075  LICENSE
 33bc94b68c3b5a679e2b9e17b4b316a78fc00609afd4630f5404d177f02ab2e8       10596  README.md
@@ -62,7 +62,7 @@ a0b49979023046c7ffcd87598b128d03c438b554cf63fe327ff285c50575911a      656978  co
 15edde9927c0096752730958683b5730871789b176d77deeb113aa5ccfc83729      120903  code/src/6.xlsx
 732d28143e6b9990ee53203f96a7cd96108041cf149953e06d308078c2ff009f      121459  code/src/8.xlsx
 56d6439c4491a6d4e25b4cf9197f28159f604bdf94d17066d946549160c89e14         143  code/src/allocation_options_template.csv
-daa51732bc961bee2079693c6a970927d341b9e047f2d58e0d21d33dedf4ca86       20417  code/src/analyze_combined_exposure_v8.py
+f533cb6cdb0bc7a80040602f607e8f3566387a5a0176067129ebc79de6a7511a       20402  code/src/analyze_combined_exposure_v8.py
 c05f38fa19a46fcc26980ede183738ec2f13ef3cc17cf2dcede27e201e0c2ffa       11139  code/src/analyze_exposure_rings_v8_followup3.py
 7e6054029b7193b1bcac61225308edd901f115ae3e6365bf485a4f1ecbc055e2       20757  code/src/analyze_isolation_reweighting_v8.py
 8f7781d444656236dd3732e79d3c61d5a01f7bc79c0e61c03c30489a9892a062       20742  code/src/analyze_joint_exposure_v8_followup2.py
@@ -99,7 +99,7 @@ a9416d3eafafd06c7efa35914a04728fb8004915cc652e1024e90d63df0a0cac        3117  co
 e9ac5662d212f0b771a135feff5112b18feb077ae383b2aaf12c3657a1aed315        6380  code/src/fw_model.py
 a0921d80005deb2bf406adaa7814187e224127513f4fd3d941337eb7cf8b38c6        5458  code/src/fw_panel.py
 a0b8a158087b1d571fd574841d77cdf9e59f009298c4aa8baa27c6d977224042        6963  code/src/fw_pipeline.py
-8283cffa1f71469f81b56bdacd02ec97d06c474eaf2e6746b147ad14eb14cb6c       27109  code/src/fw_report.py
+be234d7c01cfb1b84fd5cac38ae1635c4a0f11d0b3cd295aa27b3bc9e06f801d       27173  code/src/fw_report.py
 77bec70b7eff3da60e948b72acac8d21d8bdb70209350a3695f4da788ff16439        7465  code/src/fw_validate.py
 2ac41c7688835b3b6c52f6a2b2587db74ad4f6a694f05906219d92dde7817128        3659  code/src/headline_block_v8.py
 99cfd399ce443848809295a46b5a8edee59621549b425723439406c67bcca5d3       17447  code/src/jeddah_coastline_ne10m.csv
@@ -171,10 +171,10 @@ f43b31331cd3b549146ddaf46206096ba7e7f02e6c641ddf7e2db0efe70db8a0        5720  do
 df5697ba18e8ac0b628d7949b375afc85ccf4d73304d8fe57d6129e8a2e4471d        4099  docs/VALIDATION_PLAN.md
 5a51406deca92f7515d85704f333aed6e9b1dc7b39e011a1fcde63f590c5958b      163769  docs/assets/framework.png
 c0968ab2b9089f9b1f8f6e23411de3359d9a51c998388131bef7d052329fcffa        4468  docs/assets/framework.svg
-9cf84fb0a1b28b959ecd29c01eaed06b61892915d32be4bfdb8c0499a11cb498      225211  docs/assets/wahaj_demo.png
+0cedabebd43f1e10e2d846a2e9e99e7d157f8c161ef99a5c881dcad7e7c5564a      236131  docs/assets/wahaj_demo.png
 efe7efa6403aa5ef06c07f9c0ac98419dd141d0e2be5879301c3dc0e0e939235        2785  docs/demo/icon-192.png
 0a2bd142a5f15e31d6a77549ec094e9589db4829298742c2a5af04a31c442950        8073  docs/demo/icon-512.png
-56264320b70037a51112df412f45cca8b3b17e2228ec68cb877930dccfcf9593     1258518  docs/demo/index.html
+6e51b9d4fc87e418e9ba89b3e1919534d4c8c23e0f4ad6123893f605f7fca1bf     1258515  docs/demo/index.html
 1b4049ec9397eaabf99b6dc62efd9b6c85d19d9b85735091101b240e220fd100         386  docs/demo/manifest.webmanifest
 257a39fd26503eb33526350d1b3ae9eb0a3266ffd5736e349c1b8ebb4fd4dfec        1369  docs/demo/sw.js
 e64e17baf64a1f22dfacb384f6a03bed229ec4d6617af5865f087436418ca1a1       31461  docs/paper_values.csv

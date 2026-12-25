@@ -28,9 +28,10 @@ Changed
 - `peer_review_arithmetic.py` covers the six tables that were added after it was written. It used to stop at the first of them.
 - `analyze_monthly_isolation.py`, `analyze_pixel_centered_isolation.py` and `check_monthly_raw.py` read the exports saved in `code/gee/` unless another file is given.
 - `run_framework.py` writes to the folder `RERUN` unless another one is given, and `export_panel.py` stops if its output is already there. Both used to write over the saved results.
-- The report written by `run_framework.py` mentions the June–September panel, the monthly exports and the re-retrieved temperature, which were still listed as open.
+- The report written by `run_framework.py` mentions the June–September panel, the monthly exports, the re-retrieved temperature and the joined irrigation workbooks, which were still listed as open or missing.
 - `revision_r1_analyses.py` only needs its own eight tables out of the way for a rerun, not the whole folder.
 - The demo says "patent application" instead of "patent". Its Arabic page shows minus signs and °C in the right order, and the range beside the irrigation figures is labelled as the 95% interval it is.
+- The overview diagram in the README is new (`docs/assets/framework.png` and `.svg`). It replaces `how_wahaj_works.png`.
 - `figures/r1/fig_r1_negi_weights.png` redrawn because the axis title covered the tick labels. The values are the same.
 - One `requirements.txt` instead of two that disagreed on the pandas version.
 

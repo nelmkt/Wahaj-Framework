@@ -2,7 +2,7 @@
 
 Releases from 2.3.1 onwards are archived on Zenodo. The DOI [10.5281/zenodo.23168529](https://doi.org/10.5281/zenodo.23168529) covers all versions.
 
-## Unreleased
+## 2.5.0 (25 December 2026)
 
 Preparation for journal submission. No result changed.
 

@@ -4,7 +4,7 @@ Releases from 2.3.1 onwards are archived on Zenodo. The DOI [10.5281/zenodo.2316
 
 ## 2.5.0 (25 December 2026)
 
-Preparation for journal submission. No result changed.
+DOI [10.5281/zenodo.25641026](https://doi.org/10.5281/zenodo.25641026). Preparation for journal submission. No result changed.
 
 Added
 

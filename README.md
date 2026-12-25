@@ -109,12 +109,12 @@ Please cite the paper once it is published, and the archived version of the code
   year      = {2026},
   version   = {v2.5.0},
   publisher = {Zenodo},
-  doi       = {10.5281/zenodo.23168529},
-  url       = {https://doi.org/10.5281/zenodo.23168529}
+  doi       = {10.5281/zenodo.25641026},
+  url       = {https://doi.org/10.5281/zenodo.25641026}
 }
 ```
 
-[10.5281/zenodo.23168529](https://doi.org/10.5281/zenodo.23168529) stands for all versions and leads to the latest one. The DOI of a single release is shown on its Zenodo page. The same details are in [`CITATION.cff`](CITATION.cff), and the changes between releases in the [change log](CHANGELOG.md).
+[10.5281/zenodo.23168529](https://doi.org/10.5281/zenodo.23168529) stands for all versions and leads to the latest one. The same details are in [`CITATION.cff`](CITATION.cff), and the changes between releases in the [change log](CHANGELOG.md).
 
 ## Acknowledgements
 

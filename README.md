@@ -58,7 +58,7 @@ python -m pytest code/src -p no:cacheprovider
 python code/src/run_framework.py --panel code/gee/panel.csv --out RERUN
 ```
 
-The 62 tests take about 4 min and the full pipeline about 166 min. In a rerun from a clean copy, all 30 pipeline tables agreed with the saved ones in every value. [`REPRODUCE.md`](REPRODUCE.md) gives the command and run time for each output, and checks 334 numbers printed in the paper against the saved tables.
+The 62 tests take about 4 min and the full pipeline about 23 min. In a rerun from a clean copy, all 30 pipeline tables agreed with the saved ones in every value. [`REPRODUCE.md`](REPRODUCE.md) gives the command and run time for each output, and checks 334 numbers printed in the paper against the saved tables.
 
 ## Repository contents
 

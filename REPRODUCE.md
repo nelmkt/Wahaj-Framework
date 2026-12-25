@@ -38,7 +38,7 @@ The same four checks run on GitHub after every change.
 python code/src/run_framework.py --panel code/gee/panel.csv --out RERUN
 ```
 
-This repeats the matching, the bootstrap, the cross-validation, 200 refits for each of the two model versions, the gates and the ledger. It takes about 166 min and 2.6 GB of memory, and writes its tables, figures and report to the new folder `RERUN`. To compare the result with the saved tables, remove the saved comparison first, because the script does not overwrite it:
+This repeats the matching, the bootstrap, the cross-validation, 200 refits for each of the two model versions, the gates and the ledger. It takes about 23 min and 2.6 GB of memory, and writes its tables, figures and report to the new folder `RERUN`. To compare the result with the saved tables, remove the saved comparison first, because the script does not overwrite it:
 
 ```
 python -c "import os; os.remove('tables/revision_r1/r1_rerun_comparison.csv')"

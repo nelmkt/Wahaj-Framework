@@ -127,16 +127,26 @@ The distance rings of the joint regressions are named in the tables themselves, 
 
 These steps need an Earth Engine account and a cloud project. The files they produced are saved in `code/gee/`, so nothing above depends on them. A new export can differ slightly if a provider has reprocessed its data.
 
-The scripts do not overwrite the saved exports. Make a folder for the new files, here `NEW`, and add `--project YOUR-PROJECT` and the arguments below:
+The scripts do not overwrite the saved exports. Make a folder for the new files, here `NEW`, and put in your own project:
 
-| Export | Script in `code/gee/` | Arguments |
-| --- | --- | --- |
-| Cell panel | `export_panel.py` | `--out NEW/panel.csv` |
-| Panel for June to September | `export_panel.py` | `--months 6 7 8 9 --out NEW/panel_jun_sep.csv` |
-| Panels with other NDVI thresholds | `gee_r1_export_panel_thresholds.py` | `--nonveg 0.10 --green 0.30 --skip-et --out NEW/panel_thr.csv`, and the same for 0.20/0.30, 0.15/0.25 and 0.15/0.35 |
-| LST with an emissivity that follows the vegetation | `gee_r1_lst_reretrieval.py` | `--out NEW/panel_lst.csv` |
-| Greened pixels around each cell | `export_external_pixel_counts_v8.py`, `export_external_pixel_subrings_v8_followup5.py` | `--out NEW/pixel_counts.csv`, `--out NEW/pixel_subrings.csv` |
-| Monthly NDVI and isolation | `gee_monthly_isolation.py` | `--out NEW/monthly_isolation.csv` |
+```
+# cell panel, and the same for June to September
+python code/gee/export_panel.py --project YOUR-PROJECT --out NEW/panel.csv
+python code/gee/export_panel.py --project YOUR-PROJECT --months 6 7 8 9 --out NEW/panel_jun_sep.csv
+
+# panel with other NDVI thresholds; repeat for 0.20/0.30, 0.15/0.25 and 0.15/0.35
+python code/gee/gee_r1_export_panel_thresholds.py --project YOUR-PROJECT --nonveg 0.10 --green 0.30 --skip-et --out NEW/panel_thr.csv
+
+# LST with an emissivity that follows the vegetation
+python code/gee/gee_r1_lst_reretrieval.py --project YOUR-PROJECT --out NEW/panel_lst.csv
+
+# greened pixels around each cell
+python code/gee/export_external_pixel_counts_v8.py --project YOUR-PROJECT --out NEW/pixel_counts.csv
+python code/gee/export_external_pixel_subrings_v8_followup5.py --project YOUR-PROJECT --out NEW/pixel_subrings.csv
+
+# monthly NDVI and isolation
+python code/gee/gee_monthly_isolation.py --project YOUR-PROJECT --out NEW/monthly_isolation.csv
+```
 
 The analysis scripts read the saved exports unless they are given another file, for example with `--panel` or `--raw`.
 

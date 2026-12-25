@@ -26,16 +26,18 @@ The framework follows summer land surface temperature (LST) in 90 m cells over s
 
 ## Main results
 
-| Result | Estimate | Sample | Table |
-| --- | --- | --- | --- |
-| Model skill for summer LST, whole spatial blocks held out | R² 0.795, RMSE 1.184 °C | 19,650 non-greened cells | [`model_cv.csv`](tables/model_cv.csv) |
-| Measured contrast per cell, outside the built-up area | −2.81 °C with 1–2 of 9 pixels greened to −10.83 °C with all 9 | 1,006 matched cells | [`logic_primary_class_estimates.csv`](tables/logic_primary_class_estimates.csv) |
-| The same per greened 30 m pixel | −1.181 °C (95% interval −1.252 to −0.925) | the same 1,006 cells | [`headline_block_v8.csv`](tables/headline_block_v8.csv) |
-| Per greened pixel in built-up surroundings | −0.783 °C (−0.916 to −0.659) | 313 matched cells | [`logic_primary_figure2_estimates.csv`](tables/logic_primary_figure2_estimates.csv) |
-| Placebo per greened pixel, before the cells became green | −0.050 °C (−0.096 to +0.016) | 375 matched cells outside, 2014–15 to 2018–19 | [`logic_primary_figure2_estimates.csv`](tables/logic_primary_figure2_estimates.csv) |
-| Greened cells for which the model has comparable training data | 14 of 744 | outside, concurrent-change match | [`test_support_counts.csv`](tables/test_support_counts.csv) |
-| Model-predicted minus measured contrast, by dose class | +1.01 to +7.24 °C per cell, so less cooling than measured | the same 744 cells | [`test_by_dose.csv`](tables/test_by_dose.csv) |
-| Desalination energy per degree of measured cooling | 2.9 to 5.3 MWh per year across the dose classes (1.5 to 11.6 over the low and high cases) | the same 744 cells, irrigation assumed | [`tradeoff_illustration_v11.csv`](tables/revision_v11/tradeoff_illustration_v11.csv) |
+Each result links to its table.
+
+| Result | Estimate | Sample |
+| --- | --- | --- |
+| [Model skill for summer LST, whole spatial blocks held out](tables/model_cv.csv) | R² 0.795, RMSE 1.184 °C | 19,650 non-greened cells |
+| [Measured contrast per cell, outside the built-up area](tables/logic_primary_class_estimates.csv) | −2.81 °C with 1–2 of 9 pixels greened to −10.83 °C with all 9 | 1,006 matched cells |
+| [The same per greened 30 m pixel](tables/headline_block_v8.csv) | −1.181 °C (95% interval −1.252 to −0.925) | the same 1,006 cells |
+| [Per greened pixel in built-up surroundings](tables/logic_primary_figure2_estimates.csv) | −0.783 °C (−0.916 to −0.659) | 313 matched cells |
+| [Placebo per greened pixel, before the cells became green](tables/logic_primary_figure2_estimates.csv) | −0.050 °C (−0.096 to +0.016) | 375 matched cells outside, 2014–15 to 2018–19 |
+| [Greened cells for which the model has comparable training data](tables/test_support_counts.csv) | 14 of 744 | outside, concurrent-change match |
+| [Model-predicted minus measured contrast, by dose class](tables/test_by_dose.csv) | +1.01 to +7.24 °C per cell, so less cooling than measured | the same 744 cells |
+| [Desalination energy per degree of measured cooling](tables/revision_v11/tradeoff_illustration_v11.csv) | 2.9 to 5.3 MWh per year across the dose classes (1.5 to 11.6 over the low and high cases) | the same 744 cells, irrigation assumed |
 
 Two points help in reading these numbers. The 744 cells of the model test are a subset of the 1,006 cells, matched with one more rule: how much the building cover around them changed. The two estimates are therefore neither the same result nor independent of each other. And a single spatial block carries 55.7% of the weight in the pooled contrast; without it the estimate is −1.042 °C per pixel. All results, with the population and the limits of each, are in [results, samples and limits](docs/RESULTS.md).
 

@@ -11,11 +11,11 @@ a9c4c05cf0fbdec9fa079a3a34fa3b2310af6c9e8d5851b789fed08baac8cd3c         116  .g
 81be6919a09aa28d6816eba0c7f923c2ea098eda148d5b9029ddcbcb034f0673         885  .github/workflows/tests.yml
 67fa94e35af32bed79210aafc0f7db60a6322ceafd2f6e65ac17d754bfbdafff         746  .gitignore
 a351cfaee8b7fdf4fab4139e83a694d95090cd74fa3bae74eed37110d4d0ba2b        2886  .zenodo.json
-c53122b8e1de6478bd93029b2483848b2c3ec3ed954225068b4f1a9d3fc7ce89        7552  CHANGELOG.md
-da01bdb8ecd3af6d08fab2ac5ea7df9a8f73e787b263ce199835f018d9dce79d        1736  CITATION.cff
+e770d220475d0240984727b7db18c2e8346fc6e5d268aaef126512d1aad52225        7624  CHANGELOG.md
+b7e855fd1094c564ece5126ee9b116988d8d2bb3bf8ef5ad5929f4af051aac59        1820  CITATION.cff
 c3219c8b9d5e538827d99f38c486b5261718a7f9ac0d1fb3496655436af87cfe        1075  LICENSE
-33bc94b68c3b5a679e2b9e17b4b316a78fc00609afd4630f5404d177f02ab2e8       10596  README.md
-af631cff543974800b0813dcc53b614e1dab769e494970de615ce718bbbcebac       10650  REPRODUCE.md
+f39874bac4fc26ae9a4215e341a6bb9e91858c624ea7a1dbdc6fd1615b33a7af       10540  README.md
+26ec0eec2101c853369930cd9f795e6dc54664f3e660757a06fb14c30ebd5fbf       10651  REPRODUCE.md
 c82453f123e3a5b1d6841d3330cadf5f4aa74ab077320de8c4c5c9bb8036d78e     2058355  code/gee/Jeddah_landcover.csv
 3913e535c59486993f2ab536484cab5ed8446d5fbfad5a64a5c7e8706cac2367      811728  code/gee/Jeddah_points_for_gee.csv
 55536969d97caa2f923690130850bcbc96019ca70e9554fd3db6e07a7100c95c        1443  code/gee/attach_landcover.js

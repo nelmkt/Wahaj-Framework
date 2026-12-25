@@ -9,8 +9,11 @@ authors:
     orcid: "https://orcid.org/0009-0007-9887-0280"
 version: "2.5.0"
 date-released: "2026-12-25"
-doi: "10.5281/zenodo.23168529"
+doi: "10.5281/zenodo.25641026"
 identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25641026"
+    description: "Release 2.5.0"
   - type: doi
     value: "10.5281/zenodo.23168529"
     description: "All versions"

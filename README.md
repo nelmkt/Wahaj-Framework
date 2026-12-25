@@ -58,7 +58,7 @@ python -m pytest code/src -p no:cacheprovider
 python code/src/run_framework.py --panel code/gee/panel.csv --out RERUN
 ```
 
-The 62 tests take about 4 min and the full pipeline about 23 min. In a rerun from a clean copy, all 30 pipeline tables agreed with the saved ones in every value. [`REPRODUCE.md`](REPRODUCE.md) gives the command and run time for each output, and checks 334 numbers printed in the paper against the saved tables.
+The 62 tests take about 4 min and the full pipeline about 166 min. In a rerun from a clean copy, all 30 pipeline tables agreed with the saved ones in every value. [`REPRODUCE.md`](REPRODUCE.md) gives the command and run time for each output, and checks 334 numbers printed in the paper against the saved tables.
 
 ## Repository contents
 
@@ -109,12 +109,12 @@ Please cite the paper once it is published, and the archived version of the code
   year      = {2026},
   version   = {v2.5.0},
   publisher = {Zenodo},
-  doi       = {10.5281/zenodo.23168529},
-  url       = {https://doi.org/10.5281/zenodo.23168529}
+  doi       = {10.5281/zenodo.25641026},
+  url       = {https://doi.org/10.5281/zenodo.25641026}
 }
 ```
 
-[10.5281/zenodo.23168529](https://doi.org/10.5281/zenodo.23168529) stands for all versions and leads to the latest one. The DOI of a single release is shown on its Zenodo page. The same details are in [`CITATION.cff`](CITATION.cff), and the changes between releases in the [change log](CHANGELOG.md).
+[10.5281/zenodo.23168529](https://doi.org/10.5281/zenodo.23168529) stands for all versions and leads to the latest one. The same details are in [`CITATION.cff`](CITATION.cff), and the changes between releases in the [change log](CHANGELOG.md).
 
 ## Acknowledgements
 
